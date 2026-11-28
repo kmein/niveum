@@ -41,7 +41,7 @@ lib.mkIf (machines ? ${hostname} && machines.${hostname} ? wireguard) {
     ) peers;
   };
 
-  # laptops too: replies from ful reach them with a rewritten source port, so
+  # laptops too: oracle rewrites the source port of ful's replies, so
   # conntrack takes them for new connections
   networking.firewall.allowedUDPPorts = [ port ];
 
