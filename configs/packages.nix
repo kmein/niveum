@@ -50,8 +50,6 @@ in
     cro
     ferdium
     comaps # offline osm maps
-    # FILE MANAGERS
-    lf
     # MEDIA
     ffmpeg
     imagemagick
@@ -61,7 +59,6 @@ in
     genpass # generate passwords
     (pkgs.writers.writeDashBin "genpassphrase" ''${pkgs.genpass}/bin/genpass "$@" --passphrase | ${pkgs.gnused}/bin/sed 's/ /-/g;s/\(^\|-\)\([a-z]\)/\1\U\2/g;s/$/-'$(${pkgs.coreutils}/bin/date +%Y)'/' '')
     python3Packages.jsonschema # json validation
-    pup # html toolkit
     xan # csv toolkit
     magic-wormhole-rs # file transfer
     # HARDWARE TOOLS
@@ -76,14 +73,12 @@ in
     gthumb
     obsidian
     sis # systemd tui
-    lemmeknow # identify strings
     jbofihe # lojbanic software
     pdfgrep # search in pdf
     pdftk # pdf toolkit
     mupdf
     poppler-utils # pdf toolkit
     xournalpp # for annotating pdfs
-    pdfpc # presenter console for pdf slides
     hc # print files as qr codes
     yt-dlp
     yt-dlp-master
@@ -92,21 +87,18 @@ in
     auc
     noise-waves
     stag
-    polyglot
     qrpaste
     radiorec
     ttspaste
     vorlesen
     new-mac # get a new mac address
     scanned
-    default-gateway
     vodafone-calllog
     kirciuoklis
     image-convert-favicon
     ipa # XSAMPA to IPA converter
     pls
     mpv-tv
-    mpv-iptv
     betacode # ancient greek betacode to unicode converter
     jq-lsp
     booksplit
@@ -127,7 +119,6 @@ in
     dmajor # the flash mp3 player
     dvandva # {mpv,cast}-{radio,podcast}
     eureka # chromecast client
-    # kmein.slide
     termdown # countdown timer in terminal
     image-convert-tolino
     tag
@@ -150,22 +141,16 @@ in
     playerctl
 
     #krebs
-    pkgs.nur.repos.mic92.ircsink
     cyberlocker-tools
     kpaste
 
     (python3.withPackages (py: [
       py.black
       py.ruff
-      # py.python-language-server
-      # py.pyls-mypy
-      # py.pyls-black
-      # py.pyls-isort
       py.flake8
       py.pygments
       py.schema
     ]))
-    # python3Packages.poetry
 
     html-tidy
     (aspellWithDicts (dict: [
@@ -173,7 +158,6 @@ in
       dict.en
       dict.en-computers
     ]))
-    # haskellPackages.pandoc-citeproc
     text2pdf
     lowdown
     glow # markdown to term
@@ -181,9 +165,7 @@ in
     gnumeric
     pandoc
     librsvg # pandoc depends on this to include SVG in documents
-    # man-pandoc
     typst
-    # proselint
     sdcv-dictionaries
     shellcheck
 

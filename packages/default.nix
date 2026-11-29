@@ -10,9 +10,7 @@ pkgs: {
   # packaged from .bin/
   two56color = pkgs.callPackage ./256color.nix { };
   avesta = pkgs.callPackage ./avesta.nix { };
-  csv2json = pkgs.callPackage ./csv2json.nix { };
   fix-sd = pkgs.callPackage ./fix-sd.nix { };
-  json2csv = pkgs.callPackage ./json2csv.nix { };
   mushakkil = pkgs.callPackage ./mushakkil.nix { };
   readme = pkgs.callPackage ./readme.nix { };
 
@@ -23,7 +21,6 @@ pkgs: {
   text2pdf = pkgs.callPackage ./text2pdf.nix { }; # TODO upstream
   wttr = pkgs.callPackage ./wttr.nix { }; # TODO upstream
   jsesh = pkgs.callPackage ./jsesh.nix { }; # TODO upstream
-  opustags = pkgs.callPackage ./opustags.nix { }; # TODO upstream
   trans = pkgs.callPackage ./trans.nix { }; # TODO upstream
   stag = pkgs.callPackage ./stag.nix { }; # TODO upstream
   morris = pkgs.callPackage ./morris.nix { };
@@ -43,7 +40,6 @@ pkgs: {
   betacode = pkgs.callPackage ./betacode.nix { };
   bring-out-the-gimp = pkgs.callPackage ./gimp.nix { };
   closest = pkgs.callPackage ./closest { };
-  default-gateway = pkgs.callPackage ./default-gateway.nix { };
   depp = pkgs.callPackage ./depp.nix { };
   emailmenu = pkgs.callPackage ./emailmenu.nix { };
   gfs-fonts = pkgs.callPackage ./gfs-fonts.nix { };
@@ -55,13 +51,10 @@ pkgs: {
   kpaste = pkgs.callPackage ./kpaste.nix { };
   literature-quote = pkgs.callPackage ./literature-quote.nix { };
   man-pdf = pkgs.callPackage ./man-pdf.nix { };
-  mansplain = pkgs.callPackage ./mansplain.nix { };
   manual-sort = pkgs.callPackage ./manual-sort.nix { };
   miniflux-podcasts = pkgs.callPackage ./miniflux-podcasts { };
-  mpv-iptv = pkgs.callPackage ./mpv-iptv.nix { };
   mpv-tv = pkgs.callPackage ./mpv-tv.nix { };
   new-mac = pkgs.callPackage ./new-mac.nix { };
-  nix-git = pkgs.callPackage ./nix-git.nix { };
   noise-waves = pkgs.callPackage ./noise-waves.nix { };
   notemenu = pkgs.callPackage ./notemenu.nix { };
   rofi-passage = pkgs.callPackage ./rofi-passage.nix { };
@@ -69,7 +62,6 @@ pkgs: {
   obsidian-vim = pkgs.callPackage ./obsidian-vim.nix { };
   vim-typewriter = pkgs.callPackage ./vim-typewriter.nix { };
   vimacs = pkgs.callPackage ./vimacs.nix { };
-  polyglot = pkgs.callPackage ./polyglot.nix { };
   qrpaste = pkgs.callPackage ./qrpaste.nix { };
   scanned = pkgs.callPackage ./scanned.nix { };
   sdcv-dictionaries = pkgs.callPackage ./sdcv-dictionaries.nix { };
