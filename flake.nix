@@ -155,18 +155,19 @@
                   target="root@$reachable"
                   echo "Deploying to ${hostname} via $target"
 
-                  # Set SSH options based on address type
+                  sshopts=(-p ${toString machines.${hostname}.sshPort})
                   if [[ "$reachable" == *.onion ]]; then
                     # why? ControlPath=none
                     # SSH is trying to create a control socket with a path that includes
                     # the full .onion hostname, and Unix domain sockets have a path length
                     # limit (typically 108 characters). The .onion address is too long.
-                    export NIX_SSHOPTS="-p ${
-                      toString machines.${hostname}.sshPort
-                    } -o ProxyCommand='${pkgs.netcat}/bin/nc -x localhost:9050 %h %p' -o ControlPath=none"
-                  else
-                    export NIX_SSHOPTS="-p ${toString machines.${hostname}.sshPort}"
+                    sshopts+=(-o "ProxyCommand=${pkgs.netcat}/bin/nc -x localhost:9050 %h %p" -o ControlPath=none)
                   fi
+                  export NIX_SSHOPTS="''${sshopts[*]@Q}"
+
+                  # plain ssh takes no brackets around IPv6 literals
+                  ssh_host=''${reachable#[}
+                  ssh_host=''${ssh_host%]}
 
                   # build and copy to the target: the system path goes to stdout (fd 3,
                   # captured), the log through nom to the terminal
@@ -178,7 +179,7 @@
                       --accept-flake-config \
                       --use-substitutes \
                       --target-host "$target" \
-                      ${lib.optionalString (localSystem != machines.${hostname}.system) "--build-host $target"} \
+                      ${lib.optionalString (localSystem != machines.${hostname}.system) ''--build-host "$target"''} \
                       2>&1 >&3 | ${pkgs.nix-output-monitor}/bin/nom --json >&2
                   } 3>&1)
                   case $out in
@@ -186,15 +187,22 @@
                     *) echo "deploy-${hostname}: the build printed no system path" >&2; exit 1 ;;
                   esac
 
+                  # the rest runs on the target, with the new system's own nixos-rebuild:
+                  # --store-path copies the closure from here, but a target that builds
+                  # itself (--build-host) has it only there.
+                  # --no-reexec: re-exec with --store-path falls back to <nixpkgs/nixos>
+                  on_target() {
+                    ${pkgs.openssh}/bin/ssh "''${sshopts[@]}" "root@$ssh_host" \
+                      "$out/sw/bin/nixos-rebuild" --no-reexec --store-path "$out" "$@"
+                  }
+
                   # what changes: closure diff, then the units switching would touch
-                  ${lib.getExe pkgs.nixos-rebuild-ng} dry-activate --diff --store-path "$out" --target-host "$target" || exit 1
+                  on_target dry-activate --diff || exit 1
 
                   read -r -p "switch ${hostname} to $out? [y/N] " answer
                   [ "$answer" = y ] || { echo "deploy-${hostname}: not switched" >&2; exit 1; }
 
-                  # --no-reexec: re-exec with --store-path falls back to <nixpkgs/nixos>, and
-                  # this nixos-rebuild is already the flake's
-                  ${lib.getExe pkgs.nixos-rebuild-ng} switch --no-reexec --store-path "$out" --target-host "$target"
+                  on_target switch
                 '';
               in
               lib.attrsets.nameValuePair "deploy-${hostname}" {
