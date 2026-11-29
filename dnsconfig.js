@@ -75,7 +75,7 @@ D("kmein.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE),
 );
 
 D("ptoros.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
-  TXT("_github-pages-challenge-kmein", "e94de6c8577d34577bf15c41d83731"),
+  TXT("_github-pages-challenge-PTOROS-Verlag", "8a15110da6560d89c756777335a38d"),
 );
 
 D("schilfpalast.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
