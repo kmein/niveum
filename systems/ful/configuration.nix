@@ -11,7 +11,6 @@
     ./pun-sort.nix
     ./radio.nix
     ./panoptikon.nix
-    # ./pr-notifier.nix
     ./gemini.nix
     ./readeck.nix
     ./nethack.nix

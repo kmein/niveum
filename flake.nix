@@ -17,7 +17,6 @@
     sgraebbel.url = "git+https://code.kmein.de/sgraebbel";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nur.url = "github:nix-community/NUR";
-    pr-notifier.url = "git+https://code.kmein.de/pr-notifier";
     kartei.url = "github:krebs/kartei";
     tincr.url = "github:Mic92/tincr";
     scripts.url = "git+https://code.kmein.de/to-hen";
@@ -47,7 +46,6 @@
     fenix.url = "github:nix-community/fenix";
     naersk.inputs.fenix.follows = "fenix";
     tinc-graph.inputs.fenix.follows = "fenix";
-    pr-notifier.inputs.naersk.follows = "naersk";
     tinc-graph.inputs.naersk.follows = "naersk";
 
     agenix.inputs.home-manager.follows = "home-manager";
@@ -65,7 +63,6 @@
     niphas.inputs.nixpkgs.follows = "nixpkgs-unstable";
     niphas.inputs.treefmt-nix.follows = "treefmt-nix";
     niphas.inputs.wrappers.follows = "wrappers";
-    pr-notifier.inputs.nixpkgs.follows = "nixpkgs";
     stockholm.inputs.nixpkgs.follows = "nixpkgs";
     kartei.inputs.nixpkgs.follows = "nixpkgs";
     kartei.inputs.treefmt-nix.follows = "treefmt-nix";
@@ -105,7 +102,6 @@
       nixos-hardware,
       niphas,
       treefmt-nix,
-      pr-notifier,
       sis,
       stockholm,
       syrinx,
@@ -286,7 +282,6 @@
             {
               nixpkgs.overlays = [
                 self.overlays.default
-                pr-notifier.overlays.default
                 panoptikon.overlays.default
               ];
             }
@@ -348,7 +343,6 @@
                 numtideCache
                 systems/ful/configuration.nix
                 panoptikon.nixosModules.default
-                pr-notifier.nixosModules.default
                 stockholm.nixosModules.reaktor2
                 self.nixosModules.telegram-bot
                 sgraebbel.nixosModules.default
