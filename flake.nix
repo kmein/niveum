@@ -104,6 +104,17 @@
             programs.black.enable = true;
             programs.prettier.enable = true;
             programs.stylua.enable = true;
+            # only dead let bindings: a closed pattern ({ lib, pkgs }:) called with fixed
+            # arguments breaks when deadnix drops a name
+            programs.deadnix = {
+              enable = true;
+              no-lambda-arg = true;
+              no-lambda-pattern-names = true;
+            };
+            # deadnix first, so nixfmt formats what it leaves behind
+            settings.formatter.deadnix.priority = 1;
+            settings.formatter.nixfmt.priority = 2;
+            programs.actionlint.enable = true;
           }
         )
       );

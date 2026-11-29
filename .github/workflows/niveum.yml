@@ -24,6 +24,9 @@ jobs:
     steps:
       # no submodules: the secrets repo is private
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        # nothing here pushes
+        with:
+          persist-credentials: false
       # desktop builds need ~47 GiB of inputs; the runner has 14 GB free
       - uses: wimpysworld/nothing-but-nix@687c797a730352432950c707ab493fcc951818d7 # v10
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
