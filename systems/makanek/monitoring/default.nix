@@ -115,6 +115,12 @@ in
     "smtp-password:${config.age.secrets.email-password-cock.path}"
   ];
 
+  # LoadCredential copies the secret at start; agenix replacing it changes no unit.
+  # the hash, since the path lies in the flake source and changes with every commit
+  systemd.services.alertmanager.restartTriggers = [
+    (builtins.hashFile "sha256" config.age.secrets.email-password-cock.file)
+  ];
+
   age.secrets = {
     email-password-cock.file = ../../../secrets/email-password-cock.age;
   };

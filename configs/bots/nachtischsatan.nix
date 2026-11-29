@@ -42,6 +42,9 @@ in
       DynamicUser = true;
       LoadCredential = "token:${config.age.secrets.telegram-token-nachtischsatan.path}";
     };
+    # LoadCredential copies the secret at start; agenix replacing it changes no unit.
+    # the hash, since the path lies in the flake source and changes with every commit
+    restartTriggers = [ (builtins.hashFile "sha256" config.age.secrets.telegram-token-nachtischsatan.file) ];
   };
 
   age.secrets.telegram-token-nachtischsatan.file = ../../secrets/telegram-token-nachtischsatan.age;
