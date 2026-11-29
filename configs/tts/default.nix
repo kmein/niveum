@@ -164,6 +164,10 @@ in
       "--data-dir"
       voiceDir
     ];
+    # piper's --data-dir appends to a default of the cwd, which /download writes into
+    serviceConfig.WorkingDirectory = voiceDir;
+    # voice names become paths: an absolute one would load any .onnx under home
+    serviceConfig.ProtectHome = "tmpfs";
   };
 
   # firefox's speechSynthesis (and so reader view's narrate) goes through speech-dispatcher

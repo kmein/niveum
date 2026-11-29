@@ -132,11 +132,13 @@ isAudio enc =
     m = mime enc
 
 ext :: Enclosure -> Text
-ext enc = fromMaybe fromMime (urlExt (encUrl enc))
+ext enc = fromMaybe fallback (urlExt (encUrl enc))
   where
     m = mime enc
     sub = T.drop 1 (snd (T.breakOn "/" m))
     fromMime = fromMaybe (fromMaybe sub (T.stripPrefix "x-" sub)) (lookup m mimeExts)
+    -- the feed controls the mime type, which may hold / and ..
+    fallback = if fromMime `elem` audioExts then fromMime else "mp3"
 
 mimeExts :: [(Text, Text)]
 mimeExts =
