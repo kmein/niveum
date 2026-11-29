@@ -6,17 +6,6 @@
 let
   worldradio = pkgs.callPackage ../packages/worldradio.nix { };
 
-  # syrinx ships mpv-radio and mpv-tuner; this is the same one-liner with cro
-  # as the player, which syrinx has no reason to know about.
-  cro-radio = pkgs.writeShellApplication {
-    name = "cro-radio";
-    runtimeInputs = [
-      pkgs.cro
-      pkgs.streams
-    ];
-    text = ''exec cro "$(streams pick "$@")"'';
-  };
-
   # zotero.org/styles serves the latest revision, which breaks the hash
   # whenever a style changes; pin to a commit of the CSL styles repository
   zoteroStyle =
@@ -45,25 +34,6 @@ let
       sha256 = "sha256-ORfe9fyVGxBNZCFsM3MJYEI2i5cEuiacqDwU66uoifw=";
     })
   ];
-
-  astrolog = pkgs.astrolog.overrideAttrs (old: {
-    installPhase = ''
-      ${old.installPhase}
-      # set sensible defaults
-      sed -i '
-        /^-z /s/8:00W/1:00E/ # timezone
-        /^-zl /s/122W19:59 47N36:35/13E22:42 52N27:42/ # default location
-        /^-zj /s/"Current moment now"/Now/ # default name
-        /^-zj /s/"Seattle, WA, USA"/Berlin/ # default location
-        /^_k/s/_k/=k/ # use color
-        /^_Yd/s/_Yd/=Yd/ # sensible date format
-        /^_Yt/s/_Yt/=Yt/ # sensible time format
-        /^_Yv/s/_Yv/=Yv/ # sensible length format
-        /^:Xbw/s/:Xbw/:Xbn/ # set X11 bitmap format
-        /^:I /s/80/120/ # wider text output
-      ' $out/astrolog/astrolog.as
-    '';
-  });
 in
 {
   home-manager.users.me.home.file = {
@@ -77,8 +47,6 @@ in
 
   environment.systemPackages = with pkgs; [
     # INTERNET
-    telegram-desktop
-    brave
     cro
     ferdium
     comaps # offline osm maps
@@ -106,11 +74,9 @@ in
     inkscape
     bring-out-the-gimp
     gthumb
-    astrolog
     obsidian
     sis # systemd tui
     lemmeknow # identify strings
-    aichat # chat with llms
     jbofihe # lojbanic software
     pdfgrep # search in pdf
     pdftk # pdf toolkit
@@ -137,7 +103,6 @@ in
     vodafone-calllog
     kirciuoklis
     image-convert-favicon
-    heuretes
     ipa # XSAMPA to IPA converter
     pls
     mpv-tv
@@ -162,7 +127,6 @@ in
     dmajor # the flash mp3 player
     dvandva # {mpv,cast}-{radio,podcast}
     eureka # chromecast client
-    cro-radio
     # kmein.slide
     termdown # countdown timer in terminal
     image-convert-tolino
@@ -215,23 +179,18 @@ in
     glow # markdown to term
     abiword
     gnumeric
-    dia
     pandoc
     librsvg # pandoc depends on this to include SVG in documents
     # man-pandoc
     typst
     # proselint
-    asciidoctor
-    wordnet
     sdcv-dictionaries
     shellcheck
 
     # photography
     gphoto2
-    darktable
 
     # xml
-    saxonb_9_1
     libxml2
     zotero
   ];
