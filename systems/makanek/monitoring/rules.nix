@@ -52,6 +52,13 @@ in
           labels.host = "{{ $labels.job }}";
           annotations.description = "{{$labels.job}} runs a nixpkgs that is {{$value | humanizeDuration}} old";
         }
+        {
+          alert = "RebootPending";
+          expr = "reboot_required == 1";
+          for = "7d";
+          labels.host = "{{ $labels.job }}";
+          annotations.description = "{{$labels.job}} has been waiting a week for a reboot into its current kernel";
+        }
       ];
     }
 

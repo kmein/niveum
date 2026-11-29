@@ -19,11 +19,8 @@ let
     } > $out
   '';
 
-  # only what needs doing; silent when all is well
-  todo = pkgs.writers.writeDash "motd-todo" ''
-    ${lib.getExe' pkgs.systemd "systemctl"} --failed --no-legend --plain | while read -r unit _; do
-      echo "failed: $unit"
-    done
+  # prints why a reboot is due, or nothing
+  rebootRequired = pkgs.writers.writeDash "reboot-required" ''
     running=$(${lib.getExe' pkgs.coreutils "uname"} -r)
     installed=$(${lib.getExe' pkgs.coreutils "ls"} /run/current-system/kernel-modules/lib/modules)
     for file in kernel initrd kernel-modules; do
@@ -36,6 +33,14 @@ let
         break
       fi
     done
+  '';
+
+  # only what needs doing; silent when all is well
+  todo = pkgs.writers.writeDash "motd-todo" ''
+    ${lib.getExe' pkgs.systemd "systemctl"} --failed --no-legend --plain | while read -r unit _; do
+      echo "failed: $unit"
+    done
+    ${rebootRequired}
     ${lib.getExe' pkgs.coreutils "df"} --local --output=pcent,target -x tmpfs -x devtmpfs -x efivarfs | while read -r used target; do
       if [ "''${used%\%}" -ge 90 ] 2>/dev/null; then
         echo "disk: $target is $used full"
@@ -50,6 +55,22 @@ in
       color = "yellow";
       command = todo;
     };
+  };
+
+  # for RebootPending; the motd only tells whoever logs in
+  systemd.services.reboot-required-metric = lib.mkIf config.services.prometheus.exporters.node.enable {
+    startAt = "*:0/15";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      out=${pkgs.lib.niveum.textfileDirectory}/reboot-required.prom
+      if [ -n "$(${rebootRequired})" ]; then required=1; else required=0; fi
+      {
+        echo "# HELP reboot_required 1 if the booted kernel, initrd or modules differ from the current system."
+        echo "# TYPE reboot_required gauge"
+        echo "reboot_required $required"
+      } > "$out.tmp"
+      mv "$out.tmp" "$out"
+    '';
   };
 
   services.openssh = {
