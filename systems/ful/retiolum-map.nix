@@ -15,7 +15,9 @@ let
   tincd = config.systemd.services."tincr-${network}";
   # tinc-graph calls plain `tinc -n NET`, which would look for the pidfile under /var/run
   tinc = pkgs.writers.writeDashBin "tinc" ''
-    exec ${config.services.tincr.networks.${network}.package}/bin/tinc --pidfile=${tincd.serviceConfig.PIDFile} "$@"
+    exec ${
+      config.services.tincr.networks.${network}.package
+    }/bin/tinc --pidfile=${tincd.serviceConfig.PIDFile} "$@"
   '';
 in
 {

@@ -57,9 +57,7 @@ let
   };
 
   voxtype = pkgs.writers.writeDashBin "voxtype" ''
-    exec ${
-      lib.getExe (pkgs.voxtype.override { onnxSupport = true; })
-    } --config ${configFile} "$@"
+    exec ${lib.getExe (pkgs.voxtype.override { onnxSupport = true; })} --config ${configFile} "$@"
   '';
 in
 {

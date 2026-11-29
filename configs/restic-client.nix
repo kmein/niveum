@@ -66,16 +66,15 @@ in
   # for BackupStale: ExecStartPost only runs once the backup has succeeded, so the
   # timestamp means a snapshot actually landed
   systemd.services.restic-backups-niveum.serviceConfig.ExecStartPost =
-    lib.mkIf config.services.prometheus.exporters.node.enable
-      (
-        pkgs.writeShellScript "restic-backup-timestamp" ''
-          out=${textfileDirectory}/restic-backup.prom
-          {
-            echo "# HELP restic_backup_success_timestamp_seconds When the last restic backup succeeded."
-            echo "# TYPE restic_backup_success_timestamp_seconds gauge"
-            echo "restic_backup_success_timestamp_seconds $(date +%s)"
-          } > "$out.tmp"
-          mv "$out.tmp" "$out"
-        ''
-      );
+    lib.mkIf config.services.prometheus.exporters.node.enable (
+      pkgs.writeShellScript "restic-backup-timestamp" ''
+        out=${textfileDirectory}/restic-backup.prom
+        {
+          echo "# HELP restic_backup_success_timestamp_seconds When the last restic backup succeeded."
+          echo "# TYPE restic_backup_success_timestamp_seconds gauge"
+          echo "restic_backup_success_timestamp_seconds $(date +%s)"
+        } > "$out.tmp"
+        mv "$out.tmp" "$out"
+      ''
+    );
 }

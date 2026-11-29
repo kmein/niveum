@@ -26,7 +26,7 @@ function GITHUB_PAGES(subdomain) {
     AAAA("@", "2606:50c0:8001::153"),
     AAAA("@", "2606:50c0:8002::153"),
     AAAA("@", "2606:50c0:8003::153"),
-    CNAME(subdomain, GITHUB_USER + ".github.io.")
+    CNAME(subdomain, GITHUB_USER + ".github.io."),
   ];
 }
 
@@ -39,55 +39,102 @@ function NO_MAIL() {
   ];
 }
 
-D("irideszenz.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), GITHUB_PAGES(), NO_MAIL(),
+D(
+  "irideszenz.de",
+  REG_HOSTINGDE,
+  DnsProvider(DNS_HOSTINGDE),
+  DefaultTTL(600),
+  GITHUB_PAGES(),
+  NO_MAIL(),
   TXT("_github-pages-challenge-kmein", "65f3a2d7e132351f46d3778ddfebb9"),
 );
 
-D("kieranmeinhardt.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
-  TXT("@", "google-site-verification=fsDy9oQ697HHALdnyTZ0A6Xqohp_bpcorHQ9re4_w2g"),
+D(
+  "kieranmeinhardt.de",
+  REG_HOSTINGDE,
+  DnsProvider(DNS_HOSTINGDE),
+  DefaultTTL(86400),
+  GITHUB_PAGES(),
+  NO_MAIL(),
+  TXT(
+    "@",
+    "google-site-verification=fsDy9oQ697HHALdnyTZ0A6Xqohp_bpcorHQ9re4_w2g",
+  ),
   TXT("_github-pages-challenge-kmein", "7c78fb4be8127c646af5ad1b4c5d73"),
 );
 
-D("kmein.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE),
-    DefaultTTL(600),
-    NO_MAIL(),
-    A("@",ful, TTL(86400)),
-    A("iching",ful),
-    A("matomo",ful),
-    A("names",ful),
-    A("pad",ful),
-    A("pocket",ful),
-    A("pr",ful),
-    A("pun-sort",ful),
-    A("radio",ful),
-    A("read",ful),
-    A("scrabble",ful, TTL(86400)),
-    A("tarot",ful),
-    A("alertmanager",makanek),
-    A("code",makanek),
-    A("feed",makanek),
-    A("files",makanek),
-    A("ledger",makanek, TTL(86400)),
-    A("prometheus",makanek),
-    A("private.code",makanek),
-    A("share",makanek),
-    A("www",makanek),
+D(
+  "kmein.de",
+  REG_HOSTINGDE,
+  DnsProvider(DNS_HOSTINGDE),
+  DefaultTTL(600),
+  NO_MAIL(),
+  A("@", ful, TTL(86400)),
+  A("iching", ful),
+  A("matomo", ful),
+  A("names", ful),
+  A("pad", ful),
+  A("pocket", ful),
+  A("pr", ful),
+  A("pun-sort", ful),
+  A("radio", ful),
+  A("read", ful),
+  A("scrabble", ful, TTL(86400)),
+  A("tarot", ful),
+  A("alertmanager", makanek),
+  A("code", makanek),
+  A("feed", makanek),
+  A("files", makanek),
+  A("ledger", makanek, TTL(86400)),
+  A("prometheus", makanek),
+  A("private.code", makanek),
+  A("share", makanek),
+  A("www", makanek),
 );
 
-D("ptoros.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
-  TXT("_github-pages-challenge-PTOROS-Verlag", "8a15110da6560d89c756777335a38d"),
+D(
+  "ptoros.de",
+  REG_HOSTINGDE,
+  DnsProvider(DNS_HOSTINGDE),
+  DefaultTTL(86400),
+  GITHUB_PAGES(),
+  NO_MAIL(),
+  TXT(
+    "_github-pages-challenge-PTOROS-Verlag",
+    "8a15110da6560d89c756777335a38d",
+  ),
 );
 
-D("schilfpalast.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
-    TXT("@", "google-site-verification=FDQzjnqLsMaOajiy8IlAbWC7ARXJrvqEOhHcA2DiHNc"),
-    TXT("@", "google-site-verification=Y9tNPaP6VcKZXq6R-a3G3_An1R680AxO0bqBUAymZIA"),
-    TXT("_github-pages-challenge-kmein", "f74c53fedcf6da2841ef63bb00b9e1"),
+D(
+  "schilfpalast.de",
+  REG_HOSTINGDE,
+  DnsProvider(DNS_HOSTINGDE),
+  DefaultTTL(86400),
+  GITHUB_PAGES(),
+  NO_MAIL(),
+  TXT(
+    "@",
+    "google-site-verification=FDQzjnqLsMaOajiy8IlAbWC7ARXJrvqEOhHcA2DiHNc",
+  ),
+  TXT(
+    "@",
+    "google-site-verification=Y9tNPaP6VcKZXq6R-a3G3_An1R680AxO0bqBUAymZIA",
+  ),
+  TXT("_github-pages-challenge-kmein", "f74c53fedcf6da2841ef63bb00b9e1"),
 );
 
-D("xn--kiern-0qa.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), NO_MAIL(),
-    A("@",ful),
-    CNAME("logotheca", GITHUB_USER + ".github.io."),
-    A("meteora",ful),
-    TXT("@", "google-site-verification=uoey13jSjqFvRljDsQF5bn6x_DI2r80jS2bZc1cVvXU"),
-    TXT("_github-pages-challenge-kmein", "91fab1c8b63c92512006ecbb7a2c7f"),
+D(
+  "xn--kiern-0qa.de",
+  REG_HOSTINGDE,
+  DnsProvider(DNS_HOSTINGDE),
+  DefaultTTL(600),
+  NO_MAIL(),
+  A("@", ful),
+  CNAME("logotheca", GITHUB_USER + ".github.io."),
+  A("meteora", ful),
+  TXT(
+    "@",
+    "google-site-verification=uoey13jSjqFvRljDsQF5bn6x_DI2r80jS2bZc1cVvXU",
+  ),
+  TXT("_github-pages-challenge-kmein", "91fab1c8b63c92512006ecbb7a2c7f"),
 );

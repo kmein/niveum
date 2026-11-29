@@ -25,16 +25,22 @@ LEGACY_TAG = re.compile(r"<tts\b([^>]*)>(.*?)</tts>", re.S | re.I)
 VOICE_ATTRIBUTE = re.compile(r"""\bvoice=["']?([\w-]+)""", re.I)
 
 
-def speak(col: Collection, html: str, language: str | None, side: str, tags: list[AVTag]) -> str:
+def speak(
+    col: Collection, html: str, language: str | None, side: str, tags: list[AVTag]
+) -> str:
     """Queues html for speech; returns the reference that shows its play button."""
     # my own recording of the text beats any voice
     if "[sound:" in html or AV_REF_RE.search(html):
         return ""
     # anki.utils' html helpers go through a backend without a collection, which refuses
-    speech = col._backend.html_to_text_line(text=html, preserve_media_filenames=False).strip()
+    speech = col._backend.html_to_text_line(
+        text=html, preserve_media_filenames=False
+    ).strip()
     if not language or not speech:
         return ""
-    tags.append(TTSTag(field_text=speech, lang=language, voices=[], speed=1.0, other_args=[]))
+    tags.append(
+        TTSTag(field_text=speech, lang=language, voices=[], speed=1.0, other_args=[])
+    )
     return f"[anki:play:{side}:{len(tags) - 1}]"
 
 
@@ -52,20 +58,34 @@ def speak_legacy_tags(
 
 # for decks whose templates mark nothing, but share their note type with decks that must stay silent
 def speak_fields(
-    col: Collection, note: Note, template: str, text: str, side: str, tags: list[AVTag], deck: dict
+    col: Collection,
+    note: Note,
+    template: str,
+    text: str,
+    side: str,
+    tags: list[AVTag],
+    deck: dict,
 ) -> str:
     for field in deck.get("fields", []):
         # {{Field}} or {{filter:Field}}, not {{#Field}}
-        if field not in note or not re.search(r"\{\{(?:[^{}:]*:)*" + re.escape(field) + r"\}\}", template):
+        if field not in note or not re.search(
+            r"\{\{(?:[^{}:]*:)*" + re.escape(field) + r"\}\}", template
+        ):
             continue
         content = note[field]
         reference = speak(col, content, deck.get("language"), side, tags)
         # the play button goes after the field, unless filters changed it beyond recognition
-        text = text.replace(content, content + reference, 1) if content in text else text + reference
+        text = (
+            text.replace(content, content + reference, 1)
+            if content in text
+            else text + reference
+        )
     return text
 
 
-def on_card_did_render(output: TemplateRenderOutput, context: TemplateRenderContext) -> None:
+def on_card_did_render(
+    output: TemplateRenderOutput, context: TemplateRenderContext
+) -> None:
     col = context.col()
     card = context.card()
     deck = config["decks"].get(col.decks.name(card.odid or card.did).split("::")[0], {})
@@ -131,7 +151,11 @@ class Player(TTSProcessPlayer):
                 request = urllib.request.Request(
                     config["piper"]["url"],
                     data=json.dumps(
-                        {"text": text, "voice": voice.name, "length_scale": 1 / tag.speed}
+                        {
+                            "text": text,
+                            "voice": voice.name,
+                            "length_scale": 1 / tag.speed,
+                        }
                     ).encode(),
                     headers={"Content-Type": "application/json"},
                 )
@@ -142,9 +166,12 @@ class Player(TTSProcessPlayer):
                 subprocess.run(
                     [
                         config["espeak"]["exe"],
-                        "-v", voice.lang.split("_")[0],
-                        "-s", str(round(175 * tag.speed)),
-                        "-w", partial,
+                        "-v",
+                        voice.lang.split("_")[0],
+                        "-s",
+                        str(round(175 * tag.speed)),
+                        "-w",
+                        partial,
                         "--stdin",
                     ],
                     input=text.encode(),

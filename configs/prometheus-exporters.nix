@@ -52,10 +52,12 @@
 
   # scraped from makanek over hyprspace, which carries only our own machines;
   # the scraper (makanek) scrapes itself over loopback
-  networking.firewall.interfaces.hyprspace.allowedTCPPorts = lib.mkIf (!config.services.prometheus.enable) (
-    [ config.services.prometheus.exporters.node.port ]
-    ++ lib.optional config.services.nginx.enable config.services.prometheus.exporters.nginx.port
-  );
+  networking.firewall.interfaces.hyprspace.allowedTCPPorts =
+    lib.mkIf (!config.services.prometheus.enable)
+      (
+        [ config.services.prometheus.exporters.node.port ]
+        ++ lib.optional config.services.nginx.enable config.services.prometheus.exporters.nginx.port
+      );
 
   systemd.tmpfiles.rules = [
     (pkgs.lib.niveum.tmpfilesConfig {

@@ -51,9 +51,9 @@ suits something, also name a better window from the events sweep.
 - Notice when a horary significator is the natal chart ruler. That makes
   the reading personal.
 - Transits: run `events` with `--transits-to <natal UTC> --lat --lon`,
-  `--no-eclipses --no-retrogrades --no-sign-changes`, and `--planets
-  sun,mercury,venus,mars,jupiter,saturn` (leave out the Moon, or it floods
-  the output). Sweep a few months, or about a year for Saturn.
+  `--no-eclipses --no-retrogrades --no-sign-changes`, and
+  `--planets sun,mercury,venus,mars,jupiter,saturn` (leave out the Moon, or it
+  floods the output). Sweep a few months, or about a year for Saturn.
 - Annual profection: age in completed years mod 12 counts houses from the
   ascendant sign (age 0 is the 1st). The lord of that sign is the lord of the
   year. Note when a birthday is close, because the lord changes then. Give

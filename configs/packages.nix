@@ -42,7 +42,8 @@ in
     # comaps' search aborts without it; the package misses it until nixpkgs has comaps >= 2026.11.07.
     # the writable dir is searched first, so this avoids rebuilding comaps
     ".local/share/CoMaps/categories_brands.txt".source =
-      pkgs.runCommand "categories_brands.txt" { } "cp ${pkgs.comaps.src}/data/categories_brands.txt $out";
+      pkgs.runCommand "categories_brands.txt" { }
+        "cp ${pkgs.comaps.src}/data/categories_brands.txt $out";
   };
 
   environment.systemPackages = with pkgs; [

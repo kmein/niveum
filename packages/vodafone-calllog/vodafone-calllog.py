@@ -25,7 +25,9 @@ class Error(Exception):
     pass
 
 
-OCCUPIED = "another session is active (web UI or a previous run); rerun with --force to end it"
+OCCUPIED = (
+    "another session is active (web UI or a previous run); rerun with --force to end it"
+)
 
 
 def page_var(page, name):
@@ -67,7 +69,9 @@ class Station:
             self.log(f"{method} /{path} -> {e.code}")
             raise Error(f"{method} /{path} failed: HTTP {e.code}") from None
         except (urllib.error.URLError, TimeoutError) as e:
-            raise Error(f"cannot reach {self.base}: {getattr(e, 'reason', e)}") from None
+            raise Error(
+                f"cannot reach {self.base}: {getattr(e, 'reason', e)}"
+            ) from None
 
     def login(self, password, force):
         page = self.request("GET", "")
@@ -80,7 +84,9 @@ class Station:
         if page_var(page, "nonActiveSession") != "1" and not force:
             raise Error(OCCUPIED)
 
-        key = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 1000, 16)
+        key = hashlib.pbkdf2_hmac(
+            "sha256", password.encode(), bytes.fromhex(salt), 1000, 16
+        )
         ccm = AESCCM(key, tag_length=16)
         # same string concatenation as the web UI, so odd passwords encode identically
         plain = f'{{"Password": "{password}", "Nonce": "{session_id}"}}'
@@ -89,7 +95,11 @@ class Station:
             self.request(
                 "POST",
                 "php/ajaxSet_Password.php",
-                {"EncryptData": encrypted.hex(), "Name": "admin", "AuthData": "loginPassword"},
+                {
+                    "EncryptData": encrypted.hex(),
+                    "Name": "admin",
+                    "AuthData": "loginPassword",
+                },
             )
         )
         status = resp.get("p_status", "")
@@ -99,13 +109,18 @@ class Station:
             # a wrong password comes back as "Lockout" with a wait time
             wait = resp.get("p_waitTime")
             raise Error(
-                "wrong password" + (f"; the router blocks logins for {wait} s" if wait else "")
+                "wrong password"
+                + (f"; the router blocks logins for {wait} s" if wait else "")
             )
         self.logged_in = True
         try:
-            nonce = ccm.decrypt(bytes.fromhex(iv), bytes.fromhex(resp["encryptData"]), b"nonce")
+            nonce = ccm.decrypt(
+                bytes.fromhex(iv), bytes.fromhex(resp["encryptData"]), b"nonce"
+            )
         except (KeyError, ValueError, InvalidTag):
-            raise Error("cannot decrypt the session nonce from the login response") from None
+            raise Error(
+                "cannot decrypt the session nonce from the login response"
+            ) from None
         self.csrf_nonce = nonce.decode()
 
         # mirrors the web UI's first page load after login, which either accepts
@@ -158,7 +173,10 @@ def normalize(record):
 
 def print_table(calls):
     header = ["DATE", "TIME", "TYPE", "NUMBER", "DURATION"]
-    rows = [[c["date"], c["time"], c["type"], c["number"], c["duration"] or ""] for c in calls]
+    rows = [
+        [c["date"], c["time"], c["type"], c["number"], c["duration"] or ""]
+        for c in calls
+    ]
     widths = [max(len(r[i]) for r in [header, *rows]) for i in range(len(header))]
     for row in [header, *rows]:
         print("  ".join(cell.ljust(w) for cell, w in zip(row, widths)).rstrip())
@@ -184,10 +202,16 @@ def read_password():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="192.168.0.1", help="router address (default: %(default)s)")
-    parser.add_argument("--json", action="store_true", help="print JSON instead of a table")
     parser.add_argument(
-        "--force", action="store_true", help="end another active web UI session to log in"
+        "--host", default="192.168.0.1", help="router address (default: %(default)s)"
+    )
+    parser.add_argument(
+        "--json", action="store_true", help="print JSON instead of a table"
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="end another active web UI session to log in",
     )
     parser.add_argument("--debug", action="store_true", help="log requests to stderr")
     args = parser.parse_args()

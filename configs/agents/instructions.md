@@ -72,7 +72,7 @@ forward instead.
 
 # Comments and code
 
-Comments: as short as possible, lowercase, and about the *why*. The code
+Comments: as short as possible, lowercase, and about the _why_. The code
 already says how. Drop a comment rather than restate the line below it.
 
 Code, comments, identifiers and commit messages in English, even when we are

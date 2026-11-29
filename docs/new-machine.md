@@ -88,6 +88,7 @@ Then run `nix run .#mock-secrets`, `git add` everything, and check that `nix eva
   - add the host to `probedHosts`.
 
   The scrape runs over hyprspace, so it needs the host's `hyprspace.ipv6`, which only exists after the first boot.
+
 - **DNS:** public names go in `dnsconfig.js` (see `README.md`).
 
 ## Installing

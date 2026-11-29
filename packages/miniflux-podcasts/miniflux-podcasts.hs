@@ -14,8 +14,9 @@ import Data.Aeson
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC
 import qualified Data.ByteString.Lazy as BL
-import Data.Either (isRight)
 import Data.Char (isSpace, toLower)
+import Data.Either (isRight)
+import Data.IORef
 import qualified Data.Map.Strict as M
 import Data.Maybe (fromMaybe, isJust, mapMaybe)
 import qualified Data.Set as S
@@ -24,7 +25,6 @@ import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
 import qualified Data.Text.Encoding.Error as TE
 import qualified Data.Text.IO as TIO
-import Data.IORef
 import GHC.IO.Encoding (setFileSystemEncoding, setForeignEncoding, setLocaleEncoding)
 import Network.HTTP.Client
 import Network.HTTP.Client.TLS (newTlsManager)
@@ -97,8 +97,9 @@ starred mgr base token = go []
   where
     go acc = do
       let off = length acc
-      req <- parseRequest . T.unpack $
-        base <> "/entries?starred=true&order=published_at&direction=asc&limit=500&offset=" <> T.pack (show off)
+      req <-
+        parseRequest . T.unpack $
+          base <> "/entries?starred=true&order=published_at&direction=asc&limit=500&offset=" <> T.pack (show off)
       res <- httpLbs req {requestHeaders = [("X-Auth-Token", TE.encodeUtf8 token), ("Accept", "application/json")]} mgr
       let code = statusCode (responseStatus res)
       when (code /= 200) . failWith $
@@ -142,11 +143,19 @@ ext enc = fromMaybe fallback (urlExt (encUrl enc))
 
 mimeExts :: [(Text, Text)]
 mimeExts =
-  [ ("audio/mpeg", "mp3"), ("audio/mp3", "mp3"),
-    ("audio/mp4", "m4a"), ("audio/x-m4a", "m4a"), ("audio/m4a", "m4a"), ("audio/aac", "m4a"),
-    ("audio/ogg", "ogg"), ("audio/opus", "opus"),
-    ("audio/wav", "wav"), ("audio/x-wav", "wav"), ("audio/wave", "wav"),
-    ("audio/flac", "flac"), ("audio/x-flac", "flac")
+  [ ("audio/mpeg", "mp3"),
+    ("audio/mp3", "mp3"),
+    ("audio/mp4", "m4a"),
+    ("audio/x-m4a", "m4a"),
+    ("audio/m4a", "m4a"),
+    ("audio/aac", "m4a"),
+    ("audio/ogg", "ogg"),
+    ("audio/opus", "opus"),
+    ("audio/wav", "wav"),
+    ("audio/x-wav", "wav"),
+    ("audio/wave", "wav"),
+    ("audio/flac", "flac"),
+    ("audio/x-flac", "flac")
   ]
 
 -- same rules as gpodder's sanitize_filename, so files land in its folders
@@ -215,24 +224,25 @@ download mgr bytes job = do
         if code < 200 || code >= 300
           then pure (Left ("HTTP " <> T.pack (show code)))
           -- some feeds link the episode's web page instead of its audio
-          else if "text/html" `B.isPrefixOf` ctype
-          then pure (Left "not audio: text/html")
-          else do
-            createDirectoryIfMissing True (takeDirectory (jPath job))
-            -- writemode, so a stale .part from a crash is overwritten
-            n <- withBinaryFile part WriteMode $ \h ->
-              let loop k = do
-                    chunk <- brRead (responseBody res)
-                    if B.null chunk
-                      then pure k
-                      else do
-                        B.hPut h chunk
-                        let k' = k + B.length chunk
-                        atomicModifyIORef' bytes (\b -> (b + B.length chunk, ()))
-                        loop k'
-               in loop 0
-            renameFile part (jPath job)
-            pure (Right n)
+          else
+            if "text/html" `B.isPrefixOf` ctype
+              then pure (Left "not audio: text/html")
+              else do
+                createDirectoryIfMissing True (takeDirectory (jPath job))
+                -- writemode, so a stale .part from a crash is overwritten
+                n <- withBinaryFile part WriteMode $ \h ->
+                  let loop k = do
+                        chunk <- brRead (responseBody res)
+                        if B.null chunk
+                          then pure k
+                          else do
+                            B.hPut h chunk
+                            let k' = k + B.length chunk
+                            atomicModifyIORef' bytes (\b -> (b + B.length chunk, ()))
+                            loop k'
+                   in loop 0
+                renameFile part (jPath job)
+                pure (Right n)
 
 -- output
 
@@ -263,8 +273,15 @@ main = do
       jobs = [Job (eId e) (encUrl enc) p | (e, ps) <- checked, (enc, p, False) <- ps]
       count = T.pack . show . length
   TIO.putStrLn . colour tty "1" $
-    "miniflux ▸ " <> count entries <> " starred · " <> count withAudio <> " with audio · "
-      <> count jobs <> " files to fetch · " <> count present <> " present"
+    "miniflux ▸ "
+      <> count entries
+      <> " starred · "
+      <> count withAudio
+      <> " with audio · "
+      <> count jobs
+      <> " files to fetch · "
+      <> count present
+      <> " present"
   mapM_ (TIO.putStrLn . colour tty "2" . ("• " <>) . T.pack) present
   -- everything already on disk, gpodder may have fetched it before
   forM_ [eId e | (e, ps) <- checked, all (\(_, _, here) -> here) ps] record

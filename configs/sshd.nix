@@ -58,20 +58,22 @@ in
   };
 
   # for RebootPending; the motd only tells whoever logs in
-  systemd.services.reboot-required-metric = lib.mkIf config.services.prometheus.exporters.node.enable {
-    startAt = "*:0/15";
-    serviceConfig.Type = "oneshot";
-    script = ''
-      out=${pkgs.lib.niveum.textfileDirectory}/reboot-required.prom
-      if [ -n "$(${rebootRequired})" ]; then required=1; else required=0; fi
+  systemd.services.reboot-required-metric =
+    lib.mkIf config.services.prometheus.exporters.node.enable
       {
-        echo "# HELP reboot_required 1 if the booted kernel, initrd or modules differ from the current system."
-        echo "# TYPE reboot_required gauge"
-        echo "reboot_required $required"
-      } > "$out.tmp"
-      mv "$out.tmp" "$out"
-    '';
-  };
+        startAt = "*:0/15";
+        serviceConfig.Type = "oneshot";
+        script = ''
+          out=${pkgs.lib.niveum.textfileDirectory}/reboot-required.prom
+          if [ -n "$(${rebootRequired})" ]; then required=1; else required=0; fi
+          {
+            echo "# HELP reboot_required 1 if the booted kernel, initrd or modules differ from the current system."
+            echo "# TYPE reboot_required gauge"
+            echo "reboot_required $required"
+          } > "$out.tmp"
+          mv "$out.tmp" "$out"
+        '';
+      };
 
   services.openssh = {
     enable = true;
