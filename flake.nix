@@ -304,6 +304,9 @@
             stylix.nixosModules.stylix
           ];
           profiles.server = [
+            # a failing mount would otherwise stop boot in emergency mode, without network
+            # or sshd, on a machine without a screen
+            { systemd.enableEmergencyMode = false; }
             configs/save-space.nix
             configs/prometheus-exporters.nix
           ];
