@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
@@ -61,42 +60,7 @@ in
       book="$(${pkgs.findutils}/bin/find ${config.users.users.me.home}/sync/Books -type f | ${pkgs.fzf}/bin/fzf)"
       exec ${pkgs.zathura}/bin/zathura "$book"
     '')
-    (
-      let
-        kieran = {
-          user = "kieran.meinhardt@gmail.com";
-          passwordFile = config.age.secrets.mega-password.path;
-        };
-        megatools =
-          command:
-          ''${pkgs.megatools}/bin/megatools ${command} --username ${lib.escapeShellArg kieran.user} --password "$(cat ${kieran.passwordFile})"'';
-      in
-      pkgs.writers.writeDashBin "book-mega" ''
-        set -efu
-        selection="$(${megatools "ls"} | ${pkgs.fzf}/bin/fzf)"
-        test -n "$selection" || exit 1
-
-        tmpdir="$(mktemp -p "$XDG_RUNTIME_DIR" -d)"
-        trap clean EXIT
-        clean() {
-          rm -rf "$tmpdir"
-        }
-
-        (
-          cd "$tmpdir"
-          ${megatools "get"} "$selection"
-          exec ${pkgs.zathura}/bin/zathura "$(basename "$selection")"
-        )
-      ''
-    )
   ];
-
-  age.secrets.mega-password = {
-    file = ../secrets/mega-password.age;
-    owner = config.users.users.me.name;
-    group = config.users.users.me.group;
-    mode = "400";
-  };
 
   services.syncthing = {
     enable = true;
