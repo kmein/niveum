@@ -45,6 +45,7 @@ D("irideszenz.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), G
 
 D("kieranmeinhardt.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
   TXT("@", "google-site-verification=fsDy9oQ697HHALdnyTZ0A6Xqohp_bpcorHQ9re4_w2g"),
+  TXT("_github-pages-challenge-kmein", "7c78fb4be8127c646af5ad1b4c5d73"),
 );
 
 D("kmein.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE),
