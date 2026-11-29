@@ -8,7 +8,7 @@
   gawk,
   gnugrep,
   qrencode,
-  texlive,
+  texliveBasic,
   util-linux,
   zbar,
 }:
@@ -40,7 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
           gawk
           gnugrep
           qrencode
-          texlive.combined.scheme-full
+          # hc's document uses scrartcl, scrlayer-scrpage and lastpage
+          (texliveBasic.withPackages (ps: [
+            ps.koma-script
+            ps.lastpage
+          ]))
           util-linux
           zbar
         ]
