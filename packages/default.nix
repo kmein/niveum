@@ -27,10 +27,12 @@ pkgs: {
   cro = pkgs.callPackage ./cro.nix { };
   exodus = pkgs.callPackage ./exodus.nix { };
   focus = pkgs.callPackage ./focus { };
+  gpod-utils = pkgs.callPackage ./gpod-utils { };
 
   # krebs
   cyberlocker-tools = pkgs.callPackage ./cyberlocker-tools.nix { };
   hc = pkgs.callPackage ./hc.nix { };
+  ircsink = pkgs.callPackage ./ircsink.nix { };
   pls = pkgs.callPackage ./pls.nix { };
   radio-news = pkgs.callPackage ./radio-news { };
   untilport = pkgs.callPackage ./untilport.nix { };

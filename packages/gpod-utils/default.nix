@@ -8,7 +8,8 @@
   glib,
   json_c,
   sqlite,
-  ffmpeg,
+  # gpod-ffmpeg.c uses FF_PROFILE_* and avcodec_close, both gone in ffmpeg 8
+  ffmpeg_7,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,7 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-rqQhtLneVmB/qm6MY9Xaxflg0IqJvPekY7wxUomk/CI=";
   };
 
-  patches = [ ./fix-format-string.patch ];
+  patches = [
+    ./fix-format-string.patch
+    ./fix-coverart-size.patch
+  ];
 
   nativeBuildInputs = [
     autoreconfHook
@@ -34,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     json_c
     sqlite
-    ffmpeg
+    ffmpeg_7
   ];
 
   meta = {

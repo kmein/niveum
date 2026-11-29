@@ -10,7 +10,7 @@
   # x86-64-v3, dies with SIGILL. tincd-compat is upstream's baseline build
   services.tincr.package =
     lib.mkForce
-      self.inputs.tincr.packages.${pkgs.stdenv.hostPlatform.system}.tincd-compat;
+      self.inputs.kartei.inputs.tincr.packages.${pkgs.stdenv.hostPlatform.system}.tincd-compat;
 
   imports = [
     # Include the results of the hardware scan.

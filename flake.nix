@@ -9,16 +9,13 @@
     hyprspace.inputs.nixpkgs.follows = "nixpkgs";
     hyprspace.inputs.flake-parts.follows = "flake-parts";
     nix-index-database.url = "github:nix-community/nix-index-database";
-    nixpkgs-old.url = "github:NixOS/nixpkgs/50fc86b75d2744e1ab3837ef74b53f103a9b55a0";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     niphas.url = "git+https://code.kmein.de/niphas";
     panoptikon.url = "git+https://code.kmein.de/panoptikon";
     sgraebbel.url = "git+https://code.kmein.de/sgraebbel";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
-    nur.url = "github:nix-community/NUR";
     kartei.url = "github:krebs/kartei";
-    tincr.url = "github:Mic92/tincr";
     scripts.url = "git+https://code.kmein.de/to-hen";
     # Not a flake input proper: the overlay is imported directly so these
     # packages build against niveum's nixpkgs rather than syrinx's pin.
@@ -26,12 +23,9 @@
     nsl.url = "github:kmein/nsl";
     syrinx.url = "git+https://code.kmein.de/syrinx";
     syrinx.flake = false;
-    stockholm.url = "github:krebs/stockholm";
     stylix.url = "github:danth/stylix/release-26.05";
     tinc-graph.url = "github:kmein/tinc-graph";
     treefmt-nix.url = "github:numtide/treefmt-nix";
-    # someone else's dotfiles, run as us: bump by hand
-    voidrice.url = "github:Lukesmithxyz/voidrice/b45fc5680674bba65e87123a3d95985766c86915";
     wetter.url = "github:kmein/wetter";
     wrappers.url = "github:lassulus/wrappers";
     # no `follows` overrides: keep the upstream lock so the store paths
@@ -40,57 +34,38 @@
     sbox.url = "github:DavHau/sbox";
     sbox.flake = false;
 
-    voidrice.flake = false;
-
-    naersk.url = "github:nix-community/naersk";
-    fenix.url = "github:nix-community/fenix";
-    naersk.inputs.fenix.follows = "fenix";
-    tinc-graph.inputs.fenix.follows = "fenix";
-    tinc-graph.inputs.naersk.follows = "naersk";
-
-    agenix.inputs.home-manager.follows = "home-manager";
-
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    agenix.inputs.systems.follows = "systems";
     epub-digest.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
+    sgraebbel.inputs.nixpkgs.follows = "nixpkgs-unstable";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    naersk.inputs.nixpkgs.follows = "nixpkgs";
     panoptikon.inputs.nixpkgs.follows = "nixpkgs";
-    fenix.inputs.nixpkgs.follows = "nixpkgs";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
-    nur.inputs.nixpkgs.follows = "nixpkgs";
-    nur.inputs.flake-parts.follows = "flake-parts";
     niphas.inputs.nixpkgs.follows = "nixpkgs-unstable";
     niphas.inputs.treefmt-nix.follows = "treefmt-nix";
     niphas.inputs.wrappers.follows = "wrappers";
-    stockholm.inputs.nixpkgs.follows = "nixpkgs";
     kartei.inputs.nixpkgs.follows = "nixpkgs";
     kartei.inputs.treefmt-nix.follows = "treefmt-nix";
-    kartei.inputs.fenix.follows = "fenix";
-    kartei.inputs.tincr.follows = "tincr";
-    tincr.inputs.nixpkgs.follows = "nixpkgs";
-    tincr.inputs.treefmt-nix.follows = "treefmt-nix";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     scripts.inputs.nixpkgs.follows = "nixpkgs";
     sis.inputs.nixpkgs.follows = "nixpkgs";
     nsl.inputs.nixpkgs.follows = "nixpkgs";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
-    stylix.inputs.nur.follows = "nur";
     stylix.inputs.flake-parts.follows = "flake-parts";
-    stylix.inputs.systems.follows = "systems";
     tinc-graph.inputs.nixpkgs.follows = "nixpkgs";
     wetter.inputs.nixpkgs.follows = "nixpkgs";
     wrappers.inputs.nixpkgs.follows = "nixpkgs";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    systems.url = "github:nix-systems/default";
+
+    # "" points an input at this flake: nothing we use of these reads it
+    kartei.inputs.fenix.follows = "";
+    stylix.inputs.nur.follows = "";
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      nixpkgs-old,
-      nur,
       hyprspace,
       home-manager,
       agenix,
@@ -103,13 +78,11 @@
       niphas,
       treefmt-nix,
       sis,
-      stockholm,
       syrinx,
       panoptikon,
       sgraebbel,
       nix-index-database,
       stylix,
-      voidrice,
       wetter,
       nsl,
       wrappers,
@@ -216,7 +189,6 @@
       );
 
       # TODO overlay for packages
-      # TODO remove flake-utils dependency from my own repos
 
       nixosModules = {
         system-dependent = import modules/system-dependent.nix;
@@ -232,15 +204,11 @@
         wlib = wrappers.lib;
       };
 
-      overlays.gpod-utils = final: prev: {
-        gpod-utils = prev.callPackage packages/gpod-utils { };
-      };
-
       overlays.default = lib.composeManyExtensions [
         (import overlays/packages.nix)
         (import "${syrinx}/overlay.nix")
         (import overlays/unstable.nix { inherit nixpkgs-unstable; })
-        (import overlays/wrappers.nix { inherit voidrice; })
+        (import overlays/wrappers.nix)
         (import overlays/inputs.nix {
           inherit
             llm-agents
@@ -323,7 +291,6 @@
               home-manager.useUserPackages = true;
             }
             nix-index-database.nixosModules.default
-            nur.modules.nixos.default
             stylix.nixosModules.stylix
             self.nixosModules.system-dependent
           ];
@@ -343,15 +310,8 @@
                 numtideCache
                 systems/ful/configuration.nix
                 panoptikon.nixosModules.default
-                stockholm.nixosModules.reaktor2
                 self.nixosModules.telegram-bot
                 sgraebbel.nixosModules.default
-                nur.modules.nixos.default
-                {
-                  nixpkgs.overlays = [
-                    stockholm.overlays.default
-                  ];
-                }
               ];
           };
           makanek = nixpkgs.lib.nixosSystem {
@@ -427,21 +387,12 @@
           pkgs = import nixpkgs {
             inherit system;
             config.allowUnfree = true;
-            overlays = [
-              nur.overlays.default
-              self.overlays.default
-            ];
-          };
-          oldPkgs = import nixpkgs-old {
-            inherit system;
-            overlays = [ self.overlays.gpod-utils ];
-            config = { };
+            overlays = [ self.overlays.default ];
           };
           localNames = builtins.attrNames (import packages/default.nix pkgs);
         in
         lib.getAttrs localNames pkgs
         // {
-          inherit (oldPkgs) gpod-utils;
           # the station catalogue, now from syrinx
           streams = pkgs.radio-streams.tsv;
           # not in packages/: booksplit wraps a voidrice script,

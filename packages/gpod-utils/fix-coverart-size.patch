@@ -1,0 +1,11 @@
+--- a/src/lib/gpod-ffmpeg.c
++++ b/src/lib/gpod-ffmpeg.c
+@@ -343,7 +343,7 @@
+ }
+ 
+ static int encode_frame_to_jpeg(AVFrame *src, int out_w, int out_h,
+-                                uint8_t **outbuf, int *outsize)
++                                uint8_t **outbuf, gsize *outsize)
+ {
+     struct SwsContext *sws_ctx = NULL;
+     AVFrame *dst = NULL;

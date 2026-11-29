@@ -5,14 +5,14 @@
   miller,
   gnused,
   curl,
-  nur,
+  ircsink,
   downloadDirectory ? "/home/kfm/mobile/audio/Musik/radiomitschnitt",
 }:
 let
   playlistAPI = "https://radio.lassul.us";
 
   sendIRC = writers.writeDash "send-irc" ''
-    ${nur.repos.mic92.ircsink}/bin/ircsink \
+    ${ircsink}/bin/ircsink \
       --nick musikkritiker \
       --server irc.hackint.org \
       --port 6697 \

@@ -9,7 +9,7 @@
       greeting=$(echo "moin
       MOIN
       moin: gib" | shuf -n1)
-      echo "$greeting" | ${pkgs.nur.repos.mic92.ircsink}/bin/ircsink \
+      echo "$greeting" | ${pkgs.ircsink}/bin/ircsink \
         --nick "$greeting""bot" \
         --server irc.hackint.org \
         --port 6697 \

@@ -1,6 +1,15 @@
 # wrapped from upstream
-{ voidrice }:
-final: prev: {
+final: prev:
+let
+  # someone else's dotfiles, run as us: bump by hand
+  voidrice = prev.fetchFromGitHub {
+    owner = "Lukesmithxyz";
+    repo = "voidrice";
+    rev = "b45fc5680674bba65e87123a3d95985766c86915";
+    hash = "sha256-+WOmG2Rzlu1UXZVYe/y7y0/sBxUrZvy4deoGAr4+ttQ=";
+  };
+in
+{
   wrapScript =
     {
       packages ? [ ],
