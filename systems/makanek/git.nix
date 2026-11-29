@@ -83,7 +83,15 @@ let
       ":README.md"
       ":README"
     ];
-    about-filter = "${pkgs.cgit}/lib/cgit/filters/about-formatting.sh";
+    # only markdown and plain text: rst's include reads any file the git user can
+    about-filter = toString (
+      pkgs.writeShellScript "cgit-about" ''
+        case "$1" in
+        *.md | *.markdown | *.mdown | *.mkd) exec ${pkgs.cgit}/lib/cgit/filters/html-converters/md2html ;;
+        *) exec ${pkgs.cgit}/lib/cgit/filters/html-converters/txt2html ;;
+        esac
+      ''
+    );
     source-filter = "${pkgs.cgit}/lib/cgit/filters/syntax-highlighting.py";
   };
 in

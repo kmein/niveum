@@ -15,7 +15,8 @@ in
     config = {
       FETCH_YOUTUBE_WATCH_TIME = "1";
       POLLING_FREQUENCY = "20";
-      PORT = toString port;
+      # PORT would override this with 0.0.0.0
+      LISTEN_ADDR = "127.0.0.1:${toString port}";
       BASE_URL = "https://${domain}";
       # POCKET_CONSUMER_KEY = ...
     };

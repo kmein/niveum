@@ -48,18 +48,22 @@ in
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString config.services.prometheus.alertmanager.port}";
             proxyWebsockets = true;
+            # any page open in our browser could otherwise read metrics and post silences
+            extraConfig = "proxy_hide_header Access-Control-Allow-Origin;";
           };
         };
         ${lib.removePrefix "https://" config.services.prometheus.webExternalUrl} = {
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString config.services.prometheus.port}";
             proxyWebsockets = true;
+            extraConfig = "proxy_hide_header Access-Control-Allow-Origin;";
           };
         };
       };
 
   services.prometheus.enable = true;
   services.prometheus.port = 9001;
+  services.prometheus.listenAddress = "127.0.0.1";
   services.prometheus.webExternalUrl = "https://prometheus.${domain}";
 
   services.prometheus.rules = [ (builtins.toJSON (import ./rules.nix)) ];
@@ -203,6 +207,7 @@ in
 
   services.prometheus.exporters.blackbox = {
     enable = true;
+    listenAddress = "127.0.0.1";
     configFile = (pkgs.formats.yaml { }).generate "blackbox.yaml" blackboxConfig;
   };
 }
