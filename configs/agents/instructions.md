@@ -7,7 +7,7 @@ missing because `command -v` finds nothing, and do not work around its absence.
     nix shell nixpkgs#jq --command jq . data.json      # e.g. jq, ripgrep, httpie
     nix run nixpkgs#<pkg> -- [args]                    # when the binary shares the package name
 
-Already in `PATH` and needing no wrapper: `git`, `python3`, `deno`, `chromium`,
+Already in `PATH` and needing no wrapper: `git`, `python3`, `chromium`,
 `firefox`, `curl`, `nix`. Prefer those directly.
 
 # Sandbox

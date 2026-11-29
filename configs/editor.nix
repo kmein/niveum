@@ -35,17 +35,8 @@
     pkgs.dawn-editor
 
     # language servers
-    pkgs.pyright
-    pkgs.haskellPackages.haskell-language-server
-    pkgs.texlab
-    pkgs.gopls
     pkgs.nixfmt
-    pkgs.rust-analyzer
-    pkgs.typescript-language-server
     pkgs.lua-language-server
-    pkgs.vscode-langservers-extracted
-    pkgs.lemminx # XML LSP
     pkgs.jq-lsp
-    pkgs.dhall-lsp-server
   ];
 }

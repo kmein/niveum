@@ -21,7 +21,6 @@
         };
       };
     }
-    ./android.nix
     ./backup.nix
     ./mail.nix
     ./irc.nix
@@ -36,7 +35,6 @@
     ./packages.nix
     ./printing.nix
     ./tts
-    ./vscode.nix
     {
       programs.zsh.interactiveShellInit = ''
         hash -d nixos=/etc/nixos niveum=${config.users.users.me.home}/state/src/niveum

@@ -92,7 +92,6 @@ in
     # SHELL
     genpass # generate passwords
     (pkgs.writers.writeDashBin "genpassphrase" ''${pkgs.genpass}/bin/genpass "$@" --passphrase | ${pkgs.gnused}/bin/sed 's/ /-/g;s/\(^\|-\)\([a-z]\)/\1\U\2/g;s/$/-'$(${pkgs.coreutils}/bin/date +%Y)'/' '')
-    gcc
     python3Packages.jsonschema # json validation
     pup # html toolkit
     xan # csv toolkit
@@ -113,7 +112,6 @@ in
     lemmeknow # identify strings
     aichat # chat with llms
     jbofihe # lojbanic software
-    alejandra # nix formatter
     pdfgrep # search in pdf
     pdftk # pdf toolkit
     mupdf
@@ -192,12 +190,6 @@ in
     cyberlocker-tools
     kpaste
 
-    (haskellPackages.ghcWithHoogle (hs: [
-      hs.text
-      hs.lens
-      hs.bytestring
-    ]))
-
     (python3.withPackages (py: [
       py.black
       py.ruff
@@ -211,16 +203,7 @@ in
     ]))
     # python3Packages.poetry
 
-    dhall-nix
-    dhall-bash
-    dhall-json
-    dhall
-
     html-tidy
-    deno # better node.js
-    go
-    texlive.combined.scheme-full
-    latexrun
     (aspellWithDicts (dict: [
       dict.de
       dict.en
