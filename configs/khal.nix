@@ -41,7 +41,6 @@ in
 
   systemd.user.services.vdirsyncer = {
     enable = true;
-    wants = [ "network-online.target" ];
     wantedBy = [ "default.target" ];
     startAt = "*:00/10";
     script = ''
@@ -49,6 +48,7 @@ in
     '';
     serviceConfig = {
       Type = "oneshot";
+      ExecCondition = pkgs.lib.niveum.ifOnline;
       Restart = "on-failure";
     };
   };

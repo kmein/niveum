@@ -9,9 +9,10 @@ in
 {
   systemd.services.lb-subscription = {
     enable = true;
-    wants = [ "network-online.target" ];
     startAt = "weekly";
     serviceConfig = pkgs.lib.niveum.hardening // {
+      # outside the sandbox, which denies the netlink socket ip needs
+      ExecCondition = "+${pkgs.lib.niveum.ifOnline}";
       User = "kfm";
       WorkingDirectory = directory;
       # an empty home with only the download directory in it

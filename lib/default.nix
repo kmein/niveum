@@ -197,6 +197,12 @@ in
     UMask = "0077";
   };
 
+  # ExecCondition for units that only talk to the internet: without a default
+  # route a run is skipped instead of failing
+  ifOnline = pkgs.writers.writeDash "if-online" ''
+    [ -n "$(${lib.getExe' pkgs.iproute2 "ip"} route show default)$(${lib.getExe' pkgs.iproute2 "ip"} -6 route show default)" ]
+  '';
+
   sshPort = 22022;
 
   retiolumAddresses = lib.mapAttrs (_: v: { inherit (v.retiolum) ipv4 ipv6; }) (

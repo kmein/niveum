@@ -38,6 +38,8 @@
     })
   ];
 
+  systemd.user.services.mail-sync.serviceConfig.ExecCondition = pkgs.lib.niveum.ifOnline;
+
   niveum.mail.users.me = {
     realName = pkgs.lib.niveum.kieran.name;
     maildir = "${config.users.users.me.home}/state/Maildir";
