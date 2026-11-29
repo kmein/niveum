@@ -28,6 +28,7 @@
     ./hledger.nix
     ./agents
     ./kiwix
+    ./haskell.nix
     ./uni.nix
     ./editor.nix
     ./packages.nix
