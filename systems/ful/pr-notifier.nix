@@ -25,6 +25,8 @@ let
   );
 in
 {
+  age.secrets.pr-notifier-github.file = ../../secrets/pr-notifier-github.age;
+
   services.pr-notifier = {
     enable = true;
     inherit port;
