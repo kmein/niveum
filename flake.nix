@@ -168,15 +168,33 @@
                     export NIX_SSHOPTS="-p ${toString machines.${hostname}.sshPort}"
                   fi
 
-                  ${lib.getExe pkgs.nixos-rebuild-ng} switch \
-                    --max-jobs 2 \
-                    --log-format internal-json \
-                    --flake .?submodules=1#${hostname} \
-                    --accept-flake-config \
-                    --use-substitutes \
-                    --target-host "$target" \
-                    ${lib.optionalString (localSystem != machines.${hostname}.system) "--build-host $target"} \
-                    |& ${pkgs.nix-output-monitor}/bin/nom --json
+                  # build and copy to the target: the system path goes to stdout (fd 3,
+                  # captured), the log through nom to the terminal
+                  out=$({
+                    ${lib.getExe pkgs.nixos-rebuild-ng} build \
+                      --max-jobs 2 \
+                      --log-format internal-json \
+                      --flake .?submodules=1#${hostname} \
+                      --accept-flake-config \
+                      --use-substitutes \
+                      --target-host "$target" \
+                      ${lib.optionalString (localSystem != machines.${hostname}.system) "--build-host $target"} \
+                      2>&1 >&3 | ${pkgs.nix-output-monitor}/bin/nom --json >&2
+                  } 3>&1)
+                  case $out in
+                    /nix/store/*) ;;
+                    *) echo "deploy-${hostname}: the build printed no system path" >&2; exit 1 ;;
+                  esac
+
+                  # what changes: closure diff, then the units switching would touch
+                  ${lib.getExe pkgs.nixos-rebuild-ng} dry-activate --diff --store-path "$out" --target-host "$target" || exit 1
+
+                  read -r -p "switch ${hostname} to $out? [y/N] " answer
+                  [ "$answer" = y ] || { echo "deploy-${hostname}: not switched" >&2; exit 1; }
+
+                  # --no-reexec: re-exec with --store-path falls back to <nixpkgs/nixos>, and
+                  # this nixos-rebuild is already the flake's
+                  ${lib.getExe pkgs.nixos-rebuild-ng} switch --no-reexec --store-path "$out" --target-host "$target"
                 '';
               in
               lib.attrsets.nameValuePair "deploy-${hostname}" {
