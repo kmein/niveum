@@ -108,6 +108,7 @@ in
     package = null;
     context = ./instructions.md;
     skills.astrology = ./skills/astrology;
+    skills.verdeutschung = ./skills/verdeutschung;
   };
 
   # not in skills: home-manager probes a derivation there with pathIsDirectory,
