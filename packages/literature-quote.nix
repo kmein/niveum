@@ -13,7 +13,7 @@ writers.writeDashBin "literature-quote" ''
       gnused
     ]
   }
-  ROW=$(curl -Ls http://kmein.github.io/logotheca/quotes.csv | shuf -n1)
+  ROW=$(curl -Ls https://kmein.github.io/logotheca/quotes.csv | shuf -n1)
   (
     QUOTE="$(echo "$ROW" | xan select 3)"
 

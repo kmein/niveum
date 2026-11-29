@@ -114,10 +114,12 @@ in
 
     def make_streams(name, audio, ~description, ~genre) =
       output.icecast(%vorbis, audio, mount = name ^ ".ogg", genre = genre, description = description,
+        host = "127.0.0.1",
         port = ${toString config.services.icecast.listen.port},
         password = "${icecastPassword}",
       )
       output.icecast(%opus, audio, mount = name ^ ".opus", genre = genre, description = description,
+        host = "127.0.0.1",
         port = ${toString config.services.icecast.listen.port},
         password = "${icecastPassword}",
       )
@@ -186,6 +188,8 @@ in
     enable = true;
     hostname = domain;
     admin.password = "hackme";
+    # the source password is public: only liquidsoap and the proxy may reach it
+    listen.address = "127.0.0.1";
     listen.port = 6457;
     extraConfig = ''
       <authentication>
@@ -202,7 +206,11 @@ in
   services.nginx.virtualHosts.${domain} = {
     enableACME = true;
     forceSSL = true;
-    locations."/".proxyPass = "http://127.0.0.1:${toString radioSocketPort}";
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:${toString radioSocketPort}";
+      # icecast takes source streams by PUT
+      extraConfig = "limit_except GET HEAD { deny all; }";
+    };
     locations."/admin".return = "403";
   };
 

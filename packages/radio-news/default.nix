@@ -69,7 +69,7 @@ writers.writeBashBin "radio-news" ''
 
   log "asking ${model} for a digest"
   # the error body is the only clue to why gemini refused, so keep it in the journal
-  RESPONSE=$(echo "$REQUEST" | curl "https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=$GEMINI_API_KEY" -sS --fail-with-body -H "Content-Type: application/json" -d @-) || {
+  RESPONSE=$(echo "$REQUEST" | curl "https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent" -sS --fail-with-body -H @<(printf 'x-goog-api-key: %s\n' "$GEMINI_API_KEY") -H "Content-Type: application/json" -d @-) || {
     log "$RESPONSE"
     exit 1
   }

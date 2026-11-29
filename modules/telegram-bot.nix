@@ -40,7 +40,7 @@ let
               map (chatId: ''
                 ${pkgs.curl}/bin/curl -X POST "https://${bot.matrix.homeserver}/_matrix/client/r0/rooms/${chatId}/send/m.room.message" \
                   -d "$JSON_PAYLOAD" \
-                  -H "Authorization: Bearer $MATRIX_TOKEN" \
+                  -H @<(printf 'Authorization: Bearer %s\n' "$MATRIX_TOKEN") \
                   -H "Content-Type: application/json"
               '') bot.matrix.chatIds
             )}
@@ -49,19 +49,21 @@ let
           ${lib.optionalString (bot.mastodon.enable) ''
             export MASTODON_TOKEN="$(cat "$CREDENTIALS_DIRECTORY/mastodon-token")"
             ${pkgs.curl}/bin/curl -X POST "https://${bot.mastodon.homeserver}/api/v1/statuses" \
-              -H "Authorization: Bearer $MASTODON_TOKEN" \
-              -d status="$QUOTE" \
+              -H @<(printf 'Authorization: Bearer %s\n' "$MASTODON_TOKEN") \
+              --data-urlencode "status=$QUOTE" \
               -d "language=${bot.mastodon.language}" \
               -d "visibility=public"
           ''}
 
           ${lib.optionalString (bot.telegram.enable) ''
             export TELEGRAM_TOKEN="$(cat "$CREDENTIALS_DIRECTORY/telegram-token")"
+            # printf is a builtin: the token stays out of every argv
             ${strings.concatStringsSep "\n" (
               map (chatId: ''
-                ${pkgs.curl}/bin/curl -X POST "https://api.telegram.org/bot''${TELEGRAM_TOKEN}/sendMessage" \
+                printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TELEGRAM_TOKEN" \
+                  | ${pkgs.curl}/bin/curl -K - -X POST \
                   -d chat_id="${chatId}" \
-                  -d text="$QUOTE" ${
+                  --data-urlencode "text=$QUOTE" ${
                     lib.strings.optionalString (
                       bot.telegram.parseMode != null
                     ) "-d parse_mode=${bot.telegram.parseMode}"
