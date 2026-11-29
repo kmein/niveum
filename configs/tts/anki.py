@@ -155,7 +155,12 @@ class Player(TTSProcessPlayer):
 
     # runs on the main thread; the wav goes to anki's own audio player, so it can be stopped and replayed
     def _on_done(self, ret: Future, cb: OnDoneCallback) -> None:
-        ret.result()
+        try:
+            ret.result()
+        except Exception:
+            # av_player plays nothing more until it hears this tag is done
+            cb()
+            raise
         if self._path is None:
             cb()
             return
