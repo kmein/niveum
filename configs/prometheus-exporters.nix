@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  self,
   ...
 }:
 {
@@ -63,6 +64,17 @@
       mode = "0755";
       user = "root";
       group = "root";
+    })
+    # the age of the deployed nixpkgs, for NixpkgsOutOfDate; a store file, so it
+    # only changes when nixpkgs does
+    (pkgs.lib.niveum.tmpfilesConfig {
+      type = "L+";
+      path = "${pkgs.lib.niveum.textfileDirectory}/flake-inputs.prom";
+      argument = pkgs.writeText "flake-inputs.prom" ''
+        # HELP flake_input_last_modified When the deployed flake input was last modified.
+        # TYPE flake_input_last_modified gauge
+        flake_input_last_modified{input="nixpkgs"} ${toString self.inputs.nixpkgs.lastModified}
+      '';
     })
   ];
 }

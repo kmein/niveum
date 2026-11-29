@@ -44,6 +44,14 @@ in
           labels.host = "{{ $labels.job }}";
           annotations.description = ''{{$labels.job}} sensor {{$labels.chip}}/{{$labels.sensor}} at {{$value | printf "%.0f"}}°C'';
         }
+        {
+          # the lock-update PR is weekly (.github/workflows/flake.yml): three missed updates
+          alert = "NixpkgsOutOfDate";
+          expr = ''time() - flake_input_last_modified{input="nixpkgs"} > 21 * 86400'';
+          for = "1h";
+          labels.host = "{{ $labels.job }}";
+          annotations.description = "{{$labels.job}} runs a nixpkgs that is {{$value | humanizeDuration}} old";
+        }
       ];
     }
 
