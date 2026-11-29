@@ -5,6 +5,9 @@ on:
   pull_request: # incl. the flake.lock update PRs
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     strategy:
@@ -20,15 +23,16 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       # no submodules: the secrets repo is private
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # desktop builds need ~47 GiB of inputs; the runner has 14 GB free
-      - uses: wimpysworld/nothing-but-nix@v10
-      - uses: cachix/install-nix-action@v31
+      - uses: wimpysworld/nothing-but-nix@687c797a730352432950c707ab493fcc951818d7 # v10
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           extra_nix_config: |
             build-dir = /nix/build
-            accept-flake-config = true
-      - uses: cachix/cachix-action@v17
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: kmein
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
