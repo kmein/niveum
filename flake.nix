@@ -280,6 +280,9 @@
                 "kmein.cachix.org-1:rsJ2b6++VQHJ1W6rGuDUYsK/qUkFA3bNpO6PyEyJ9Ls="
                 "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
               ];
+              # dead caches and captive portals would otherwise stall every build
+              # for curl's default of several minutes
+              nix.settings.connect-timeout = 10;
             }
             {
               nixpkgs.overlays = [
