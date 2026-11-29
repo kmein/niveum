@@ -20,9 +20,6 @@
 
   environment.systemPackages = [
     pkgs.pavucontrol
-    pkgs.ncpamixer
-    pkgs.pamixer
-    pkgs.pulsemixer
     pkgs.pulseaudio # for pactl
   ];
 }
