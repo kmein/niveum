@@ -32,7 +32,8 @@
     telebots.url = "github:kmein/telebots";
     tinc-graph.url = "github:kmein/tinc-graph";
     treefmt-nix.url = "github:numtide/treefmt-nix";
-    voidrice.url = "github:Lukesmithxyz/voidrice";
+    # someone else's dotfiles, run as us: bump by hand
+    voidrice.url = "github:Lukesmithxyz/voidrice/b45fc5680674bba65e87123a3d95985766c86915";
     wetter.url = "github:kmein/wetter";
     wrappers.url = "github:lassulus/wrappers";
     # no `follows` overrides: keep the upstream lock so the store paths
@@ -266,19 +267,22 @@
 
       nixosConfigurations =
         let
+          # on the hosts that install omp/claude-code, which numtide's cache serves
+          numtideCache = {
+            nix.settings.extra-substituters = [ "https://cache.numtide.com" ];
+            nix.settings.extra-trusted-public-keys = [
+              "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+            ];
+          };
           profiles.base = [
             { nix.nixPath = [ "nixpkgs=${nixpkgs}" ]; }
             {
               # the flake's nixConfig only reaches local evaluations by trusted
               # users; hosts building themselves (ful via --build-host) and
               # untrusted users need the caches here
-              nix.settings.extra-substituters = [
-                "https://kmein.cachix.org"
-                "https://cache.numtide.com"
-              ];
+              nix.settings.extra-substituters = [ "https://kmein.cachix.org" ];
               nix.settings.extra-trusted-public-keys = [
                 "kmein.cachix.org-1:rsJ2b6++VQHJ1W6rGuDUYsK/qUkFA3bNpO6PyEyJ9Ls="
-                "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
               ];
               # dead caches and captive portals would otherwise stall every build
               # for curl's default of several minutes
@@ -312,6 +316,7 @@
             configs/wireguard.nix
           ];
           profiles.desktop = [
+            numtideCache
             niphas.nixosModules.editor
             niphas.nixosModules.git
             niphas.nixosModules.udiskie
@@ -345,6 +350,7 @@
               profiles.default
               ++ profiles.server
               ++ [
+                numtideCache
                 systems/ful/configuration.nix
                 panoptikon.nixosModules.default
                 pr-notifier.nixosModules.default
