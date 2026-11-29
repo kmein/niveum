@@ -28,6 +28,5 @@
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
     };
-    # gtk4.theme = config.home-manager.users.me.gtk.theme;
   };
 }

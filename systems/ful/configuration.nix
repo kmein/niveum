@@ -66,7 +66,4 @@
   system.stateVersion = "21.11";
 
   users.users.root.hashedPasswordFile = config.age.secrets.root.path;
-
-  # since 22.05 timeout fails?
-  # systemd.services.systemd-networkd-wait-online.enable = false;
 }

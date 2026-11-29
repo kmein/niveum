@@ -67,14 +67,6 @@
             id = 0;
             isDefault = true;
             settings = defaultSettings;
-            # extensions = with pkgs.nur.repos.rycee.firefox-addons; [
-            #   ublock-origin
-            #   darkreader
-            #   sponsorblock
-            #   consent-o-matic
-            #   i-dont-care-about-cookies
-            #   # auto-tab-discard TODO what is this
-            # ];
           };
         };
     };
