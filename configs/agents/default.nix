@@ -3,8 +3,8 @@
 #
 # the agents run in sbox (bubblewrap + pasta): they see the git checkout they
 # were started in (with --here: the directory itself), their own state dirs
-# and /nix, but not ~/.ssh, the ssh and gpg agents, passage, /run/agenix, the
-# session bus or the compositor. they still share our uid, so
+# and /nix, but not ~/.ssh, the ssh and gpg agents, gh, passage, /run/agenix,
+# the session bus or the compositor. they still share our uid, so
 # nix.settings.trusted-users must not contain us: a trusted nix user is root.
 {
   pkgs,
@@ -80,10 +80,6 @@ let
         --net-setup ${lib.escapeShellArg blockPrivateNetworks} \
         --persist "$HOME/.cache" \
         ${lib.concatMapStringsSep " " (path: ''--bind-try "$HOME/${path}" "$HOME/${path}"'') state} \
-        ${
-          # read-only: gh aliases would run outside the sandbox the next time we use them
-          ''--ro-bind-try "$HOME/.config/gh" "$HOME/.config/gh"''
-        } \
         -- ${lib.getExe pkgs.bash} -c 'cd "$0" && exec "$@"' "$PWD" ${exe} "$@"
     '';
 

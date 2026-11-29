@@ -4,7 +4,7 @@ This is NixOS. Any program is available on demand — do not conclude a tool is
 missing because `command -v` finds nothing, and do not work around its absence.
 
     nix shell nixpkgs#<pkg> --command <cmd> [args]     # one-off
-    nix shell nixpkgs#gh --command gh pr list          # e.g. gh, jq, ripgrep, httpie
+    nix shell nixpkgs#jq --command jq . data.json      # e.g. jq, ripgrep, httpie
     nix run nixpkgs#<pkg> -- [args]                    # when the binary shares the package name
 
 Already in `PATH` and needing no wrapper: `git`, `python3`, `deno`, `chromium`,
@@ -14,17 +14,10 @@ Already in `PATH` and needing no wrapper: `git`, `python3`, `deno`, `chromium`,
 
 You run in a sandbox rooted at the git checkout you were started in (or, if I
 passed `--here`, at the directory itself): no ssh or gpg agent, no `~/.ssh`, no
-secrets, no route to the LAN. gh is logged in, its config read-only.
+secrets, no route to the LAN, no GitHub login.
 
-Commits come out unsigned; I re-sign them with `git rebase -S`. ssh remotes
-are unreachable, so push to GitHub over https with gh's token, through a `gh`
-remote kept in the checkout's `.git/config`:
-
-    url=https://github.com/<owner>/<repo>
-    git remote add gh $url                       # once per checkout
-    git config credential.$url.helper ''         # drop inherited helpers
-    git config --add credential.$url.helper '!nix run nixpkgs#gh -- auth git-credential'
-    git push gh <branch>
+Commits come out unsigned; I re-sign them with `git rebase -S` and push them
+myself. Commit, then tell me what to push where.
 
 # My git server
 
