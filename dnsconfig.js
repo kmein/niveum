@@ -89,4 +89,5 @@ D("xn--kiern-0qa.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600)
     CNAME("logotheca", GITHUB_USER + ".github.io."),
     A("meteora",ful),
     TXT("@", "google-site-verification=uoey13jSjqFvRljDsQF5bn6x_DI2r80jS2bZc1cVvXU"),
+    TXT("_github-pages-challenge-kmein", "91fab1c8b63c92512006ecbb7a2c7f"),
 );
