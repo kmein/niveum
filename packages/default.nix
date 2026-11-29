@@ -10,22 +10,15 @@ pkgs: {
   # packaged from .bin/
   two56color = pkgs.callPackage ./256color.nix { };
   avesta = pkgs.callPackage ./avesta.nix { };
-  bvg = pkgs.callPackage ./bvg.nix { };
-  charinfo = pkgs.callPackage ./charinfo.nix { };
-  chunk-pdf = pkgs.callPackage ./chunk-pdf.nix { };
   csv2json = pkgs.callPackage ./csv2json.nix { };
   fix-sd = pkgs.callPackage ./fix-sd.nix { };
   json2csv = pkgs.callPackage ./json2csv.nix { };
   mushakkil = pkgs.callPackage ./mushakkil.nix { };
-  nix-haddock-index = pkgs.callPackage ./nix-haddock-index.nix { };
-  pdf-ocr = pkgs.callPackage ./pdf-ocr.nix { };
-  prospekte = pkgs.callPackage ./prospekte.nix { };
   readme = pkgs.callPackage ./readme.nix { };
 
   auc = pkgs.callPackage ./auc.nix { };
   kiwix-update = pkgs.callPackage ./kiwix-update.nix { };
   rfc-zim = pkgs.callPackage ./rfc-zim.nix { };
-  brassica = pkgs.callPackage ./brassica.nix { }; # TODO upstream
   dawn-editor = pkgs.callPackage ./dawn.nix { };
   text2pdf = pkgs.callPackage ./text2pdf.nix { }; # TODO upstream
   wttr = pkgs.callPackage ./wttr.nix { }; # TODO upstream
@@ -39,7 +32,6 @@ pkgs: {
   focus = pkgs.callPackage ./focus { };
 
   # krebs
-  brainmelter = pkgs.callPackage ./brainmelter.nix { };
   cyberlocker-tools = pkgs.callPackage ./cyberlocker-tools.nix { };
   hc = pkgs.callPackage ./hc.nix { };
   pls = pkgs.callPackage ./pls.nix { };
@@ -53,10 +45,7 @@ pkgs: {
   closest = pkgs.callPackage ./closest { };
   default-gateway = pkgs.callPackage ./default-gateway.nix { };
   depp = pkgs.callPackage ./depp.nix { };
-  dmenu-randr = pkgs.callPackage ./dmenu-randr.nix { };
   emailmenu = pkgs.callPackage ./emailmenu.nix { };
-  fkill = pkgs.callPackage ./fkill.nix { };
-  fzfmenu = pkgs.callPackage ./fzfmenu.nix { };
   gfs-fonts = pkgs.callPackage ./gfs-fonts.nix { };
   heuretes = pkgs.callPackage ./heuretes.nix { };
   image-convert-favicon = pkgs.callPackage ./image-convert-favicon.nix { };
@@ -81,9 +70,7 @@ pkgs: {
   vim-typewriter = pkgs.callPackage ./vim-typewriter.nix { };
   vimacs = pkgs.callPackage ./vimacs.nix { };
   polyglot = pkgs.callPackage ./polyglot.nix { };
-  q = pkgs.callPackage ./q.nix { };
   qrpaste = pkgs.callPackage ./qrpaste.nix { };
-  random-zeno = pkgs.callPackage ./random-zeno.nix { };
   scanned = pkgs.callPackage ./scanned.nix { };
   sdcv-dictionaries = pkgs.callPackage ./sdcv-dictionaries.nix { };
   stardict-tools = pkgs.callPackage ./stardict-tools.nix { };
@@ -95,7 +82,6 @@ pkgs: {
   unicodmenu = pkgs.callPackage ./unicodmenu.nix { };
   vodafone-calllog = pkgs.callPackage ./vodafone-calllog { };
   vorlesen = pkgs.callPackage ./vorlesen.nix { };
-  vg = pkgs.callPackage ./vg.nix { };
   klem = pkgs.callPackage ./klem { };
   radiorec = pkgs.callPackage ./radiorec.nix { };
   yt-dlp-master = pkgs.callPackage ./yt-dlp-master.nix { };

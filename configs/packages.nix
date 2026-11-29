@@ -76,9 +76,6 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    (pkgs.writers.writeDashBin "amfora" ''
-      ${pkgs.st}/bin/st -e ${pkgs.amfora}/bin/amfora
-    '')
     # INTERNET
     telegram-desktop
     brave
@@ -89,7 +86,6 @@ in
     lf
     # MEDIA
     ffmpeg
-    simplescreenrecorder
     imagemagick
     exiftool
     graphviz
@@ -103,7 +99,6 @@ in
     magic-wormhole-rs # file transfer
     # HARDWARE TOOLS
     gnome-disk-utility
-    arandr # xrandr for noobs
     portfolio # personal finance overview
     audacity
     calibre
@@ -152,7 +147,6 @@ in
     betacode # ancient greek betacode to unicode converter
     jq-lsp
     booksplit
-    dmenu-randr
     manual-sort
     wttr
     unicodmenu

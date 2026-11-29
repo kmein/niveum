@@ -51,7 +51,7 @@ docs/              # procedures done by hand, outside any deploy: adding and ret
 
 - Packages use `writers.writeDashBin`, `writers.writeBashBin`, or `writers.writePython3Bin`
 - Dependencies are referenced via `lib.getExe pkg` (main executable) or `lib.getExe' pkg "name"` (specific binary)
-- For packages needing many commands via PATH, use `lib.makeBinPath` instead (see `packages/prospekte.nix`)
+- For packages needing many commands via PATH, use `lib.makeBinPath` instead (see `packages/notemenu.nix`)
 - To add a package: create `packages/<name>.nix`, register it in `packages/default.nix` — the overlay and the flake `packages` output both derive from that map
 - The base web domain is `pkgs.lib.niveum.domain` (`kmein.de`); build subdomains as `"pad.${pkgs.lib.niveum.domain}"`, never as literals
 - Server-shared fragments live in configs/ and are imported from a host's configuration.nix: `nginx.nix` (recommended settings + ACME), `restic-client.nix` (backup repo/timer/secrets; the desktops get it through `backup.nix`), `server-packages.nix`
@@ -90,4 +90,3 @@ Custom lib injected via overlay into `pkgs.lib`. Unconventional — only availab
 ## Remaining Improvement Ideas
 
 1. **Break up configs/default.nix** into proper named files
-2. **Comment-disabled files** (configs/i3.nix, configs/bots/tlg-wotd.nix, makanek's menstruation/names/onlyoffice.nix) — decide to reenable or delete
