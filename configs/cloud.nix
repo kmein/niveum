@@ -29,7 +29,29 @@ in
         age = "7d";
         path = "${config.users.users.me.home}/sync/Downloads";
       }
+      {
+        type = "e";
+        age = "30d";
+        path = "${config.users.users.me.home}/.cache";
+      }
     ]
+    # aging out single files would corrupt these rather than shrink them: nix's
+    # caches are git object stores, rclone's vfs cache may hold unuploaded
+    # writes, iamb keeps its matrix session and e2ee keys in sqlite there
+    ++
+      map
+        (
+          path:
+          pkgs.lib.niveum.tmpfilesConfig {
+            type = "x";
+            path = "${config.users.users.me.home}/.cache/${path}";
+          }
+        )
+        [
+          "nix"
+          "rclone"
+          "iamb/profiles"
+        ]
     ++
       map
         (
