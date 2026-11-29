@@ -32,7 +32,6 @@
     ./agents
     ./kiwix
     ./uni.nix
-    ./lb.nix
     ./editor.nix
     ./packages.nix
     ./printing.nix
