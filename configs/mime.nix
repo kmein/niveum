@@ -33,7 +33,8 @@
           "image/x-tga"
           "image/x-xpixmap"
         ] (_: "nsxiv.desktop")
-        # every audio type an installed app claims, so audacity and shotcut take none
+        # every audio type an installed app claims, so audacity and shotcut take none,
+        # plus what shared-mime-info names real files that no app claims
         // lib.genAttrs [
           "audio/3gpp"
           "audio/3gpp2"
@@ -96,6 +97,7 @@
           "audio/x-ms-wax"
           "audio/x-ms-wma"
           "audio/x-musepack"
+          "audio/x-opus+ogg"
           "audio/x-pls"
           "audio/x-pn-aiff"
           "audio/x-pn-au"
