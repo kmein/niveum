@@ -39,7 +39,9 @@ function NO_MAIL() {
   ];
 }
 
-D("irideszenz.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), GITHUB_PAGES(), NO_MAIL());
+D("irideszenz.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), GITHUB_PAGES(), NO_MAIL(),
+  TXT("_github-pages-challenge-kmein", "65f3a2d7e132351f46d3778ddfebb9"),
+);
 
 D("kieranmeinhardt.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
   TXT("@", "google-site-verification=fsDy9oQ697HHALdnyTZ0A6Xqohp_bpcorHQ9re4_w2g"),
