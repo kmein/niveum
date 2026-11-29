@@ -18,7 +18,6 @@
     ./names.nix
     ./redirects.nix
     ./hedgedoc.nix
-    ./moinbot.nix
     ./divination
     ./radio-news.nix
     ./retiolum-map.nix
