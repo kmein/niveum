@@ -41,11 +41,11 @@ All zones live in `dnsconfig.js` and are managed with [dnscontrol](https://dnsco
 
 ```sh
 nix shell nixpkgs#dnscontrol --command dnscontrol check    # validate, no network
-nix shell nixpkgs#dnscontrol --command dnscontrol preview  # diff against the live zones
-nix shell nixpkgs#dnscontrol --command dnscontrol push     # apply
+HOSTINGDE_TOKEN=$(passage show api-keys/hosting.de) nix shell nixpkgs#dnscontrol --command dnscontrol preview  # diff against the live zones
+HOSTINGDE_TOKEN=$(passage show api-keys/hosting.de) nix shell nixpkgs#dnscontrol --command dnscontrol push     # apply
 ```
 
-Credentials are read from `creds.json` (untracked — the hosting.de API token). `dnscontrol write-types` regenerates `types-dnscontrol.d.ts` for editor completion.
+`creds.json` takes the hosting.de API token from `$HOSTINGDE_TOKEN`; it lives in passage as `api-keys/hosting.de`, outside every checkout an agent can read. `dnscontrol write-types` regenerates `types-dnscontrol.d.ts` for editor completion.
 
 ## Man pages as an epub
 

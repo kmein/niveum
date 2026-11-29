@@ -1,0 +1,6 @@
+{
+  "hostingde_primary": {
+    "TYPE": "HOSTINGDE",
+    "authToken": "$HOSTINGDE_TOKEN"
+  }
+}

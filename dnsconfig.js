@@ -30,14 +30,24 @@ function GITHUB_PAGES(subdomain) {
   ];
 }
 
-D("irideszenz.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), GITHUB_PAGES());
+/** no mail is sent from or received at this domain: receivers should refuse forgeries */
+function NO_MAIL() {
+  return [
+    MX("@", 0, "."),
+    TXT("@", "v=spf1 -all"),
+    TXT("_dmarc", "v=DMARC1; p=reject"),
+  ];
+}
 
-D("kieranmeinhardt.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(),
+D("irideszenz.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), GITHUB_PAGES(), NO_MAIL());
+
+D("kieranmeinhardt.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
   TXT("@", "google-site-verification=fsDy9oQ697HHALdnyTZ0A6Xqohp_bpcorHQ9re4_w2g"),
 );
 
 D("kmein.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE),
     DefaultTTL(600),
+    NO_MAIL(),
     A("@",ful, TTL(86400)),
     A("iching",ful),
     A("matomo",ful),
@@ -61,16 +71,16 @@ D("kmein.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE),
     A("www",makanek),
 );
 
-D("ptoros.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES());
+D("ptoros.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL());
 
-D("schilfpalast.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(),
+D("schilfpalast.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(86400), GITHUB_PAGES(), NO_MAIL(),
     TXT("@", "google-site-verification=FDQzjnqLsMaOajiy8IlAbWC7ARXJrvqEOhHcA2DiHNc"),
     TXT("@", "google-site-verification=Y9tNPaP6VcKZXq6R-a3G3_An1R680AxO0bqBUAymZIA"),
 );
 
-D("xn--kiern-0qa.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600),
+D("xn--kiern-0qa.de", REG_HOSTINGDE, DnsProvider(DNS_HOSTINGDE), DefaultTTL(600), NO_MAIL(),
     A("@",ful),
     CNAME("logotheca", GITHUB_USER + ".github.io."),
     A("meteora",ful),
-    TXT("@", "google-site-verification=uoey13jSjqFvRljDsQF5bn6x_DI2r80jS2bZc1cVvXU", TTL(86400)),
+    TXT("@", "google-site-verification=uoey13jSjqFvRljDsQF5bn6x_DI2r80jS2bZc1cVvXU"),
 );
