@@ -3,7 +3,6 @@ final: prev:
 import ../packages prev
 // {
   vimPlugins = prev.vimPlugins // {
-    cheat-sh = prev.callPackage ../packages/vimPlugins/cheat-sh.nix { };
     icalendar-vim = prev.callPackage ../packages/vimPlugins/icalendar-vim.nix { }; # TODO upstream
     jq-vim = prev.callPackage ../packages/vimPlugins/jq-vim.nix { }; # TODO upstream
     typst-vim = prev.callPackage ../packages/vimPlugins/typst-vim.nix { }; # TODO upstream

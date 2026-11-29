@@ -450,8 +450,8 @@
           # the station catalogue, now from syrinx
           streams = pkgs.radio-streams.tsv;
           # not in packages/: booksplit wraps a voidrice script,
-          # rfc and timer are re-exported from nixpkgs
-          inherit (pkgs) booksplit rfc timer;
+          # timer is re-exported from nixpkgs
+          inherit (pkgs) booksplit timer;
         }
       );
     };

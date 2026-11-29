@@ -132,7 +132,6 @@ in
     auc
     noise-waves
     stag
-    cheat-sh
     polyglot
     qrpaste
     radiorec
@@ -151,7 +150,6 @@ in
     mpv-iptv
     betacode # ancient greek betacode to unicode converter
     jq-lsp
-    literature-quote
     booksplit
     dmenu-randr
     manual-sort
@@ -175,7 +173,6 @@ in
     # kmein.slide
     termdown # countdown timer in terminal
     image-convert-tolino
-    rfc
     tag
     timer
     comma
