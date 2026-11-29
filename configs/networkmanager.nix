@@ -9,20 +9,13 @@
 
   networking.networkmanager = {
     enable = true;
-    plugins = [
-      pkgs.networkmanager-openvpn
-      pkgs.networkmanager-fortisslvpn
-    ];
+    plugins = [ pkgs.networkmanager-openvpn ];
     wifi.macAddress = "random";
     ethernet.macAddress = "random";
     unmanaged = [ "docker*" ];
   };
 
   users.users.me.extraGroups = [ "networkmanager" ];
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "NetworkManager-fortisslvpn-gnome-1.4.0"
-  ];
 
   # networkd would lease a second address on links nm already manages
   networking.useDHCP = lib.mkIf config.networking.useNetworkd false;
@@ -40,6 +33,5 @@
     pkgs.speedtest-cli
     pkgs.networkmanager-openvpn
     pkgs.networkmanagerapplet
-    pkgs.networkmanager-fortisslvpn
   ];
 }
