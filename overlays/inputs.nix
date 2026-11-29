@@ -5,7 +5,6 @@
   sis,
   agenix,
   scripts,
-  telebots,
   tinc-graph,
   sbox,
   epub-digest,
@@ -22,7 +21,6 @@ in
   pun-sort-api = scripts.packages.${system}.pun-sort-api;
   kuebelwagen = scripts.packages.${system}.kuebelwagen;
   sis = sis.packages.${system}.default;
-  telebots = telebots.packages.${system}.telebots;
   hesychius = scripts.packages.${system}.hesychius;
   onomap = scripts.packages.${system}.onomap;
   tinc-graph = tinc-graph.packages.${system}.tinc-graph;

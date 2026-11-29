@@ -29,7 +29,6 @@
     syrinx.flake = false;
     stockholm.url = "github:krebs/stockholm";
     stylix.url = "github:danth/stylix/release-26.05";
-    telebots.url = "github:kmein/telebots";
     tinc-graph.url = "github:kmein/tinc-graph";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     # someone else's dotfiles, run as us: bump by hand
@@ -50,8 +49,6 @@
     tinc-graph.inputs.fenix.follows = "fenix";
     pr-notifier.inputs.naersk.follows = "naersk";
     tinc-graph.inputs.naersk.follows = "naersk";
-
-    telebots.inputs.nixpkgs.follows = "nixpkgs-old";
 
     agenix.inputs.home-manager.follows = "home-manager";
 
@@ -109,7 +106,6 @@
       niphas,
       treefmt-nix,
       pr-notifier,
-      telebots,
       sis,
       stockholm,
       syrinx,
@@ -255,7 +251,6 @@
             wetter
             agenix
             scripts
-            telebots
             tinc-graph
             sis
             sbox
