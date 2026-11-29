@@ -15,7 +15,6 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ./hdmi.nix
     ../../configs/default.nix
     ../../configs/tlp.nix
     ../../configs/networkmanager.nix

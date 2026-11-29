@@ -146,7 +146,4 @@ in
       fi
     ''
   ) (languages // config.services.xserver.xkb.extraLayouts);
-
-  # improve held key rate
-  services.xserver.displayManager.sessionCommands = "${pkgs.xset}/bin/xset r rate 300 50";
 }
