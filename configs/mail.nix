@@ -255,8 +255,8 @@
             clean() {
               rm -rf "$d"
             }
-            ${pkgs.libreoffice}/bin/libreoffice --headless --convert-to pdf "$1" --outdir "$d"
-            ${pkgs.zathura}/bin/zathura "$d"/*.pdf
+            ${pkgs.abiword}/bin/abiword --to=pdf --to-name="$d/out.pdf" "$1"
+            ${pkgs.zathura}/bin/zathura "$d/out.pdf"
           '';
         in
         {

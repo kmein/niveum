@@ -236,8 +236,8 @@ in
     text2pdf
     lowdown
     glow # markdown to term
-    libreoffice-qt6-fresh
-    # gnumeric
+    abiword
+    gnumeric
     dia
     pandoc
     librsvg # pandoc depends on this to include SVG in documents
