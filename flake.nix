@@ -292,6 +292,7 @@
             # boot menu add init=/bin/sh
             { boot.loader.systemd-boot.editor = false; }
             niphas.nixosModules.nix
+            configs/nix-gc.nix
             niphas.nixosModules.shell
             configs/spacetime.nix
             configs/tor.nix
