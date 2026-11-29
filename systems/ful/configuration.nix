@@ -19,7 +19,7 @@
     ./redirects.nix
     ./hedgedoc.nix
     ./moinbot.nix
-    ./oracle
+    ./divination
     ./radio-news.nix
     ./retiolum-map.nix
     ./scrabble.nix

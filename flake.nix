@@ -296,7 +296,7 @@
           ];
           profiles.server = [
             configs/save-space.nix
-            configs/monitoring.nix
+            configs/prometheus-exporters.nix
           ];
         in
         {

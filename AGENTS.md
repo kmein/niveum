@@ -75,7 +75,7 @@ Custom lib injected via overlay into `pkgs.lib`. Unconventional — only availab
 
 ### 3. configs/ vs modules/ distinction blurry
 
-`configs/` has both stateless config fragments (spacetime.nix = timezone) and stateful ones (backup.nix, cloud.nix). `modules/` has proper option-declaring modules. Some configs/ files import from modules/.
+`configs/` has both stateless config fragments (spacetime.nix = timezone) and stateful ones (backup.nix, syncthing.nix). `modules/` has proper option-declaring modules. Some configs/ files import from modules/.
 
 ## Machines Overview
 

@@ -16,7 +16,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../configs/default.nix
-    ../../configs/tlp.nix
+    ../../configs/battery.nix
     ../../configs/networkmanager.nix
     ../../configs/home-wifi.nix
   ];

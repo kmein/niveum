@@ -64,12 +64,12 @@ Then run `nix run .#mock-secrets`, `git add` everything, and check that `nix eva
 
 - **Modules:**
   - in `flake.nix`, add the host's `nixos-hardware` module;
-  - in `configuration.nix`, import `configs/default.nix` and whichever of `networkmanager.nix`, `home-wifi.nix` and `tlp.nix` apply, and set `niveum.{batteryName,wirelessInterface,promptColours}`.
+  - in `configuration.nix`, import `configs/default.nix` and whichever of `networkmanager.nix`, `home-wifi.nix` and `battery.nix` apply, and set `niveum.{batteryName,wirelessInterface,promptColours}`.
 - **Syncthing:**
   1. Run `nix shell nixpkgs#syncthing --command syncthing generate --home $k/syncthing`. It logs the device ID; put it in `syncthingId`.
   2. Encrypt `cert.pem` and `key.pem` as `<host>-syncthing-cert.age` and `<host>-syncthing-key.age`.
   3. In `configuration.nix`, declare them as `age.secrets.syncthing-{cert,key}`.
-  4. Add the host to the folders' `devices` in `configs/cloud.nix`.
+  4. Add the host to the folders' `devices` in `configs/syncthing.nix`.
 - **User key:** the public half of the laptop's own ssh key goes into `sshKey`. Add `machines.<host>.sshKey` to `kieran.sshKeys` in `lib/default.nix`, which is what root, kfm and the service users everywhere accept.
 - **Shared laptop secrets:** add `system.<host>` to `laptops` and to the recipients of `wifi.age`, `restic-personal.age` and `restic-personal-ssh.age`. Set `lib.niveum.restic.group.<host> = "personal"`.
 - **`internalIp`:** reserve the address in the router. Its configuration isn't in this repo.

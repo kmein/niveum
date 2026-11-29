@@ -13,7 +13,7 @@ let
     extraName = "-vimacs";
     configure = {
       customRC = ''
-        source ${./vim-kmein/shared.vim}
+        source ${./vim-shared.vim}
         let g:conjure#client#scheme#stdio#command = "${lib.getExe' chez "petite"}"
         let g:conjure#client#scheme#stdio#prompt_pattern = "> $?"
       '';

@@ -22,9 +22,9 @@
     ./backup.nix
     ./mail.nix
     ./irc.nix
-    ./khal.nix
+    ./dav.nix
     ./focus.nix
-    ./cloud.nix
+    ./syncthing.nix
     ./hledger.nix
     ./agents
     ./kiwix

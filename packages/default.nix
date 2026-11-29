@@ -17,7 +17,7 @@ pkgs: {
   auc = pkgs.callPackage ./auc.nix { };
   kiwix-update = pkgs.callPackage ./kiwix-update.nix { };
   rfc-zim = pkgs.callPackage ./rfc-zim.nix { };
-  dawn-editor = pkgs.callPackage ./dawn.nix { };
+  dawn-editor = pkgs.callPackage ./dawn-editor.nix { };
   text2pdf = pkgs.callPackage ./text2pdf.nix { }; # TODO upstream
   wttr = pkgs.callPackage ./wttr.nix { }; # TODO upstream
   jsesh = pkgs.callPackage ./jsesh.nix { }; # TODO upstream
@@ -40,7 +40,7 @@ pkgs: {
   # my packages
   archive-org-downloader = pkgs.callPackage ./archive-org-downloader { };
   betacode = pkgs.callPackage ./betacode.nix { };
-  bring-out-the-gimp = pkgs.callPackage ./gimp.nix { };
+  bring-out-the-gimp = pkgs.callPackage ./bring-out-the-gimp.nix { };
   closest = pkgs.callPackage ./closest { };
   depp = pkgs.callPackage ./depp.nix { };
   emailmenu = pkgs.callPackage ./emailmenu.nix { };

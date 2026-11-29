@@ -10,9 +10,9 @@ let
     extraName = "-typewriter";
     configure = {
       customRC = ''
-        source ${./vim-kmein/shared.vim}
+        source ${./vim-shared.vim}
 
-        " wrap prose at word boundaries, without shared.vim's whitespace markers
+        " wrap prose at word boundaries, without vim-shared.vim's whitespace markers
         set linebreak breakindent nolist showbreak=
         noremap j gj
         noremap k gk

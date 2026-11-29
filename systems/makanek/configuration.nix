@@ -16,7 +16,7 @@ in
     ./monitoring
     ./share.nix
     ./soju.nix
-    ./tt-rss.nix
+    ./miniflux.nix
     ../../configs/nginx.nix
     ../../configs/restic-client.nix
     ../../configs/server-packages.nix

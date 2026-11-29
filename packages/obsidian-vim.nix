@@ -9,7 +9,7 @@ neovim.override {
   configure = {
     customRC = ''
       colorscheme catppuccin
-      source ${./vim-kmein/shared.vim}
+      source ${./vim-shared.vim}
 
       cd ${obsidiantVaultDirectory}
 
