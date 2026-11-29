@@ -210,6 +210,15 @@ in
           annotations.description = "the last successful restic backup on {{$labels.job}} was {{$value | humanizeDuration}} ago";
         }
         {
+          # BackupStale needs a timestamp; a host whose backup never succeeded has none.
+          # node_exporter_build_info: one series per scraped host, whatever it runs
+          alert = "BackupMissing";
+          expr = "node_exporter_build_info unless on (job) restic_backup_success_timestamp_seconds";
+          for = "26h";
+          labels.host = "{{ $labels.job }}";
+          annotations.description = "{{$labels.job}} has never recorded a successful restic backup";
+        }
+        {
           alert = "PostgresDown";
           expr = "pg_up == 0";
           for = "5m";
