@@ -191,7 +191,6 @@
       # TODO overlay for packages
 
       nixosModules = {
-        system-dependent = import modules/system-dependent.nix;
         telegram-bot = import modules/telegram-bot.nix;
         mail = import modules/mail.nix {
           wrapperModules = wrappers.wrapperModules // self.wrapperModules;
@@ -292,7 +291,6 @@
             }
             nix-index-database.nixosModules.default
             stylix.nixosModules.stylix
-            self.nixosModules.system-dependent
           ];
           profiles.server = [
             configs/save-space.nix

@@ -64,7 +64,7 @@ Then run `nix run .#mock-secrets`, `git add` everything, and check that `nix eva
 
 - **Modules:**
   - in `flake.nix`, add the host's `nixos-hardware` module;
-  - in `configuration.nix`, import `configs/default.nix` and whichever of `networkmanager.nix`, `home-wifi.nix` and `battery.nix` apply, and set `niveum.{batteryName,wirelessInterface,promptColours}`.
+  - in `configuration.nix`, import `configs/default.nix` and whichever of `networkmanager.nix`, `home-wifi.nix` and `battery.nix` apply.
 - **Syncthing:**
   1. Run `nix shell nixpkgs#syncthing --command syncthing generate --home $k/syncthing`. It logs the device ID; put it in `syncthingId`.
   2. Encrypt `cert.pem` and `key.pem` as `<host>-syncthing-cert.age` and `<host>-syncthing-key.age`.

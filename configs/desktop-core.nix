@@ -134,7 +134,6 @@
     ./clipboard.nix
     ./fonts.nix
     ./htop.nix
-    ./lix.nix
     ./graphical
     ./keyboard
     ./mpv.nix

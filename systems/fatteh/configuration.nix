@@ -30,12 +30,6 @@
 
   hardware.facter.reportPath = ./facter.json;
 
-  niveum = {
-    batteryName = "BAT1";
-    wirelessInterface = "wlp3s0";
-    promptColours.success = "blue";
-  };
-
   services.illum.enable = true;
 
   # ELAN touchscreen is haunted; hidden from libinput so every compositor ignores it

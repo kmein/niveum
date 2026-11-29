@@ -26,12 +26,6 @@
     syncthing-key.file = ../../secrets/manakish-syncthing-key.age;
   };
 
-  niveum = {
-    batteryName = "BAT0";
-    wirelessInterface = "wlp3s0";
-    promptColours.success = "green";
-  };
-
   # Sandy Bridge (Gen6) HD Graphics 3000 has no hardware Vulkan driver
   # (anv is Gen9+, hasvk is Gen7-8), so wgpu falls back to software lavapipe,
   # which lacks SHADER_F16_IN_F32 and panics compiling iced_wgpu's f16 quad
