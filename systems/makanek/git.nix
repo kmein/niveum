@@ -33,10 +33,13 @@ let
       ephemeris-service = "astrology from the Swiss Ephemeris: service, CLI, tray";
       libswisseph-sys = "Swiss Ephemeris bindings for Rust, patched to build with GCC 14";
     };
+    coptic = {
+      coptic-ebooks = "epubs of coptic texts";
+      coptic-scriptorium-nix = "coptic NLP tooling for Nix(OS)";
+    };
     "epub tools" = {
       epub-digest = "epub digests of starred miniflux entries and readeck bookmarks, for an e-reader";
       man-epub = "epubs of man pages, vim help, info and nix manuals, for an e-reader";
-      coptic-ebooks = "epubs of coptic texts";
     };
     nixos = {
       niphas = "νιφάς 'snowflake' | portable configuration";
