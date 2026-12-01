@@ -45,6 +45,7 @@ let
       nsl = "NixOS Subsystem for Linux: other distributions as systemd-nspawn machines";
       panoptikon = "watch the world from NixOS";
       longhorn-linux = "NixOS XP";
+      typewriter-os = "distraction-free typewriter live OS with persistence";
     };
   };
   repos = lib.concatMapAttrs (
