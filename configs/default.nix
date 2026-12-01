@@ -33,6 +33,7 @@
     ./editor.nix
     ./packages.nix
     ./printing.nix
+    ./podman.nix
     ./tts
     {
       programs.zsh.interactiveShellInit = ''
