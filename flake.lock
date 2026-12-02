@@ -552,6 +552,7 @@
         "scripts": "scripts",
         "sgraebbel": "sgraebbel",
         "sis": "sis",
+        "sneakernet-nix": "sneakernet-nix",
         "stylix": "stylix",
         "syrinx": "syrinx",
         "tinc-graph": "tinc-graph",
@@ -634,6 +635,26 @@
       "original": {
         "type": "git",
         "url": "https://code.kmein.de/sis"
+      }
+    },
+    "sneakernet-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796223652,
+        "narHash": "sha256-A9iE7Dx0qd7sduUjl7+gS5bjCF1I7sQA+bO14dJTW+k=",
+        "ref": "master",
+        "rev": "6191c0a2e4346a176e4bea26405258b76a77c630",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://code.kmein.de/sneakernet-nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://code.kmein.de/sneakernet-nix"
       }
     },
     "stylix": {
