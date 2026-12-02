@@ -9,7 +9,7 @@ let
   # shared by every desktop; the sneakernet secret holds both keys
   publicKey = "vggwa4fcyah4gm4pbpffb06z5t6yzz75k9jnepxs942h90rz5bt0";
   address = "kieran@${publicKey}.alt";
-  from = "${pkgs.lib.niveum.kieran.name} <${address}>";
+  from = "kieran <${address}>";
   inherit (config.niveum.mail.users.me) maildir;
   inherit (config.services.sneakernet) package;
 in
@@ -39,14 +39,12 @@ in
   niveum.mail.users.me.aerc.accounts = {
     sneakermail = {
       inherit from;
-      realName = "kieran";
       source = "maildir://${maildir}/sneakermail";
       outgoing = lib.getExe' package "snsendmail";
       copy-to = "Sent";
     };
     sneakernews = {
       inherit from;
-      realName = "kieran";
       source = "maildir://${maildir}/sneakernews";
       outgoing = lib.getExe' package "snpostnews";
     };
