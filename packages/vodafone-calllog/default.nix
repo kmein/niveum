@@ -10,7 +10,11 @@
 # python for the AES-CCM the router's login needs
 (writers.writePython3Bin "vodafone-calllog" {
   libraries = [ python3.pkgs.cryptography ];
-  flakeIgnore = [ "E501" ];
+  # black breaks before binary operators; the list replaces flake8's defaults, which skip W503
+  flakeIgnore = [
+    "E501"
+    "W503"
+  ];
   # a script path, because the writer word-splits makeWrapperArgs
   makeWrapperArgs = lib.optionals (passwordCommand != null) [
     "--set-default"
