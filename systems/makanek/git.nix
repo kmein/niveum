@@ -29,6 +29,7 @@ let
       recht = "German law parser";
       sis = "k9s for systemd";
       muzakd = "procedurally generated music in Euterpea, streamed endlessly";
+      sneakernet-nix = "sneakernet, the LAN-and-feet message network, as Nix packages and a NixOS module";
     };
     "astrology tools" = {
       ephemeris-service = "astrology from the Swiss Ephemeris: service, CLI, tray";

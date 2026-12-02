@@ -21,6 +21,7 @@
     }
     ./backup.nix
     ./mail.nix
+    ./sneakernet.nix
     ./irc.nix
     ./dav.nix
     ./focus.nix

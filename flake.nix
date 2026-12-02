@@ -23,6 +23,7 @@
     nsl.url = "github:kmein/nsl";
     syrinx.url = "git+https://code.kmein.de/syrinx";
     syrinx.flake = false;
+    sneakernet-nix.url = "git+https://code.kmein.de/sneakernet-nix";
     stylix.url = "github:danth/stylix/release-26.05";
     tinc-graph.url = "github:kmein/tinc-graph";
     treefmt-nix.url = "github:numtide/treefmt-nix";
@@ -38,6 +39,7 @@
     epub-digest.inputs.nixpkgs.follows = "nixpkgs";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
     sgraebbel.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    sneakernet-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     panoptikon.inputs.nixpkgs.follows = "nixpkgs";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
