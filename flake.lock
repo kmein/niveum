@@ -644,11 +644,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796223652,
-        "narHash": "sha256-A9iE7Dx0qd7sduUjl7+gS5bjCF1I7sQA+bO14dJTW+k=",
-        "ref": "master",
-        "rev": "6191c0a2e4346a176e4bea26405258b76a77c630",
-        "revCount": 3,
+        "lastModified": 1796225192,
+        "narHash": "sha256-LadtmfDii0/6r2MzFZShY3PQnEn4/7pQoRdh05/Jn2E=",
+        "ref": "refs/heads/master",
+        "rev": "acf8a9c000a7383bdda8b5305a38fcd7fdabddab",
+        "revCount": 4,
         "type": "git",
         "url": "https://code.kmein.de/sneakernet-nix"
       },
