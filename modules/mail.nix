@@ -125,6 +125,15 @@ let
           default = { };
           description = "binds.conf contexts; `global` is written before the first section header.";
         };
+        aerc.accounts = mkOption {
+          type = types.attrsOf (types.attrsOf types.str);
+          default = { };
+          example.sneakermail = {
+            source = "maildir://~/Maildir/sneakermail";
+            outgoing = "snsendmail";
+          };
+          description = "accounts.conf sections without a server to sync or send through, shared by aerc and aerc-online.";
+        };
         notmuch = {
           enable = lib.mkEnableOption "notmuch indexing after each sync";
           settings = mkOption {
@@ -296,7 +305,9 @@ let
         wrapperModules.aerc.apply {
           inherit pkgs;
           inherit (userCfg.aerc) settings binds;
-          accounts = lib.genAttrs' accounts (account: lib.nameValuePair account.name (mkAccount account));
+          accounts =
+            lib.genAttrs' accounts (account: lib.nameValuePair account.name (mkAccount account))
+            // userCfg.aerc.accounts;
           accountOrder = [ primary.name ];
         };
     in
