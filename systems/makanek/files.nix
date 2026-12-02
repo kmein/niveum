@@ -12,7 +12,7 @@ in
     inherit root;
     enableACME = true;
     forceSSL = true;
-    extraConfig = pkgs.lib.niveum.wireguardOnly;
+    extraConfig = pkgs.lib.niveum.hyprspaceOnly;
     locations."/".extraConfig = ''
       autoindex on;
       charset UTF-8;

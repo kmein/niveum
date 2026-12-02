@@ -109,34 +109,32 @@ in
     (lib.catAttrs "retiolum" (lib.attrValues machines))
     (lib.catAttrs "hyprspace" (lib.attrValues machines))
   ];
-  # the wireguard network: only our own machines hold keys for it
-  wireguard = {
-    port = 51820;
-    # served only over wireguard: every peer resolves these to the serving host's wireguard address
-    names = {
-      makanek = map (sub: "${sub}.${domain}") [
-        "ledger"
-        "feed"
-        "files"
-        "prometheus"
-        "alertmanager"
-      ];
-      ful = map (sub: "${sub}.${domain}") [
-        "read"
-        "pocket"
-        "names"
-      ];
-    };
+  # served only over hyprspace: every peer resolves these to the serving host's hyprspace address
+  hyprspaceNames = {
+    makanek = map (sub: "${sub}.${domain}") [
+      "ledger"
+      "feed"
+      "files"
+      "prometheus"
+      "alertmanager"
+    ];
+    ful = map (sub: "${sub}.${domain}") [
+      "read"
+      "pocket"
+      "names"
+    ];
   };
-  # vhost extraConfig for the names above. ful runs strangers' code, so its
-  # address is a peer but gets no access
-  wireguardOnly = nginxAllow (
+  # vhost extraConfig for the names above. ful runs strangers' code, so it is a
+  # peer but gets no access. hyprspace does not check a packet's source against
+  # its sender, so ful can still forge one, but blindly: replies go to the owner.
+  # ipv6 only, since tailscale (on fatteh) drops 100.64.0.0/10 off its own interface
+  hyprspaceOnly = nginxAllow (
     [
       "127.0.0.1"
       "::1"
     ]
-    ++ lib.mapAttrsToList (_: m: m.wireguard.ip) (
-      lib.filterAttrs (name: m: m ? wireguard && name != "ful") machines
+    ++ lib.mapAttrsToList (_: m: m.hyprspace.ipv6) (
+      lib.filterAttrs (name: m: m.hyprspace or { } ? ipv6 && name != "ful") machines
     )
   );
   retiolumNetwork = [

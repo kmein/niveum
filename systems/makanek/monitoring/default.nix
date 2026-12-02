@@ -42,7 +42,7 @@ let
 in
 {
   services.nginx.virtualHosts =
-    lib.mapAttrs (_: vhost: vhost // { extraConfig = pkgs.lib.niveum.wireguardOnly; })
+    lib.mapAttrs (_: vhost: vhost // { extraConfig = pkgs.lib.niveum.hyprspaceOnly; })
       {
         ${lib.removePrefix "https://" config.services.prometheus.alertmanager.webExternalUrl} = {
           locations."/" = {

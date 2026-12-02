@@ -21,7 +21,7 @@ h=<host>; k=/dev/shm/$h; mkdir -m 700 $k
 ssh-keygen -t ed25519 -N '' -C "root@$h" -f $k/ssh_host_ed25519_key
 ```
 
-**Hyprspace.** The command prints the peer id; put it in `hyprspace.id`. The host's hyprspace addresses only exist after its first boot.
+**Hyprspace.** The command prints the peer id; put it in `hyprspace.id`. After the first boot, `ip addr show hyprspace` shows the host's addresses; put them in `hyprspace.ipv4`/`ipv6`. Without `ipv6` the host is left out of `hyprspaceOnly`.
 
 ```sh
 nix run github:hyprspace/hyprspace -- keygen --private-key-file $k/hyprspace

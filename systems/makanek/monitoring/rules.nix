@@ -8,9 +8,9 @@ let
   # otherwise duplicate every filesystem alert
   fs = ''fstype!~"tmpfs|ramfs|nsfs|squashfs|overlay|autofs|fuse.*",mountpoint!="/nix/store"'';
 
-  # physical interfaces only: traffic on tinc/hyprspace/wireguard is also counted
+  # physical interfaces only: traffic on tinc/hyprspace is also counted
   # on the underlying NIC, and container/loopback devices are not interesting
-  netdev = ''device!~"lo|veth.*|podman.*|docker.*|br-.*|virbr.*|tinc.*|hyprspace|niveum"'';
+  netdev = ''device!~"lo|veth.*|podman.*|docker.*|br-.*|virbr.*|tinc.*|hyprspace"'';
 in
 {
   groups = [

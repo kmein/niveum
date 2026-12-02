@@ -68,7 +68,7 @@ in
   services.nginx.virtualHosts.${domain} = {
     enableACME = true;
     forceSSL = true;
-    extraConfig = pkgs.lib.niveum.wireguardOnly;
+    extraConfig = pkgs.lib.niveum.hyprspaceOnly;
     locations."/".proxyPass = "http://127.0.0.1:${toString config.services.hledger-web.port}";
   };
 }

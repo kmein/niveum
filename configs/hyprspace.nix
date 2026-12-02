@@ -7,6 +7,7 @@
 let
   machines = import ../lib/machines.nix;
   hostname = config.networking.hostName;
+  inherit (pkgs.lib.niveum) hyprspaceNames;
   hyprspacePeers = lib.mapAttrsToList (name: host: {
     id = host.hyprspace.id;
     inherit name;
@@ -30,9 +31,16 @@ lib.mkIf (machines ? ${hostname} && machines.${hostname} ? hyprspace) {
 
   networking.hosts = lib.mapAttrs' (name: address: {
     name = address.ipv6;
-    value = [ "${name}.h" ];
+    value = [ "${name}.h" ] ++ hyprspaceNames.${name} or [ ];
   }) (lib.filterAttrs (name: address: address ? ipv6) pkgs.lib.niveum.hyprspaceAddresses);
 
   networking.firewall.allowedUDPPorts = [ 8001 ];
   networking.firewall.allowedTCPPorts = [ 8001 ];
+
+  assertions = map (name: {
+    assertion = lib.hasInfix pkgs.lib.niveum.hyprspaceOnly (
+      config.services.nginx.virtualHosts.${name}.extraConfig or ""
+    );
+    message = "${name} is in lib.niveum.hyprspaceNames.${hostname}, but its vhost is not hyprspaceOnly";
+  }) (hyprspaceNames.${hostname} or [ ]);
 }
