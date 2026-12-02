@@ -28,6 +28,7 @@ let
       leitner = "orthodox implementation of Leitner's spaced repetition";
       recht = "German law parser";
       sis = "k9s for systemd";
+      muzakd = "procedurally generated music in Euterpea, streamed endlessly";
     };
     "astrology tools" = {
       ephemeris-service = "astrology from the Swiss Ephemeris: service, CLI, tray";
