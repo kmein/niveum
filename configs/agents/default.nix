@@ -108,6 +108,7 @@ in
     package = null;
     context = ./instructions.md;
     skills.astrology = ./skills/astrology;
+    skills.doc-critique-loop = ./skills/doc-critique-loop;
     skills.verdeutschung = ./skills/verdeutschung;
   };
 
