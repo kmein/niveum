@@ -328,11 +328,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795269539,
-        "narHash": "sha256-Vga7dWkcwiHhK539k/ASDDjv8Mm1Ggn3GFLYlGxIQbM=",
+        "lastModified": 1796371450,
+        "narHash": "sha256-AFJdwZXZ1QBDVz10JJ3JFb8Uj9CgbN26tSSrHNbueGQ=",
         "owner": "krebs",
         "repo": "kartei",
-        "rev": "352c87e7b32159379e981654cf53c2991f9f3998",
+        "rev": "cc24668255a02cb7e5ac4732e5539c5c16e0ba88",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1794552581,
-        "narHash": "sha256-qXFIqA6FCcx7XeDzw0ZNlkDT9UiCzrNDwK8RuU8RcHM=",
+        "lastModified": 1796214477,
+        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f1e5c356f35d07e7b71a6b5e6c9338e0b029e0c0",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "github"
       },
       "original": {
@@ -779,11 +779,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795428426,
-        "narHash": "sha256-rT+hOB96Fp9ALxIbkfk7rWunAuULPda6aKr9+uGCafA=",
+        "lastModified": 1791150519,
+        "narHash": "sha256-fyveJ++QrDxbWvSxz7TPKPschB3hYtmkXm2k22MIhYQ=",
         "owner": "Mic92",
         "repo": "tincr",
-        "rev": "457908ae775007e3f26fe5857a6ccab5eb4db2da",
+        "rev": "7af9101b51cdf8d46fb37bc014246bbafb0c3e43",
         "type": "github"
       },
       "original": {
