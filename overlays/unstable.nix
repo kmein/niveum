@@ -6,6 +6,8 @@ let
     inherit (prev.stdenv.hostPlatform) system;
     config = {
       allowUnfree = true;
+      # zotero's gecko runtime, mozilla's binary of an eol esr; on stable it is compiled from source
+      allowInsecurePredicate = pkg: prev.lib.getName pkg == "firefox-esr-140-bin-unwrapped";
     };
   };
 in
@@ -13,6 +15,7 @@ in
   inherit (unstablePkgs)
     spotify
     niri
+    zotero
     ;
   # inference only: training and japanese would pull in torch and dictionaries worth gigabytes
   piper-tts =
