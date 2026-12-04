@@ -14,7 +14,8 @@
     loader = {
       systemd-boot = {
         enable = true;
-        configurationLimit = 3;
+        # the uncompressed aarch64 Image is ~61 MiB, three kernels overflow the esp
+        configurationLimit = 2;
       };
       efi.canTouchEfiVariables = true;
     };
