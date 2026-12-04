@@ -38,6 +38,7 @@ pkgs: {
   untilport = pkgs.callPackage ./untilport.nix { };
 
   # my packages
+  abroad = pkgs.callPackage ./abroad.nix { };
   archive-org-downloader = pkgs.callPackage ./archive-org-downloader { };
   betacode = pkgs.callPackage ./betacode.nix { };
   bring-out-the-gimp = pkgs.callPackage ./bring-out-the-gimp.nix { };

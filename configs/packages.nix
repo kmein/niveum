@@ -137,6 +137,7 @@ in
     '')
 
     niveum-ssh
+    abroad
 
     spotify
     playerctl
