@@ -19,6 +19,18 @@ in
     (unstablePkgs.piper-tts.override {
       withTrain = false;
       withJapanese = false;
+      # russian honours stress marks (U+0301) only since 2026-03
+      espeak-ng = unstablePkgs.espeak-ng.overrideAttrs {
+        version = "1.52.0.1-unstable-2026-11-19";
+        src = unstablePkgs.fetchFromGitHub {
+          owner = "espeak-ng";
+          repo = "espeak-ng";
+          rev = "ee9fa7cc4704d683020526f47a9655f14c8d5f4c";
+          hash = "sha256-9loaRX8pzaJrKAJ8e3BipCVOSWmH9zybB643o6uyQ4I=";
+        };
+        # upstream has the others; the mbrola one is moot, piper builds without mbrola
+        patches = [ ];
+      };
     }).overridePythonAttrs
       {
         # piper.train imports torch
