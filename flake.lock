@@ -20,6 +20,22 @@
         "type": "github"
       }
     },
+    "agent-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796051445,
+        "narHash": "sha256-Pqx/s/QdyNF63jaYKomoSoYDZM/Sdl5+7g05GesJRSw=",
+        "owner": "janestreet",
+        "repo": "agent_skills",
+        "rev": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "janestreet",
+        "repo": "agent_skills",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -365,6 +381,7 @@
     },
     "niphas": {
       "inputs": {
+        "agent-skills": "agent-skills",
         "nixpkgs": [
           "nixpkgs-unstable"
         ],
@@ -376,11 +393,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793995906,
-        "narHash": "sha256-w/NIOAGuWqZflpTd0xf83NXvML8n2IIXSrM4cFSR6vE=",
+        "lastModified": 1796423262,
+        "narHash": "sha256-A8qZjksI3sucLnmsfk3+9VeF4Y1+4++h+p2SevZk7S4=",
         "ref": "refs/heads/master",
-        "rev": "33aebbc5f562898296d66702b1e112b18798fe96",
-        "revCount": 107,
+        "rev": "f8d056f9a4d59698e904401cb055390b2f65569c",
+        "revCount": 108,
         "type": "git",
         "url": "https://code.kmein.de/niphas"
       },

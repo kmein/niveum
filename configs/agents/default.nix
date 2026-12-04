@@ -1,4 +1,4 @@
-# instructions and skills for claude code; omp reads them from ~/.claude too.
+# instructions for claude code, skills from niphas; omp reads them from ~/.claude too.
 # proprietary skills stay unmanaged in ~/.claude/skills, out of this public repo.
 #
 # the agents run in sbox (bubblewrap + pasta): they see the git checkout they
@@ -107,16 +107,7 @@ in
     # for /model, /effort and plugin installs
     package = null;
     context = ./instructions.md;
-    skills.astrology = ./skills/astrology;
-    skills.doc-critique-loop = ./skills/doc-critique-loop;
-    skills.verdeutschung = ./skills/verdeutschung;
-  };
-
-  # not in skills: home-manager probes a derivation there with pathIsDirectory,
-  # which would build it during evaluation
-  home-manager.users.me.home.file.".claude/skills/socratic-tutor/SKILL.md".source = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/janestreet/agent_skills/469868f4489cbdbe178c775a0af05bb6bef63689/socratic-tutor/SKILL.md";
-    hash = "sha256-kZC2hECtmb5NhlxjuHk58jo2LvrAd2xaZ8k9FJi7Xjc=";
+    inherit (self.inputs.niphas) skills;
   };
 
   environment.systemPackages = [
