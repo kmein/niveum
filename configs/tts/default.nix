@@ -52,11 +52,11 @@ let
       model = "sha256-0yLe0fHa/+q0G7rNQ9b2Ksg6Sl1NY6KXqjnzRfUGs1g=";
       config = "sha256-8MwvT1PWAnSnm/bsnY0XwC4YiuPHzBcPbTCKl1JsNRs=";
     };
-    ru_RU-ruslan-medium = {
+    ru_RU-irina-medium = {
       language = "ru";
-      type = "MALE1";
-      model = "sha256-cqX4jgsgkoBk60XYjh2qIfivYtGGE1gNMsu0rtSNz38=";
-      config = "sha256-cGpPsXvDBKvQeAm1Ut6uYV5k3L/7+9CYVLo3ylnogRc=";
+      type = "FEMALE1";
+      model = "sha256-j/OCEtI9owC743BcZF5uW5R18L/eAVWOsXgT4irKqqo=";
+      config = "sha256-wuwouzjitZ6TuVmz5ANIwa/rvScvMP7V1BIF0I6Yqdc=";
     };
     # rapunzelina stretches and clips greek words at random
     el_GR-joy-medium = {
