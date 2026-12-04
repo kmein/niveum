@@ -142,6 +142,6 @@
     ./rofi.nix
     ./ssh.nix
     ./sound.nix
-    ./sudo.nix
+    ./run0.nix
   ];
 }

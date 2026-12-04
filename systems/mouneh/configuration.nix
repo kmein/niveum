@@ -45,7 +45,7 @@
 
   # the luks passphrase is the only gate
   users.users.me.hashedPassword = "";
-  security.sudo.wheelNeedsPassword = false;
+  security.run0.wheelNeedsPassword = false;
 
   # swaylock cannot unlock an empty password; Mod+Shift+W only drops
   # passage's identity

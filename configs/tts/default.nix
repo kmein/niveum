@@ -156,7 +156,7 @@ in
   systemd.user.services.piper = {
     description = "piper text to speech server";
     wantedBy = [ "default.target" ];
-    # root's user manager, started by nixos-rebuild's sudo, would take the port first
+    # root's user manager would take the port first
     unitConfig.ConditionUser = "!@system";
     serviceConfig.ExecStart = lib.escapeShellArgs [
       (lib.getExe pkgs.piper-tts-python)

@@ -294,6 +294,8 @@
             # nixpkgs keeps the editor on for compatibility; it lets anyone at the
             # boot menu add init=/bin/sh
             { boot.loader.systemd-boot.editor = false; }
+            # servers are entered as root over ssh; the desktops elevate with run0
+            { security.sudo.enable = false; }
             niphas.nixosModules.nix
             configs/nix-gc.nix
             niphas.nixosModules.shell

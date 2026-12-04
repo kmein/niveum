@@ -91,8 +91,13 @@ in
       eval "$(${lib.getExe pkgs.openconnect} --useragent=AnyConnect --authenticate \
         --external-browser=${lib.getExe' pkgs.xdg-utils "xdg-open"} vpn.fu-berlin.de)"
       [ -n "$COOKIE" ] || exit 1
-      echo "$COOKIE" | sudo ${lib.getExe pkgs.openconnect} --useragent=AnyConnect --cookie-on-stdin \
-        --servercert "$FINGERPRINT" --resolve "$RESOLVE" "$CONNECT_URL"
+      # a piped stdin would put run0 in pipe mode, where ctrl-c leaves openconnect running
+      cookie=$(mktemp)
+      trap 'rm -f "$cookie"' EXIT
+      printf '%s\n' "$COOKIE" > "$cookie"
+      ${lib.getExe' config.systemd.package "run0"} ${lib.getExe' pkgs.dash "dash"} -c \
+        'exec "$0" --useragent=AnyConnect --cookie-on-stdin --servercert "$1" --resolve "$2" "$3" < "$4"' \
+        ${lib.getExe pkgs.openconnect} "$FINGERPRINT" "$RESOLVE" "$CONNECT_URL" "$cookie"
     '')
   ];
 }

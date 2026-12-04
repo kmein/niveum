@@ -87,7 +87,7 @@ let
   # off until reboot or `unfocus resume`; focus.service is masked too, since it reapplies after sleep
   unfocus = pkgs.writers.writeDashBin "unfocus" ''
     set -e
-    [ "$(id -u)" = 0 ] || exec ${config.security.wrapperDir}/sudo "$0" "$@"
+    [ "$(id -u)" = 0 ] || exec ${lib.getExe' config.systemd.package "run0"} "$0" "$@"
     systemctl=${lib.getExe' config.systemd.package "systemctl"}
     case "''${1-}" in
       "")

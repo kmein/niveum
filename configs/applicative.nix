@@ -54,11 +54,12 @@
     ];
   };
 
-  security.sudo.extraRules = [
-    {
-      # still required for systemd-nspawn
-      users = [ config.users.users.applicative.name ];
-      commands = [ "ALL" ];
-    }
-  ];
+  # systemd-nspawn needs root; asg is not an admin, so run0 would ask for kfm's password
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.freedesktop.systemd1.manage-units" &&
+          subject.user == "${config.users.users.applicative.name}")
+        return polkit.Result.AUTH_SELF_KEEP;
+    });
+  '';
 }

@@ -74,9 +74,9 @@ It holds the restic repository from before the storagebox (`restic/`) and a mirr
 It is a second copy of the data that does not depend on Hetzner, frozen at its last refresh. To refresh it, attach it to a desktop and mount it at `/mnt`. `$KEY` is `kmein`'s ssh key:
 
 ```sh
-r() { sudo restic -r /mnt/restic --password-command "age -d -i $KEY $PWD/secrets/restic.age" "$@"; }
+r() { run0 restic -r /mnt/restic --password-command "$(command -v age) -d -i $KEY $PWD/secrets/restic.age" "$@"; }
 r backup --tag offsite <paths and excludes from configs/backup.nix>
-sudo rm -rf /mnt/niveum-secrets.git && sudo install -d -o "$USER" /mnt/niveum-secrets.git
+run0 rm -rf /mnt/niveum-secrets.git && run0 install -d -o "$USER" /mnt/niveum-secrets.git
 git clone -q --mirror secrets /mnt/niveum-secrets.git
 r check --read-data
 ```

@@ -22,7 +22,7 @@ pkgs.writeShellApplication {
     part() { lsblk -lnpo NAME,PARTLABEL "$disk" | awk -v l="$1" '$2 == l { print $1 }'; }
 
     # the system is already built by the caller; only disk access needs root
-    run() { sudo env PATH="$PATH" "$@"; }
+    run() { run0 env PATH="$PATH" "$@"; }
 
     if [ -z "$(part mouneh-crypt)" ]; then
       lsblk "$disk"
