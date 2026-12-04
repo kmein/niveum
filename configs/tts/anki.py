@@ -143,6 +143,9 @@ class Player(TTSProcessPlayer):
         assert match
         voice = match.voice
         assert isinstance(voice, Voice)
+        # espeak-ng, which phonemises for piper, ignores russian stress marks and misreads the letters around them
+        if voice.lang.startswith("ru"):
+            text = text.replace("\u0301", "")
         path = f"{self.temp_file_for_tag_and_voice(tag, voice)}-{tag.speed}.wav"
         if not os.path.exists(path):
             # the cache must not keep a half-written file
