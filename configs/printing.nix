@@ -1,6 +1,7 @@
 { pkgs, lib, ... }:
 let
-  hp-driver = pkgs.hplipWithPlugin;
+  # the officejet needs no plugin (models.dat: plugin=0), and the plugin is unfree, so never cached
+  hp-driver = pkgs.hplip;
 in
 {
   services.printing = {
