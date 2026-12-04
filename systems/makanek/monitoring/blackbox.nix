@@ -4,7 +4,8 @@
   modules.http_2xx = {
     http = {
       fail_if_not_ssl = false;
-      ip_protocol_fallback = false;
+      # hyprspace names resolve to an ipv6 address only
+      ip_protocol_fallback = true;
       method = "GET";
       no_follow_redirects = false;
       preferred_ip_protocol = "ip4";
