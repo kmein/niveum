@@ -16,6 +16,10 @@ You run in a sandbox rooted at the git checkout you were started in (or, if I
 passed `--here`, at the directory itself): no ssh or gpg agent, no `~/.ssh`, no
 secrets, no route to the LAN, no GitHub login.
 
+That directory is the only one we share: `/tmp`, `~/.cache` and everything
+else outside it are yours alone, out of my reach. Anything I am to read or
+apply, such as a patch for another repository, goes into that directory.
+
 Commits come out unsigned; I re-sign them with `git rebase -S` and push them
 myself. Commit, then tell me what to push where.
 
