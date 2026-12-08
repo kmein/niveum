@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -9,6 +10,11 @@ let
     # seconds, unlike the gui's days
     params.maxAge = toString (30 * 24 * 60 * 60);
   };
+  cfg = config.services.syncthing;
+  port = 22000;
+  folderPaths = lib.mapAttrsToList (_: folder: folder.path) cfg.settings.folders;
+  peers = removeAttrs pkgs.lib.niveum.syncthingDevices [ config.networking.hostName ];
+  inherit (pkgs.lib.niveum) firewall;
 in
 {
   systemd.user.services.systemd-tmpfiles-clean = {
@@ -87,13 +93,22 @@ in
   services.syncthing = {
     enable = true;
     user = "kfm";
-    openDefaultPorts = true;
     configDir = "/home/kfm/.config/syncthing";
     dataDir = "/home/kfm/.config/syncthing";
     cert = config.age.secrets.syncthing-cert.path;
     key = config.age.secrets.syncthing-key.path;
     settings = {
-      devices = pkgs.lib.niveum.syncthingIds;
+      devices = pkgs.lib.niveum.syncthingDevices;
+      options = {
+        listenAddresses = [ "tcp://:${toString port}" ];
+        # the devices' fixed addresses suffice
+        globalAnnounceEnabled = false;
+        localAnnounceEnabled = false;
+        relaysEnabled = false;
+        natEnabled = false;
+        urAccepted = -1;
+        crashReportingEnabled = false;
+      };
       folders = {
         "${config.users.users.me.home}/sync" = {
           devices = [
@@ -114,6 +129,51 @@ in
         };
       };
     };
+  };
+
+  networking.firewall = {
+    interfaces.hyprspace.allowedTCPPorts = [ port ];
+    extraCommands = firewall.addRules (
+      map (
+        source:
+        firewall.accept {
+          inherit source;
+          protocol = "tcp";
+          dport = port;
+        }
+      ) (lib.attrValues (lib.intersectAttrs peers pkgs.lib.niveum.localAddresses))
+    );
+  };
+
+  # the service's bind mounts need them
+  systemd.tmpfiles.rules = map (
+    path:
+    pkgs.lib.niveum.tmpfilesConfig {
+      type = "d";
+      inherit path;
+      mode = ":0755";
+      user = ":${config.users.users.me.name}";
+      group = ":${config.users.users.me.group}";
+    }
+  ) folderPaths;
+
+  systemd.services.syncthing.serviceConfig = pkgs.lib.niveum.hardening // {
+    ProtectHome = "tmpfs";
+    BindPaths = [ cfg.configDir ] ++ folderPaths;
+    # some secrets are readable by me
+    InaccessiblePaths = [ "-/run/agenix.d" ];
+    CapabilityBoundingSet = lib.mkForce "";
+    # go lists network interfaces over netlink
+    RestrictAddressFamilies = [
+      "AF_UNIX"
+      "AF_INET"
+      "AF_INET6"
+      "AF_NETLINK"
+    ];
+    # synced files keep ordinary modes
+    UMask = "0022";
+    # the syscall filter keeps syncthing from lowering its own priority
+    Nice = 10;
   };
 
   home-manager.users.me.services.syncthing.tray.enable = true;
