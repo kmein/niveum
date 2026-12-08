@@ -393,11 +393,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796423262,
-        "narHash": "sha256-A8qZjksI3sucLnmsfk3+9VeF4Y1+4++h+p2SevZk7S4=",
+        "lastModified": 1796718847,
+        "narHash": "sha256-lhp/5E1PYkXHTdiQh/j4YYn88F7Z4N3Wzi+r8TicThw=",
         "ref": "refs/heads/master",
-        "rev": "f8d056f9a4d59698e904401cb055390b2f65569c",
-        "revCount": 108,
+        "rev": "e829d7b6360904954af173511f01516814edbc8e",
+        "revCount": 109,
         "type": "git",
         "url": "https://code.kmein.de/niphas"
       },
