@@ -25,7 +25,6 @@ in
 
   services.sneakernet = {
     enable = true;
-    openFirewall = true;
     users.me = {
       configFile = config.age.secrets.sneakernet.path;
       mail.${address} = "${maildir}/sneakermail/INBOX";
@@ -35,6 +34,23 @@ in
       };
     };
   };
+
+  # sneakerd binds every interface; openFirewall would expose it to any network
+  networking.firewall =
+    let
+      rule = cmd: source: proto: "${cmd} -A nixos-fw -s ${source} -p ${proto} --dport 44918 -j nixos-fw-accept";
+      rules = lib.concatMap (proto: [
+        (rule "iptables" "10.0.0.0/8" proto)
+        (rule "iptables" "172.16.0.0/12" proto)
+        (rule "iptables" "192.168.0.0/16" proto)
+        (rule "ip6tables" "fe80::/10" proto)
+        (rule "ip6tables" "fc00::/7" proto)
+      ]) [ "tcp" "udp" ];
+    in
+    {
+      extraCommands = lib.concatStringsSep "\n" rules;
+      extraStopCommands = lib.concatStringsSep "\n" (map (r: "${lib.replaceStrings [ "-A" ] [ "-D" ] r} || true") rules);
+    };
 
   niveum.mail.users.me.aerc.accounts = {
     sneakermail = {

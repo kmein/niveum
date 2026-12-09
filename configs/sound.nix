@@ -18,6 +18,12 @@
     publish.userServices = true;
   };
 
+  # llmnr lets anyone on the lan answer name lookups, to capture credentials
+  services.resolved.settings.Resolve = {
+    LLMNR = "no";
+    MulticastDNS = "no"; # avahi does mdns
+  };
+
   environment.systemPackages = [
     pkgs.pavucontrol
     pkgs.pulseaudio # for pactl
