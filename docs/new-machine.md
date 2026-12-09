@@ -70,7 +70,7 @@ Then run `nix run .#mock-secrets`, `git add` everything, and check that `nix eva
   2. Encrypt `cert.pem` and `key.pem` as `<host>-syncthing-cert.age` and `<host>-syncthing-key.age`.
   3. In `configuration.nix`, declare them as `age.secrets.syncthing-{cert,key}`.
   4. Add the host to the folders' `devices` in `configs/syncthing.nix`.
-  5. Give it an `internalIp` or a hyprspace address: discovery is off, so without either it does not sync.
+  5. It syncs only once it has a `hyprspace.ipv6` (see Installing): discovery is off.
 - **User key:** the public half of the laptop's own ssh key goes into `sshKey`. Add `machines.<host>.sshKey` to `kieran.sshKeys` in `lib/default.nix`, which is what root, kfm and the service users everywhere accept.
 - **Shared laptop secrets:** add `system.<host>` to `laptops` and to the recipients of `wifi.age`, `restic-personal.age` and `restic-personal-ssh.age`. Set `lib.niveum.restic.group.<host> = "personal"`.
 - **`internalIp`:** reserve the address in the router. Its configuration isn't in this repo.

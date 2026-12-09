@@ -13,8 +13,6 @@ let
   cfg = config.services.syncthing;
   port = 22000;
   folderPaths = lib.mapAttrsToList (_: folder: folder.path) cfg.settings.folders;
-  peers = removeAttrs pkgs.lib.niveum.syncthingDevices [ config.networking.hostName ];
-  inherit (pkgs.lib.niveum) firewall;
 in
 {
   systemd.user.services.systemd-tmpfiles-clean = {
@@ -131,19 +129,7 @@ in
     };
   };
 
-  networking.firewall = {
-    interfaces.hyprspace.allowedTCPPorts = [ port ];
-    extraCommands = firewall.addRules (
-      map (
-        source:
-        firewall.accept {
-          inherit source;
-          protocol = "tcp";
-          dport = port;
-        }
-      ) (lib.attrValues (lib.intersectAttrs peers pkgs.lib.niveum.localAddresses))
-    );
-  };
+  networking.firewall.interfaces.hyprspace.allowedTCPPorts = [ port ];
 
   # the service's bind mounts need them
   systemd.tmpfiles.rules = map (

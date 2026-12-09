@@ -218,12 +218,9 @@ in
   torAddresses = lib.mapAttrs (_: v: v.torAddress) (
     lib.filterAttrs (_: v: v ? "torAddress") machines
   );
-  # ipv6 only over hyprspace, as in hyprspaceOnly
   syncthingDevices = lib.mapAttrs (_: v: {
     id = v.syncthingId;
-    addresses =
-      lib.optional (v ? internalIp) "tcp://${v.internalIp}:22000"
-      ++ lib.optional (v.hyprspace or { } ? ipv6) "tcp://[${v.hyprspace.ipv6}]:22000";
+    addresses = lib.optional (v.hyprspace or { } ? ipv6) "tcp://[${v.hyprspace.ipv6}]:22000";
   }) (lib.filterAttrs (_: v: v ? "syncthingId") machines);
 
   machines = machines;
