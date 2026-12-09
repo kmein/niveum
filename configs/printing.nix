@@ -10,6 +10,26 @@ in
     # the printers are declared below with fixed URIs, so there is nothing to
     # discover; cups-browsed only parses untrusted network announcements
     browsed.enable = false;
+    # unix socket only: no tcp port, no web ui, nothing shared
+    listenAddresses = [ "/run/cups/cups.sock" ];
+    allowFrom = [ ];
+    browsing = false;
+    defaultShared = false;
+    openFirewall = false;
+    webInterface = false;
+    startWhenNeeded = true;
+  };
+
+  systemd.services.cups.serviceConfig = {
+    NoNewPrivileges = true;
+    PrivateTmp = true;
+    ProtectHome = true;
+    ProtectKernelTunables = true;
+    ProtectKernelModules = true;
+    ProtectControlGroups = true;
+    RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+    RestrictRealtime = true;
+    LockPersonality = true;
   };
 
   hardware.sane = {
@@ -22,13 +42,6 @@ in
     pkgs.simple-scan
     hp-driver
   ];
-
-  # allow connecting to .local printers
-  services.avahi = {
-    nssmdns4 = true;
-    enable = true;
-    openFirewall = true;
-  };
 
   # users.users.me.extraGroups is set in configs/default.nix which defines the "me" user
 
