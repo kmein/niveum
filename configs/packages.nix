@@ -99,7 +99,6 @@ in
     image-convert-favicon
     ipa # XSAMPA to IPA converter
     pls
-    mpv-tv
     betacode # ancient greek betacode to unicode converter
     jq-lsp
     booksplit

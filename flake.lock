@@ -713,11 +713,11 @@
     "syrinx": {
       "flake": false,
       "locked": {
-        "lastModified": 1794378687,
-        "narHash": "sha256-oiNdW2ad2CLhRiBpzuP8xkcDc9wJMhrcbYIFfU1fkDE=",
+        "lastModified": 1796808035,
+        "narHash": "sha256-EiJtIEcZrCybDc2PDMp7a5qP4SNN8gZ34794O9ijsns=",
         "ref": "refs/heads/master",
-        "rev": "ead91294d05c9eaf82e025288e048ad37f261f8b",
-        "revCount": 28,
+        "rev": "7ace166874af79835ac2c1a8ab59f86b052bd8fc",
+        "revCount": 31,
         "type": "git",
         "url": "https://code.kmein.de/syrinx"
       },

@@ -56,7 +56,6 @@ pkgs: {
   man-pdf = pkgs.callPackage ./man-pdf.nix { };
   manual-sort = pkgs.callPackage ./manual-sort.nix { };
   miniflux-podcasts = pkgs.callPackage ./miniflux-podcasts { };
-  mpv-tv = pkgs.callPackage ./mpv-tv.nix { };
   new-mac = pkgs.callPackage ./new-mac.nix { };
   noise-waves = pkgs.callPackage ./noise-waves.nix { };
   notemenu = pkgs.callPackage ./notemenu.nix { };
