@@ -28,6 +28,7 @@ let
       leitner = "orthodox implementation of Leitner's spaced repetition";
       recht = "German law parser";
       sis = "k9s for systemd";
+      flake-du = "show how much disk space each input of a nix flake takes";
       muzakd = "procedurally generated music in Euterpea, streamed endlessly";
       sneakernet-nix = "sneakernet, the LAN-and-feet message network, as Nix packages and a NixOS module";
     };
