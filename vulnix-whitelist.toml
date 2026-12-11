@@ -39,3 +39,59 @@ cve = [ "CVE-2026-111497" ]
 # apple's macos fix, long fixed in cups itself
 ["cups-2.4.19"]
 cve = [ "CVE-2022-26691" ]
+
+# ada url parser, not ada.cx
+["ada-3.4.4"]
+cve = [ "CVE-2024-9410" ]
+
+# haskell async library, not the node module
+["async-2.2.6"]
+cve = [ "CVE-2021-43138" ]
+
+# haskell network library, matched to other products called network
+["network-3.2.8.0"]
+cve = [ "CVE-2021-35047", "CVE-2021-35048", "CVE-2021-35049", "CVE-2021-35050", "CVE-2022-0486", "CVE-2022-0997", "CVE-2022-24388", "CVE-2022-24389", "CVE-2022-24390", "CVE-2022-24391", "CVE-2022-24392", "CVE-2022-24393", "CVE-2022-24394" ]
+
+# liborc of gstreamer, not apache orc
+["orc-0.4.41"]
+cve = [ "CVE-2025-47436" ]
+
+# liborc of gstreamer, not apache orc
+["orc-0.4.44"]
+cve = [ "CVE-2025-47436" ]
+
+# php itself, not the sproctor php-calendar app
+["php-calendar-8.4.28"]
+cve = [ "CVE-2022-4455" ]
+
+# haskell safe library, not f-secure safe
+["safe-0.3.21"]
+cve = [ "CVE-2021-33594", "CVE-2021-33595", "CVE-2021-33596", "CVE-2021-40834", "CVE-2021-40835", "CVE-2021-44751", "CVE-2022-28868", "CVE-2022-28869", "CVE-2022-28870", "CVE-2022-28872", "CVE-2022-28873", "CVE-2022-38163", "CVE-2022-38164", "CVE-2022-47524" ]
+
+# google snappy, not the php wrapper knp-snappy
+["snappy-1.2.2"]
+cve = [ "CVE-2023-28115", "CVE-2023-41330" ]
+
+# haskell vault library, not hashicorp vault
+["vault-0.3.1.6"]
+cve = [ "CVE-2021-27400", "CVE-2021-3024", "CVE-2021-38554", "CVE-2021-41802", "CVE-2022-41316", "CVE-2023-0620", "CVE-2023-0665", "CVE-2023-2121", "CVE-2023-24999", "CVE-2023-25000", "CVE-2023-6337", "CVE-2024-2048", "CVE-2024-8365", "CVE-2025-4166", "CVE-2025-6011", "CVE-2025-6014", "CVE-2025-6037", "CVE-2026-5807" ]
+
+# haskell warp web server, not cloudflare warp
+["warp-3.4.9"]
+cve = [ "CVE-2022-2145", "CVE-2022-2225", "CVE-2022-3320", "CVE-2022-3512", "CVE-2022-4428", "CVE-2022-4457", "CVE-2023-0238", "CVE-2023-0652", "CVE-2023-0654", "CVE-2023-1412", "CVE-2023-1862", "CVE-2023-2754", "CVE-2025-0651" ]
+
+# haskell binding, which links the system zlib
+["zlib-0.7.1.1"]
+cve = [ "CVE-2022-37434", "CVE-2023-45853", "CVE-2023-6992", "CVE-2026-22184", "CVE-2026-27820" ]
+
+# ruby zlib gem and cloudflare zlib fork, not zlib itself
+["zlib-1.4"]
+cve = [ "CVE-2023-6992", "CVE-2026-27820" ]
+
+# apple's macos fix, long fixed in cups itself
+["cups-2.4.20"]
+cve = [ "CVE-2022-26691" ]
+
+# fixed up to 2.43, in nixpkgs patches for 2.42
+["glibc-2.44-57"]
+cve = [ "CVE-2026-5435", "CVE-2026-6238" ]
