@@ -142,6 +142,18 @@
                 ''
               );
             };
+            # matches by name and version, so already patched CVEs show up too
+            vulnix = {
+              type = "app";
+              program = toString (
+                pkgs.writers.writeDash "vulnix" ''
+                  host=''${1:?usage: nix run .#vulnix -- <host> [vulnix args]}
+                  shift
+                  drv=$(nix eval --raw ".?submodules=1#nixosConfigurations.$host.config.system.build.toplevel.drvPath") || exit 1
+                  exec ${lib.getExe pkgs.vulnix} --closure "$@" "$drv"
+                ''
+              );
+            };
           }
           (builtins.listToAttrs (
             map (
