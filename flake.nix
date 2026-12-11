@@ -151,7 +151,7 @@
                   host=''${1:?usage: nix run .#vulnix -- <host> [vulnix args]}
                   shift
                   out=$(nix build --no-link --print-out-paths ".?submodules=1#nixosConfigurations.$host.config.system.build.toplevel") || exit 1
-                  exec ${lib.getExe pkgs.vulnix} --closure "$@" "$out"
+                  exec ${lib.getExe pkgs.vulnix} --closure --whitelist ${./vulnix-whitelist.toml} "$@" "$out"
                 ''
               );
             };

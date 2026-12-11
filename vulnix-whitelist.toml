@@ -1,0 +1,6 @@
+# keyed by name-version, so a bump brings its findings back
+# add an entry only after checking the CVE is fixed or not reachable here
+
+# every CVE below is fixed by nixpkgs' 2.42-master.patch
+["glibc-2.42-103"]
+cve = [ "CVE-2025-15281", "CVE-2026-4046", "CVE-2026-4437", "CVE-2026-4438", "CVE-2026-5435", "CVE-2026-5450", "CVE-2026-5928", "CVE-2026-6238" ]
