@@ -19,3 +19,23 @@ cve = [ "CVE-2026-8376", "CVE-2026-13221", "CVE-2026-57432" ]
 
 ["perl-5.42.3-env"]
 cve = [ "CVE-2026-8376", "CVE-2026-13221", "CVE-2026-57432" ]
+
+# debian's avahi packaging, not the upstream daemon
+["avahi-0.8"]
+cve = [ "CVE-2021-26720" ]
+
+# python's dash plotting framework, not the shell
+["dash-0.5.13.3"]
+cve = [ "CVE-2024-21485" ]
+
+# fixed in 1.14.4; the derivation name carries no minor version
+["dbus-1"]
+cve = [ "CVE-2022-42010", "CVE-2022-42011", "CVE-2022-42012" ]
+
+# affects 1.0.3 through 1.2.0
+["brotli-1.2.1"]
+cve = [ "CVE-2026-111497" ]
+
+# apple's macos fix, long fixed in cups itself
+["cups-2.4.19"]
+cve = [ "CVE-2022-26691" ]
