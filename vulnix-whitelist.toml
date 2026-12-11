@@ -4,3 +4,18 @@
 # every CVE below is fixed by nixpkgs' 2.42-master.patch
 ["glibc-2.42-103"]
 cve = [ "CVE-2025-15281", "CVE-2026-4046", "CVE-2026-4437", "CVE-2026-4438", "CVE-2026-5435", "CVE-2026-5450", "CVE-2026-5928", "CVE-2026-6238" ]
+
+# jenkins git plugin cves, matched to git by name only
+["git-2.54.0"]
+cve = [ "CVE-2021-21684", "CVE-2022-30947", "CVE-2022-36882", "CVE-2022-36883", "CVE-2022-36884", "CVE-2022-38663" ]
+
+# ruby's zlib gem and cloudflare's zlib fork, not zlib itself
+["zlib-1.3.2"]
+cve = [ "CVE-2023-6992", "CVE-2026-27820" ]
+
+# nvd says fixed in 5.42.3-RC1, which this release follows
+["perl-5.42.3"]
+cve = [ "CVE-2026-8376", "CVE-2026-13221", "CVE-2026-57432" ]
+
+["perl-5.42.3-env"]
+cve = [ "CVE-2026-8376", "CVE-2026-13221", "CVE-2026-57432" ]
