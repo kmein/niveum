@@ -10,6 +10,8 @@
       boot.supportedFilesystems = [ "ntfs" ];
     }
     { nixpkgs.config.allowUnfree = true; }
+    # desktop apps (firefox) ask geoclue; servers have no use for it
+    { location.provider = "geoclue2"; }
     {
       boot.tmp.cleanOnBoot = true;
       boot.loader.timeout = 1;
