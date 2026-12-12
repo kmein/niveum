@@ -5,7 +5,7 @@ in
   manakish = {
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOiQEc8rTr7C7xVLYV7tQ99BDDBLrJsy5hslxtCEatkB";
     hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII0xN07s9u7j7Vl36gZ9olI0I/gw77GdUc5K7pRVEaEL";
-    internalIp = "192.168.0.31";
+    internalIp = "192.168.0.10";
     syncthingId = "AJVBWR2-VFFAGZF-7ZF5JAX-T63GMOG-NZ446WK-MC5E6WK-6X6Q2HE-QQA2JQ3";
     hyprspace = {
       id = "12D3KooWQrie3DUMzdHsCzRR2mtd7KRUsuZ8aVEYYJhnTRwHwqcA";
@@ -23,7 +23,7 @@ in
   fatteh = {
     sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIByreBjBEMJKjgpKLd5XZHIUUwIhNafVqN6OUOQpJa3y";
     hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK4mojLf0dyBks7XHD2AYr+v9l87qVeB74GQashbkQr8";
-    internalIp = "192.168.0.59";
+    internalIp = "192.168.0.139";
     syncthingId = "GSOGYT3-2GBHZXT-MNCTDIY-3BJIR4V-OHVOOMJ-ICVLKXR-U4C7RFB-HJOK3AC";
     hyprspace = {
       id = "12D3KooWDtuBQya6UnojediPEYfXjdddhoZrVLp7AszcJbrY9rdm";
