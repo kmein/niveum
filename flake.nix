@@ -19,7 +19,7 @@
     scripts.url = "git+https://code.kmein.de/to-hen";
     # Not a flake input proper: the overlay is imported directly so these
     # packages build against niveum's nixpkgs rather than syrinx's pin.
-    sis.url = "git+https://code.kmein.de/sis";
+    sis.url = "git+https://code.kmein.de/sis?ref=refs/tags/v1.0.1";
     nsl.url = "github:kmein/nsl";
     syrinx.url = "git+https://code.kmein.de/syrinx";
     syrinx.flake = false;

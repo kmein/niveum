@@ -344,11 +344,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796371450,
-        "narHash": "sha256-AFJdwZXZ1QBDVz10JJ3JFb8Uj9CgbN26tSSrHNbueGQ=",
+        "lastModified": 1797173462,
+        "narHash": "sha256-0w78YDSjNFyc1aRMsrn66kCmyn1TSWGZom5b4htRqug=",
         "owner": "krebs",
         "repo": "kartei",
-        "rev": "cc24668255a02cb7e5ac4732e5539c5c16e0ba88",
+        "rev": "b96f845a02e18f12488bc5c3c633ddd661de3d70",
         "type": "github"
       },
       "original": {
@@ -641,15 +641,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1790615956,
-        "narHash": "sha256-AfkM5Keq9MvYly4jpuwN/4ZKhOHHD+o3rDUmRECw6xI=",
-        "ref": "refs/heads/master",
-        "rev": "ed6869ef696ef1cedc552f6bc98cacf543f9b422",
-        "revCount": 17,
+        "lastModified": 1796852797,
+        "narHash": "sha256-BOW8AMZGkGn7mglw4iUut1SIdiNAITYIjqNB5n2NZNE=",
+        "ref": "refs/tags/v1.0.1",
+        "rev": "5af9f90cb431cec37a2b7699b0969674a150c0ec",
+        "revCount": 59,
         "type": "git",
         "url": "https://code.kmein.de/sis"
       },
       "original": {
+        "ref": "refs/tags/v1.0.1",
         "type": "git",
         "url": "https://code.kmein.de/sis"
       }
