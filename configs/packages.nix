@@ -49,7 +49,16 @@ in
   environment.systemPackages = with pkgs; [
     # INTERNET
     cro
-    ferdium
+    (pkgs.symlinkJoin {
+      name = "ferdium";
+      paths = [ pkgs.ferdium ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      # electron 43 kills the renderer when telegram calls SpeechRecognition.available()
+      postBuild = ''
+        wrapProgram $out/bin/ferdium \
+          --add-flags "--disable-blink-features=OnDeviceWebSpeechAvailable,InstallOnDeviceSpeechRecognition"
+      '';
+    })
     comaps # offline osm maps
     # MEDIA
     ffmpeg
