@@ -9,7 +9,7 @@
 
 ## Pressestimmen
 
-> das ist ja pure poesie —[riotbib](https://github.com/riotbib/)
+> das ist ja pure poesie —[lennartmueh](https://github.com/lennartmueh/)
 
 > Deine Configs sind wunderschön <3 —[flxai](https://github.com/flxai/)
 
