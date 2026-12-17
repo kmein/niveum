@@ -312,12 +312,73 @@ in
     enableACME = true;
     locations = {
       "/".proxyPass = "http://unix:${config.services.anubis.instances.code.settings.BIND}";
-      # Hide Anubis' anime mascot. The challenge page loads it as a plain
-      # <img> from this static path (embedded in the Anubis binary, so no file
-      # to swap and de-branding it upstream means the paid BotStopper build).
-      # Since the request is proxied through nginx, just answer it here with a
-      # 1x1 transparent GIF instead of forwarding it to Anubis.
-      "/.within.website/x/cmd/anubis/static/img/".extraConfig = "empty_gif;";
+      # anubis embeds its assets and only the paid build takes others, so nginx
+      # answers for them: the challenge looks like the cgit behind it
+      "= /.within.website/x/xess/xess.min.css".alias = pkgs.writeText "anubis.css" ''
+        html, body {
+          background: #fff;
+          color: #333;
+          font-family: sans-serif;
+          font-size: 10pt;
+        }
+        /* as wide as it gets, not as its text: the status changes every second */
+        main {
+          box-sizing: border-box;
+          width: 100%;
+          max-width: 50rem;
+          padding: 0 1rem;
+        }
+        h1 {
+          color: #000;
+          font-size: 250%;
+          font-weight: normal;
+        }
+        a {
+          color: blue;
+          text-decoration: none;
+        }
+        a:hover {
+          text-decoration: underline;
+        }
+        /* the logo at its own size, not stretched to the mascot's */
+        #image {
+          width: auto !important;
+          height: 64px;
+        }
+        /* room for what comes later, so nothing moves */
+        #status {
+          min-height: 2lh;
+        }
+        html #progress:not([style]) {
+          display: inline-block;
+          visibility: hidden;
+        }
+        /* html: anubis sets the bar's colours in a style element after this sheet */
+        html #progress {
+          outline: 1px solid #ccc;
+          border-radius: 0;
+          height: 1rem;
+        }
+        html .bar-inner {
+          background-color: #ccc;
+        }
+        footer {
+          margin-top: 2rem;
+          border-top: 3px solid #ccc;
+          color: #777;
+          font-size: 90%;
+        }
+        /* credits the mascot that is not shown */
+        footer p:nth-child(2) {
+          display: none;
+        }
+      '';
+      # every mood of the mascot
+      "~ ^/\\.within\\.website/x/cmd/anubis/static/img/".extraConfig = ''
+        alias ${pkgs.cgit}/cgit/cgit.png;
+        types { }
+        default_type image/png;
+      '';
     };
   };
 }
