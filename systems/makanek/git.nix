@@ -101,6 +101,13 @@ let
     );
     source-filter = "${pkgs.cgit}/lib/cgit/filters/syntax-highlighting.py";
   };
+  # the challenge page as cgit.krebsco.de has it (hrm's modules/anubis-krebs.nix)
+  krebsMascot = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/krebs/painload/25bb340f4d8d05bb3ab6792277951b77923e7010/cholerab/bling/krebs-v2.svg";
+    hash = "sha256-KRaYLj3iNmd/yDlmAuvjpEIhAoBOL733tGbfDk95MNQ=";
+  };
+  # the mascot's own red
+  krebsRed = "#E4002B";
 in
 {
   users.users.git = {
@@ -292,6 +299,43 @@ in
     };
   };
 
+  # the page's texts are compiled in: the locales are embedded as the json files
+  # they are, so they can be replaced in the binary, padded to their length
+  services.anubis.package =
+    pkgs.runCommand "anubis-${pkgs.anubis.version}"
+      {
+        inherit (pkgs.anubis) meta;
+        nativeBuildInputs = [ pkgs.perl ];
+      }
+      ''
+        cp ${pkgs.anubis}/bin/anubis anubis
+        chmod u+w anubis
+        # replace <count> <old> <new>: fails unless old is found count times
+        replace() {
+          N=$1 OLD=$2 NEW=$3 perl -0777 -i -pe '
+            my ($n, $old, $new) = @ENV{qw(N OLD NEW)};
+            die "$old: too short\n" if length $old < length $new;
+            $new .= " " x (length($old) - length($new));
+            my $found = s/\Q$old\E/$new/g;
+            die "$old: found $found times, not $n\n" unless $found == $n;
+          ' anubis
+        }
+        locales=${pkgs.anubis.src}/lib/localization/locales
+        for locale in $locales/*.json; do
+          old=$(grep -o '"making_sure_not_bot": *"[^"]*"' "$locale") || continue
+          replace 1 "$old" '"making_sure_not_bot": "hello! robot?"'
+        done
+        replace 1 ' <a href="https://bsky.app/profile/celphase.bsky.social"' \
+                  ' <a href="https://github.com/krebs"'
+        grep -ho '"celphase": *"[^"]*"' $locales/*.json | sort | uniq -c |
+        while read -r n old; do
+          replace "$n" "$old" "''${old/CELPHASE/krebs}"
+        done
+        # a cached script ran before the elements it uses were there
+        replace 1 'id="anubis-main" async' 'id="anubis-main" defer'
+        install -D anubis $out/bin/anubis
+      '';
+
   services.anubis.instances.code = {
     # no metrics server at all: anubis ignores an empty METRICS_BIND and falls back
     # to its built-in default, only the flag turns it off
@@ -313,13 +357,13 @@ in
     locations = {
       "/".proxyPass = "http://unix:${config.services.anubis.instances.code.settings.BIND}";
       # anubis embeds its assets and only the paid build takes others, so nginx
-      # answers for them: the challenge looks like the cgit behind it
+      # answers for them
       "= /.within.website/x/xess/xess.min.css".alias = pkgs.writeText "anubis.css" ''
         html, body {
-          background: #fff;
-          color: #333;
-          font-family: sans-serif;
-          font-size: 10pt;
+          background: #000;
+          color: ${krebsRed};
+          font-family: monospace;
+          color-scheme: dark;
         }
         /* as wide as it gets, not as its text: the status changes every second */
         main {
@@ -328,26 +372,19 @@ in
           max-width: 50rem;
           padding: 0 1rem;
         }
-        h1 {
-          color: #000;
-          font-size: 250%;
-          font-weight: normal;
-        }
         a {
-          color: blue;
-          text-decoration: none;
-        }
-        a:hover {
+          color: ${krebsRed};
           text-decoration: underline;
         }
-        /* the logo at its own size, not stretched to the mascot's */
-        #image {
-          width: auto !important;
-          height: 64px;
+        a:hover {
+          color: #FF8C00;
         }
         /* room for what comes later, so nothing moves */
-        #status {
+        html #status {
           min-height: 2lh;
+        }
+        html #image {
+          aspect-ratio: 640 / 520;
         }
         html #progress:not([style]) {
           display: inline-block;
@@ -355,29 +392,17 @@ in
         }
         /* html: anubis sets the bar's colours in a style element after this sheet */
         html #progress {
-          outline: 1px solid #ccc;
-          border-radius: 0;
-          height: 1rem;
+          outline-color: ${krebsRed};
         }
         html .bar-inner {
-          background-color: #ccc;
-        }
-        footer {
-          margin-top: 2rem;
-          border-top: 3px solid #ccc;
-          color: #777;
-          font-size: 90%;
-        }
-        /* credits the mascot that is not shown */
-        footer p:nth-child(2) {
-          display: none;
+          background-color: ${krebsRed};
         }
       '';
       # every mood of the mascot
       "~ ^/\\.within\\.website/x/cmd/anubis/static/img/".extraConfig = ''
-        alias ${pkgs.cgit}/cgit/cgit.png;
+        alias ${krebsMascot};
         types { }
-        default_type image/png;
+        default_type image/svg+xml;
       '';
     };
   };
