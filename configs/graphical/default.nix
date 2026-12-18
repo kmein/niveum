@@ -12,7 +12,7 @@
   services.dbus = {
     implementation = "broker";
     # needed for GNOME services outside of GNOME (?)
-    packages = [ pkgs.gcr ];
+    packages = [ pkgs.gcr_4 ];
   };
 
   services.getty.autologinOnce = true;

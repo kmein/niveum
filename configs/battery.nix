@@ -13,7 +13,6 @@
     "acpi_call"
   ];
   environment.systemPackages = [
-    pkgs.tpacpi-bat
     pkgs.powertop
   ];
 

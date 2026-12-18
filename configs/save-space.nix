@@ -10,5 +10,5 @@
   nix.gc.automatic = true;
   nix.gc.options = "--delete-older-than 14d";
   nix.optimise.automatic = true;
-  services.journald.extraConfig = "SystemMaxUse=500M";
+  services.journald.settings.Journal.SystemMaxUse = "500M";
 }

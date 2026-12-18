@@ -25,11 +25,6 @@ in
     "nginx"
   ];
 
-  security.dhparams = {
-    enable = true;
-    params.hedgedoc = { };
-  };
-
   services.hedgedoc = {
     enable = true;
     settings = {
@@ -48,7 +43,6 @@ in
       sslCAPath = [ "/etc/ssl/certs/ca-certificates.crt" ];
       sslCertPath = "/var/lib/acme/${domain}/cert.pem";
       sslKeyPath = "/var/lib/acme/${domain}/key.pem";
-      dhParamPath = config.security.dhparams.params.hedgedoc.path;
     };
   };
 
