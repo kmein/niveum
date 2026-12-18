@@ -68,6 +68,12 @@ let
       state,
     }:
     pkgs.writeShellScriptBin name ''
+      # --yolo runs the agent directly, without the sbox wrapper
+      if [ "''${1-}" = --yolo ]; then
+        shift
+        exec ${exe} "$@"
+      fi
+
       # sbox mounts the project read-write, so never start it above a checkout,
       # unless --here asks for this very directory
       if [ "''${1-}" = --here ]; then
