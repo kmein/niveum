@@ -101,6 +101,19 @@ let
     }).wrapper;
 in
 {
+  # omp reads custom providers from here only, not from the settings overlay;
+  # discovery asks the server what it serves, so no model is named here
+  home-manager.users.me.home.file.".omp/agent/models.yml".source =
+    (pkgs.formats.yaml { }).generate "models.yml"
+      {
+        providers.jack = {
+          baseUrl = "http://jack.r:8000/v1";
+          api = "openai-completions";
+          auth = "none";
+          discovery.type = "openai-models-list";
+        };
+      };
+
   home-manager.users.me.programs.claude-code = {
     enable = true;
     # the binary is the sandboxed one below; settings.json stays writable
