@@ -25,8 +25,8 @@ let
     '';
 
   egyptianHiero = zip-font "EgyptianHiero" {
-    url = "https://github.com/MKilani/Djehuty/archive/master.zip";
-    sha256 = "sha256-S3vZxdeBj57KJsF+zaZw7sQw8T+z1aVC2CnpnZ0/x2c=";
+    url = "https://github.com/MKilani/Djehuty/archive/8f69d42f0e5d864f31ba8f4410a92680edcfd13f.zip";
+    sha256 = "sha256-9XUfud31C6qxu4XVXjfXVYzPH92RlPQqdVw7pry3iPY=";
   };
   antinoou = zip-font "Antinoou" {
     url = "https://www.evertype.com/fonts/coptic/AntinoouFont.zip";
