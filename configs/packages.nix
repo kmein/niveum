@@ -48,7 +48,7 @@ in
 
   environment.systemPackages = with pkgs; [
     # INTERNET
-    cro
+    chromium-anon
     (pkgs.symlinkJoin {
       name = "ferdium";
       paths = [ pkgs.ferdium ];

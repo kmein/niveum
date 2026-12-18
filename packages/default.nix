@@ -24,7 +24,7 @@ pkgs: {
   trans = pkgs.callPackage ./trans.nix { }; # TODO upstream
   stag = pkgs.callPackage ./stag.nix { }; # TODO upstream
   morris = pkgs.callPackage ./morris.nix { };
-  cro = pkgs.callPackage ./cro.nix { };
+  chromium-anon = pkgs.callPackage ./chromium-anon.nix { };
   exodus = pkgs.callPackage ./exodus.nix { };
   focus = pkgs.callPackage ./focus { };
   gpod-utils = pkgs.callPackage ./gpod-utils { };
