@@ -14,7 +14,7 @@ import Data.Aeson
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC
 import qualified Data.ByteString.Lazy as BL
-import Data.Char (isSpace, toLower)
+import Data.Char (isControl, isSpace, toLower)
 import Data.Either (isRight)
 import Data.IORef
 import qualified Data.Map.Strict as M
@@ -166,6 +166,10 @@ sanitize n =
     . T.take n
     . T.map (\c -> if c < ' ' then ' ' else c)
 
+-- feed titles are untrusted and end up on the terminal
+title :: Entry -> Text
+title = T.unwords . T.words . T.map (\c -> if isControl c then ' ' else c) . eTitle
+
 orElse :: Text -> Text -> Text
 orElse fallback t = if T.null t then fallback else t
 
@@ -201,7 +205,7 @@ record i = appendFile ledgerFile (show i ++ "\n")
 
 -- downloading
 
-data Job = Job {jEntry :: Int, jUrl :: Text, jPath :: FilePath}
+data Job = Job {jEntry :: Int, jTitle :: Text, jUrl :: Text, jPath :: FilePath}
 
 -- the byte count, or why the file failed
 download :: Manager -> IORef Int -> Job -> IO (Either Text Int)
@@ -270,7 +274,7 @@ main = do
       planned = reverse . fst $ foldl (\(acc, taken) e -> let (ps, t') = entryPaths taken e in ((e, ps) : acc, t')) ([], S.empty) fresh
   checked <- forM planned $ \(e, ps) -> (,) e <$> mapM (\(enc, p) -> (,,) enc p <$> doesFileExist p) ps
   let present = [p | (_, ps) <- checked, (_, p, True) <- ps]
-      jobs = [Job (eId e) (encUrl enc) p | (e, ps) <- checked, (enc, p, False) <- ps]
+      jobs = [Job (eId e) (title e) (encUrl enc) p | (e, ps) <- checked, (enc, p, False) <- ps]
       count = T.pack . show . length
   TIO.putStrLn . colour tty "1" $
     "miniflux ▸ "
@@ -292,6 +296,7 @@ main = do
       pending <- newMVar (M.fromListWith (\(a, _) (b, _) -> (a + b, True)) [(jEntry j, (1 :: Int, True)) | j <- jobs])
       bytes <- newIORef 0
       fetched <- newIORef (0 :: Int)
+      active <- newMVar (M.empty :: M.Map FilePath Text)
       out <- newMVar ()
       sem <- newQSem 4
       -- \r\ESC[K wipes the status line, which the next tick redraws
@@ -299,12 +304,19 @@ main = do
           status = forever $ do
             b <- readIORef bytes
             k <- readIORef fetched
+            active' <- readMVar active
+            let names = T.concat [" · " <> T.take 40 t | t <- M.elems active']
+            -- no autowrap while it prints: a wrapped line would outlive \ESC[K
             withMVar out $ \_ -> do
-              TIO.putStr ("\r\ESC[K↓ " <> T.pack (show k) <> "/" <> count jobs <> " files · " <> mb b <> " MB")
+              TIO.putStr ("\r\ESC[K\ESC[?7l↓ " <> T.pack (show k) <> "/" <> count jobs <> " files · " <> mb b <> " MB" <> names <> "\ESC[?7h")
               hFlush stdout
             threadDelay 100000
           worker job = bracket_ (waitQSem sem) (signalQSem sem) $ do
-            r <- download mgr bytes job
+            r <-
+              bracket_
+                (modifyMVar_ active (pure . M.insert (jPath job) (jTitle job)))
+                (modifyMVar_ active (pure . M.delete (jPath job)))
+                (download mgr bytes job)
             atomicModifyIORef' fetched (\k -> (k + 1, ()))
             let ok = isRight r
             say $ case r of
