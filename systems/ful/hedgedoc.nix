@@ -1,7 +1,5 @@
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 let
@@ -14,16 +12,10 @@ in
     enableACME = true;
     forceSSL = true;
     locations."/" = {
-      proxyPass = "https://localhost:3091";
+      proxyPass = "http://localhost:3091";
       proxyWebsockets = true;
     };
   };
-
-  security.acme.certs.${domain}.group = "hedgecert";
-  users.groups.hedgecert.members = [
-    "hedgedoc"
-    "nginx"
-  ];
 
   services.hedgedoc = {
     enable = true;
@@ -38,11 +30,8 @@ in
       };
       port = 3091;
       domain = domain;
-      useSSL = true;
+      # nginx terminates tls
       protocolUseSSL = true;
-      sslCAPath = [ "/etc/ssl/certs/ca-certificates.crt" ];
-      sslCertPath = "/var/lib/acme/${domain}/cert.pem";
-      sslKeyPath = "/var/lib/acme/${domain}/key.pem";
     };
   };
 
