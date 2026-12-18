@@ -7,7 +7,6 @@
       support32Bit = true;
     };
     pulse.enable = true;
-    jack.enable = true;
   };
 
   systemd.user.services.pipewire-pulse.path = [ pkgs.pulseaudio ];

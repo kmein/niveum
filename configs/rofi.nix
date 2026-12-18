@@ -11,7 +11,7 @@ in
   home-manager.users.me.programs.rofi = {
     enable = true;
     # stylix would set the monospace font here; rofi is UI, not a terminal
-    font = lib.mkForce "${config.stylix.fonts.sansSerif.name} ${toString config.stylix.fonts.sizes.applications}";
+    settings.font = lib.mkForce "${config.stylix.fonts.sansSerif.name} ${toString config.stylix.fonts.sizes.applications}";
     plugins = [ pkgs.rofi-calc ];
   };
 

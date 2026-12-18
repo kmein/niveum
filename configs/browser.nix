@@ -11,6 +11,8 @@
 
   home-manager.users.me = {
     programs.firefox = {
+      # the profile stays where it is; home-manager now defaults to xdg
+      configPath = ".mozilla/firefox";
       enable = true;
       profiles =
         let

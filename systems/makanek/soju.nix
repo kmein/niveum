@@ -74,7 +74,7 @@ in
     listen = [ ":${toString port}" ];
     tlsCertificate = "${config.security.acme.certs.${domain}.directory}/fullchain.pem";
     tlsCertificateKey = "${config.security.acme.certs.${domain}.directory}/key.pem";
-    enableMessageLogging = true;
+    messageStoreDriver = "fs";
   };
 
   systemd.services.soju = {
