@@ -331,8 +331,6 @@ in
         while read -r n old; do
           replace "$n" "$old" "''${old/CELPHASE/krebs}"
         done
-        # a cached script ran before the elements it uses were there
-        replace 1 'id="anubis-main" async' 'id="anubis-main" defer'
         install -D anubis $out/bin/anubis
       '';
 
