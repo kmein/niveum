@@ -2,6 +2,24 @@
 final: prev:
 import ../packages prev
 // {
+  # github's .diff of the patch changed bytes; drop once nixpkgs has the new hash
+  qt6Packages = prev.qt6Packages.overrideScope (
+    _: qt6prev: {
+      qtutilities = qt6prev.qtutilities.overrideAttrs (old: {
+        patches = map (
+          patch:
+          if patch.name == "fix-quick-controls-style-module-name.patch" then
+            prev.fetchpatch {
+              inherit (patch) name;
+              url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+              hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
+            }
+          else
+            patch
+        ) old.patches;
+      });
+    }
+  );
   vimPlugins = prev.vimPlugins // {
     icalendar-vim = prev.callPackage ../packages/vimPlugins/icalendar-vim.nix { }; # TODO upstream
     jq-vim = prev.callPackage ../packages/vimPlugins/jq-vim.nix { }; # TODO upstream

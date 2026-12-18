@@ -4,12 +4,12 @@
   inputs = {
     agenix.url = "github:ryantm/agenix";
     epub-digest.url = "git+https://code.kmein.de/epub-digest";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     hyprspace.url = "github:hyprspace/hyprspace";
     hyprspace.inputs.nixpkgs.follows = "nixpkgs";
     hyprspace.inputs.flake-parts.follows = "flake-parts";
     nix-index-database.url = "github:nix-community/nix-index-database";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     niphas.url = "git+https://code.kmein.de/niphas";
     panoptikon.url = "git+https://code.kmein.de/panoptikon";
@@ -24,7 +24,7 @@
     syrinx.url = "git+https://code.kmein.de/syrinx";
     syrinx.flake = false;
     sneakernet-nix.url = "git+https://code.kmein.de/sneakernet-nix";
-    stylix.url = "github:danth/stylix/release-26.05";
+    stylix.url = "github:danth/stylix/release-26.11";
     tinc-graph.url = "github:kmein/tinc-graph";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     wetter.url = "github:kmein/wetter";
@@ -447,8 +447,8 @@
         in
         lib.getAttrs localNames pkgs
         // {
-          # the station catalogue, now from syrinx
-          streams = pkgs.radio-streams.tsv;
+          # the station catalogue, from syrinx
+          streams = pkgs.radio-stations;
           # not in packages/: booksplit wraps a voidrice script,
           # timer is re-exported from nixpkgs
           inherit (pkgs) booksplit timer;
