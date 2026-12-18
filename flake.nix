@@ -212,7 +212,9 @@
                   }
 
                   # what changes: closure diff, then the units switching would touch
-                  on_target dry-activate --diff || exit 1
+                  # the diff arrives on stderr
+                  on_target dry-activate --diff 2>&1 | ${lib.getExe pkgs.grade-closure-diff}
+                  [ "''${PIPESTATUS[0]}" = 0 ] || exit 1
 
                   read -r -p "switch ${hostname} to $out? [y/N] " answer
                   [ "$answer" = y ] || { echo "deploy-${hostname}: not switched" >&2; exit 1; }

@@ -27,6 +27,7 @@ pkgs: {
   chromium-anon = pkgs.callPackage ./chromium-anon.nix { };
   exodus = pkgs.callPackage ./exodus.nix { };
   focus = pkgs.callPackage ./focus { };
+  grade-closure-diff = pkgs.callPackage ./grade-closure-diff.nix { };
   gpod-utils = pkgs.callPackage ./gpod-utils { };
 
   # krebs
