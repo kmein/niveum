@@ -13,6 +13,11 @@
   ...
 }:
 let
+  llm = {
+    host = "jack.r";
+    port = 8000;
+  };
+
   # the signing key stays outside; re-sign with `git rebase -S` before pushing
   sbox = pkgs.sbox.override {
     env = {
@@ -34,6 +39,7 @@ let
         pkgs.iproute2
         pkgs.coreutils
         pkgs.gnugrep
+        pkgs.getent
       ]
     }
     # private ranges (42::/16 is retiolum, fc00::/7 hyprspace), plus whatever
@@ -47,6 +53,12 @@ let
     }
     block -4 10.0.0.0/8 100.64.0.0/10 172.16.0.0/12 192.168.0.0/16
     block -6 42::/16 fc00::/7
+    # the one way through: omp's models. a host gone from /etc/hosts must not
+    # keep the sandbox from starting
+    { getent hosts ${llm.host} || true; } | cut -d' ' -f1 | { grep : || true; } |
+      while read -r addr; do
+        ip -6 rule add prio 99 to "$addr" ipproto tcp dport ${toString llm.port} lookup main
+      done
   '';
 
   sandboxed =
@@ -107,7 +119,7 @@ in
     (pkgs.formats.yaml { }).generate "models.yml"
       {
         providers.jack = {
-          baseUrl = "http://jack.r:8000/v1";
+          baseUrl = "http://${llm.host}:${toString llm.port}/v1";
           api = "openai-completions";
           auth = "none";
           discovery.type = "openai-models-list";
