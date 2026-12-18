@@ -29,8 +29,7 @@ in
     databases = [ "miniflux" ];
   };
 
-  # miniflux creates its database here; the data directory is still version 14
-  services.postgresql.package = pkgs.postgresql_14;
+  services.postgresql.package = pkgs.postgresql_18;
 
   services.prometheus.exporters.postgres = {
     enable = true;
