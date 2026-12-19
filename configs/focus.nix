@@ -38,7 +38,7 @@ in
       {
         days = everyDay;
         from = "23:00";
-        until = "08:00";
+        until = "07:30";
         block = [ "offline" ];
       }
     ];
