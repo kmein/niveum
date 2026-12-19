@@ -59,6 +59,17 @@ in
     };
   };
 
+  # restic mount execs `fusermount`, the fuse2 name nixos no longer wraps
+  programs.fuse.enable = true;
+  security.wrappers.fusermount = {
+    inherit (config.security.wrappers.fusermount3)
+      owner
+      group
+      setuid
+      source
+      ;
+  };
+
   environment.systemPackages = [
     (pkgs.writers.writeDashBin "restic-niveum" ''
       ${restic} "$@"
