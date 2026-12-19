@@ -39,7 +39,7 @@
     epub-digest.inputs.nixpkgs.follows = "nixpkgs";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
     sgraebbel.inputs.nixpkgs.follows = "nixpkgs-unstable";
-    sneakernet-nix.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    sneakernet-nix.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     panoptikon.inputs.nixpkgs.follows = "nixpkgs";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
