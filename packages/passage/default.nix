@@ -22,7 +22,7 @@ passage.overrideAttrs (old: {
   postInstall = old.postInstall + ''
     install -Dm755 ${
       replaceVars ./otp.bash { oathtool = lib.getExe' oath-toolkit "oathtool"; }
-    } $out/lib/passage/extensions/otp.bash
+    } $out/lib/password-store/extensions/otp.bash
     install -Dm755 ${
       replaceVars ./unlock.bash {
         inherit systemctl lockAfter;
@@ -30,9 +30,9 @@ passage.overrideAttrs (old: {
         systemdRun = lib.getExe' systemd "systemd-run";
         rm = lib.getExe' coreutils "rm";
       }
-    } $out/lib/passage/extensions/unlock.bash
+    } $out/lib/password-store/extensions/unlock.bash
     install -Dm755 ${
       replaceVars ./lock.bash { inherit systemctl; }
-    } $out/lib/passage/extensions/lock.bash
+    } $out/lib/password-store/extensions/lock.bash
   '';
 })
