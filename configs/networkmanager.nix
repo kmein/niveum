@@ -17,6 +17,9 @@
 
   users.users.me.extraGroups = [ "networkmanager" ];
 
+  # lte sticks show up as a cd drive until switched to modem mode
+  hardware.usb-modeswitch.enable = true;
+
   # networkd would lease a second address on links nm already manages
   networking.useDHCP = lib.mkIf config.networking.useNetworkd false;
   hardware.facter.detected.dhcp.enable = lib.mkIf config.networking.useNetworkd false;
