@@ -6,6 +6,21 @@
 }:
 let
   username = "meinhak99";
+  run0 = lib.getExe' config.systemd.package "run0";
+  dash = lib.getExe' pkgs.dash "dash";
+  huVpn =
+    name: realm:
+    pkgs.writers.writeDashBin name ''
+      # the password is read as root, so it stays out of run0's unit description
+      exec ${run0} ${dash} -c 'exec "$0" --config="$1" --password="$(cat "$2")"' \
+        ${lib.getExe pkgs.openfortivpn} \
+        ${pkgs.writeText "hu-berlin-${realm}.config" ''
+          host = forti-ssl.vpn.hu-berlin.de
+          port = 443
+          username = slfletos@${realm}
+        ''} \
+        ${config.age.secrets.email-password-letos.path}
+    '';
 in
 {
   home-manager.users.me = {
@@ -64,24 +79,8 @@ in
   };
 
   environment.systemPackages = [
-    (pkgs.writers.writeDashBin "hu-vpn-split" ''
-      ${pkgs.openfortivpn}/bin/openfortivpn \
-        --password="$(cat "${config.age.secrets.email-password-letos.path}")" \
-        --config=${pkgs.writeText "hu-berlin-split.config" ''
-          host = forti-ssl.vpn.hu-berlin.de
-          port = 443
-          username = slfletos@split_tunnel
-        ''}
-    '')
-    (pkgs.writers.writeDashBin "hu-vpn-full" ''
-      ${pkgs.openfortivpn}/bin/openfortivpn \
-        --password="$(cat "${config.age.secrets.email-password-letos.path}")" \
-        --config=${pkgs.writeText "hu-berlin-full.config" ''
-          host = forti-ssl.vpn.hu-berlin.de
-          port = 443
-          username = slfletos@tunnel_all
-        ''}
-    '')
+    (huVpn "hu-vpn-split" "split_tunnel")
+    (huVpn "hu-vpn-full" "tunnel_all")
     (pkgs.writers.writeDashBin "fu-vpn" ''
       if [ "$(${pkgs.wirelesstools}/bin/iwgetid --raw)" = eduroam ]; then
         echo "on eduroam, no vpn needed" >&2
@@ -95,7 +94,7 @@ in
       cookie=$(mktemp)
       trap 'rm -f "$cookie"' EXIT
       printf '%s\n' "$COOKIE" > "$cookie"
-      ${lib.getExe' config.systemd.package "run0"} ${lib.getExe' pkgs.dash "dash"} -c \
+      ${run0} ${dash} -c \
         'exec "$0" --useragent=AnyConnect --cookie-on-stdin --servercert "$1" --resolve "$2" "$3" < "$4"' \
         ${lib.getExe pkgs.openconnect} "$FINGERPRINT" "$RESOLVE" "$CONNECT_URL" "$cookie"
     '')
