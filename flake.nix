@@ -34,6 +34,9 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     sbox.url = "github:DavHau/sbox";
     sbox.flake = false;
+    # only overlays/security is used: cve patches for nixpkgs packages
+    superconfig.url = "github:lassulus/superconfig";
+    superconfig.flake = false;
 
     agenix.inputs.nixpkgs.follows = "nixpkgs";
     epub-digest.inputs.nixpkgs.follows = "nixpkgs";
@@ -89,6 +92,7 @@
       nsl,
       wrappers,
       sbox,
+      superconfig,
       epub-digest,
       ...
     }:
@@ -258,6 +262,8 @@
       };
 
       overlays.default = lib.composeManyExtensions [
+        # first, so the overlays below build on the patched packages
+        (import "${superconfig}/overlays/security")
         (import overlays/packages.nix)
         (import "${syrinx}/overlay.nix")
         (import overlays/unstable.nix { inherit nixpkgs-unstable; })

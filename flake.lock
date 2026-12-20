@@ -573,6 +573,7 @@
         "sis": "sis",
         "sneakernet-nix": "sneakernet-nix",
         "stylix": "stylix",
+        "superconfig": "superconfig",
         "syrinx": "syrinx",
         "tinc-graph": "tinc-graph",
         "treefmt-nix": "treefmt-nix_2",
@@ -710,6 +711,22 @@
         "owner": "danth",
         "ref": "release-26.11",
         "repo": "stylix",
+        "type": "github"
+      }
+    },
+    "superconfig": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797749230,
+        "narHash": "sha256-gOQPsvA3g5qdabDhGs2Y9VDwt0BZdXs3LdmWLWWfK/0=",
+        "owner": "lassulus",
+        "repo": "superconfig",
+        "rev": "b91c58a58e0710b7d505be7f11e6a680b40b1d7f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lassulus",
+        "repo": "superconfig",
         "type": "github"
       }
     },
