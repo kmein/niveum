@@ -75,7 +75,13 @@ let
   # the levantine deck is romanised and coptic has no voice, so they stay silent
   ankiDecks = {
     "🇷🇺 — Русский".language = "ru_RU";
-    "4 🇮🇳 — தமிழ்".language = "ta_IN";
+    "4 🇮🇳 — தமிழ்" = {
+      language = "ta_IN";
+      fields = [
+        "Original"
+        "Example (Original)"
+      ];
+    };
     "🇬🇷 — ἑλληνική" = {
       language = "el_GR";
       fields = [
