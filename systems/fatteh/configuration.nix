@@ -32,11 +32,6 @@
 
   services.illum.enable = true;
 
-  # for the hansemerkur app, which has no web portal
-  virtualisation.waydroid.enable = true;
-  # the default package wants iptables-legacy, whose ip_tables module the kernel no longer ships
-  virtualisation.waydroid.package = pkgs.waydroid-nftables;
-
   # ELAN touchscreen is haunted; hidden from libinput so every compositor ignores it
   services.udev.extraRules = ''
     ACTION=="add|change", KERNEL=="event[0-9]*", ENV{ID_INPUT_TOUCHSCREEN}=="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
