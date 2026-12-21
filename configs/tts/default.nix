@@ -68,36 +68,67 @@ let
   };
 
   # piper has no voice for these, so anki reads them with espeak-ng
-  espeakLocales = [ "ta_IN" ];
+  espeakLocales = [
+    "ta_IN"
+    "cop"
+    "cop-x-b"
+  ];
 
-  # by top-level deck: the language of a bare <tts>, for which ankidroid asks per deck, and the fields
-  # to read where the templates mark nothing, since marking them would reach every deck sharing the note type.
-  # the levantine deck is romanised and coptic has no voice, so they stay silent
-  ankiDecks = {
-    "🇷🇺 — Русский".language = "ru_RU";
-    "4 🇮🇳 — தமிழ்" = {
-      language = "ta_IN";
-      fields = [
-        "Original"
-        "Example (Original)"
-      ];
+  # upstream has no coptic
+  espeak-ng = pkgs.espeak-ng.overrideAttrs {
+    version = "1.52.0.1-unstable-2026-12-09";
+    src = pkgs.fetchFromGitHub {
+      owner = "kmein";
+      repo = "espeak-ng";
+      rev = "c9d6606b30525fc5d90a97b6b1dc9322a78fc448";
+      hash = "sha256-ZACZex9ezQc5StBHgSMMpwjbJJe7LBrJ4LBITVGSujk=";
     };
-    "🇬🇷 — ἑλληνική" = {
-      language = "el_GR";
-      fields = [
-        "Original"
-        "Example (Original)"
-      ];
-    };
-    # no voice speaks sanskrit; hindi's drops the final a
-    "🇮🇳 — संस्कृतम्" = {
-      language = "hi_IN";
-      fields = [
-        "Original"
-        "Example (Original)"
-      ];
-    };
+    # upstream has the others; the mbrola one is moot, anki uses no mbrola voice
+    patches = [ ];
   };
+
+  # by deck, subdecks included unless named themselves: the language of a bare <tts>, for which ankidroid
+  # asks per deck, and the fields to read where the templates mark nothing, since marking them would reach
+  # every deck sharing the note type. the levantine deck is romanised, so it stays silent
+  ankiDecks =
+    let
+      coptic = language: {
+        inherit language;
+        fields = [
+          "Original"
+          "Example (Original)"
+          "Coptic"
+        ];
+      };
+    in
+    {
+      "1 🇪🇬 — ⲧⲙⲛ︦ⲧⲣⲙ︦ⲛ︦ⲕⲏⲙⲉ" = coptic "cop";
+      # bohairic
+      "1 🇪🇬 — ⲧⲙⲛ︦ⲧⲣⲙ︦ⲛ︦ⲕⲏⲙⲉ::ϯϫⲓⲛⲥⲁϫⲓ ⲛ̀ⲧⲉ ⲣⲏⲥ" = coptic "cop-x-b";
+      "🇷🇺 — Русский".language = "ru_RU";
+      "4 🇮🇳 — தமிழ்" = {
+        language = "ta_IN";
+        fields = [
+          "Original"
+          "Example (Original)"
+        ];
+      };
+      "🇬🇷 — ἑλληνική" = {
+        language = "el_GR";
+        fields = [
+          "Original"
+          "Example (Original)"
+        ];
+      };
+      # no voice speaks sanskrit; hindi's drops the final a
+      "🇮🇳 — संस्कृतम्" = {
+        language = "hi_IN";
+        fields = [
+          "Original"
+          "Example (Original)"
+        ];
+      };
+    };
 
   voiceDir = pkgs.linkFarm "piper-voices" (
     lib.concatLists (
@@ -150,7 +181,7 @@ let
           voices = lib.attrNames voices;
         };
         espeak = {
-          exe = lib.getExe pkgs.espeak-ng;
+          exe = lib.getExe espeak-ng;
           locales = espeakLocales;
         };
         decks = ankiDecks;

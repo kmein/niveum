@@ -88,7 +88,16 @@ def on_card_did_render(
 ) -> None:
     col = context.col()
     card = context.card()
-    deck = config["decks"].get(col.decks.name(card.odid or card.did).split("::")[0], {})
+    # the nearest deck that is configured, so a subdeck can differ from its parent
+    name = col.decks.name(card.odid or card.did).split("::")
+    deck = next(
+        (
+            config["decks"][parent]
+            for parent in ("::".join(name[:depth]) for depth in range(len(name), 0, -1))
+            if parent in config["decks"]
+        ),
+        {},
+    )
     language = deck.get("language")
     question = output.question_text
     text = speak_legacy_tags(col, question, "q", output.question_av_tags, language)
