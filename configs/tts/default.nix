@@ -65,11 +65,18 @@ let
       model = "sha256-MbHVHcct1DpUKbZ3mOJ1mfjNz86KgCZbxvUNkyvxRLw=";
       config = "sha256-RRqIhaDqcuRDL//iLmWnW70uZfZ1cnPRpantijQZhS4=";
     };
+    # 40 speakers; piper takes the config's default, a woman
+    ta_IN-google-medium = {
+      language = "ta";
+      type = "FEMALE1";
+      rev = "97f2183611472245675bc257b5849a85ad0e853e";
+      model = "sha256-Gix+DiqnncWZLdTAmknngNZgT6pxueIhnQ6oY8dg9SM=";
+      config = "sha256-9u6kbt99mwVbRjC6oPaxrYbAnYWKmBgVeAxh+QZASEY=";
+    };
   };
 
   # piper has no voice for these, so anki reads them with espeak-ng
   espeakLocales = [
-    "ta_IN"
     "cop"
     "cop-x-b"
   ];
@@ -146,8 +153,10 @@ let
       lib.mapAttrsToList (
         name: voice:
         let
+          # upstream retrains voices under the same name, so a newer voice names its own revision
+          rev = voice.rev or "5ec43b186ef915a195d3ddbcfd9916e76c503c3f";
           # <locale>-<speaker>-<quality> is also the path in the repository
-          url = "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/${voice.language}/${
+          url = "https://huggingface.co/rhasspy/piper-voices/resolve/${rev}/${voice.language}/${
             lib.replaceStrings [ "-" ] [ "/" ] name
           }/${name}";
         in
