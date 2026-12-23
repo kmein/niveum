@@ -120,6 +120,7 @@ in
     trans
     # syrinx: sources print URLs, sinks play them
     mpv-radio # pick a radio station, play it here
+    mpv-tv # pick a tv channel, watch it here
     podls # podcasts and long-form audio, with durations
     miniflux-podcasts # audio of starred miniflux entries
     epub-digest # starred miniflux entries and readeck bookmarks as an epub
