@@ -66,10 +66,12 @@ def speak_fields(
     tags: list[AVTag],
     deck: dict,
 ) -> str:
+    # what <tts> marks is spoken already
+    unmarked = LEGACY_TAG.sub("", template)
     for field in deck.get("fields", []):
         # {{Field}} or {{filter:Field}}, not {{#Field}}
         if field not in note or not re.search(
-            r"\{\{(?:[^{}:]*:)*" + re.escape(field) + r"\}\}", template
+            r"\{\{(?:[^{}:]*:)*" + re.escape(field) + r"\}\}", unmarked
         ):
             continue
         content = note[field]
