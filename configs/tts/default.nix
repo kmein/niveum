@@ -76,12 +76,12 @@ let
 
   # upstream has no coptic
   espeak-ng = pkgs.espeak-ng.overrideAttrs {
-    version = "1.52.0.1-unstable-2026-12-09";
+    version = "1.52.0.1-unstable-2026-12-23";
     src = pkgs.fetchFromGitHub {
       owner = "kmein";
       repo = "espeak-ng";
-      rev = "c9d6606b30525fc5d90a97b6b1dc9322a78fc448";
-      hash = "sha256-ZACZex9ezQc5StBHgSMMpwjbJJe7LBrJ4LBITVGSujk=";
+      rev = "07a305600de4aec1ef79698c78faf7816def7422";
+      hash = "sha256-0TgDuYFTMz5xKKREbVyS6r8DiMislBxLy72X3FsgC/Q=";
     };
     # upstream has the others; the mbrola one is moot, anki uses no mbrola voice
     patches = [ ];
