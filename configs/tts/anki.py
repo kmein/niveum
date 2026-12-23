@@ -64,18 +64,19 @@ def speak_fields(
     text: str,
     side: str,
     tags: list[AVTag],
-    deck: dict,
+    fields: list[str],
+    language: str | None,
 ) -> str:
     # what <tts> marks is spoken already
     unmarked = LEGACY_TAG.sub("", template)
-    for field in deck.get("fields", []):
+    for field in fields:
         # {{Field}} or {{filter:Field}}, not {{#Field}}
         if field not in note or not re.search(
             r"\{\{(?:[^{}:]*:)*" + re.escape(field) + r"\}\}", unmarked
         ):
             continue
         content = note[field]
-        reference = speak(col, content, deck.get("language"), side, tags)
+        reference = speak(col, content, language, side, tags)
         # the play button goes after the field, unless filters changed it beyond recognition
         text = (
             text.replace(content, content + reference, 1)
@@ -101,19 +102,30 @@ def on_card_did_render(
         {},
     )
     language = deck.get("language")
+    # the translation is spoken only where the deck is configured
+    by_language = [(deck.get("fields", []), language)]
+    if deck:
+        by_language.append(
+            (config["translation"]["fields"], config["translation"]["language"])
+        )
+
+    def render(text: str, template: str, side: str, tags: list[AVTag]) -> str:
+        text = speak_legacy_tags(col, text, side, tags, language)
+        for fields, field_language in by_language:
+            text = speak_fields(
+                col, context.note(), template, text, side, tags, fields, field_language
+            )
+        return text
+
     question = output.question_text
-    text = speak_legacy_tags(col, question, "q", output.question_av_tags, language)
-    output.question_text = speak_fields(
-        col, context.note(), context.qfmt(), text, "q", output.question_av_tags, deck
+    output.question_text = render(
+        question, context.qfmt(), "q", output.question_av_tags
     )
     # {{FrontSide}} repeats the question, whose speech belongs to the question side
     answer = output.answer_text
     if output.question_text != question:
         answer = answer.replace(question, output.question_text)
-    text = speak_legacy_tags(col, answer, "a", output.answer_av_tags, language)
-    output.answer_text = speak_fields(
-        col, context.note(), context.afmt(), text, "a", output.answer_av_tags, deck
-    )
+    output.answer_text = render(answer, context.afmt(), "a", output.answer_av_tags)
 
 
 @dataclass

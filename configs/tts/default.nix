@@ -130,6 +130,17 @@ let
       };
     };
 
+  # the german side, read in every deck above
+  ankiTranslation = {
+    language = "de_DE";
+    fields = [
+      "Translation"
+      "Example (Translation)"
+      "Übersetzung"
+      "Beispiel (Übersetzung)"
+    ];
+  };
+
   voiceDir = pkgs.linkFarm "piper-voices" (
     lib.concatLists (
       lib.mapAttrsToList (
@@ -185,6 +196,7 @@ let
           locales = espeakLocales;
         };
         decks = ankiDecks;
+        translation = ankiTranslation;
       };
     };
   };
