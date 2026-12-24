@@ -25,6 +25,7 @@
     ./irc.nix
     ./dav.nix
     ./focus.nix
+    ./lid.nix
     ./syncthing.nix
     ./hledger.nix
     ./agents
