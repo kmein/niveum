@@ -1,8 +1,8 @@
 # scheduled blocking: sites through a systemd-resolved hook, which answers nxdomain
 # for the listed domains; offline through an nft table that rejects everything
-# outside the lan. a timer runs an idempotent apply program at every window edge,
-# since nft's own time matching mixes utc hours with local weekdays and breaks
-# around dst and midnight.
+# outside the lan. a timer runs an idempotent apply program at every window edge
+# and every half-hour, since nft's own time matching mixes utc hours with local
+# weekdays and breaks around dst and midnight.
 {
   config,
   lib,
@@ -224,7 +224,11 @@ in
       restartTriggers = [ configFile ];
       timerConfig = {
         OnActiveSec = "1s";
-        OnCalendar = map (t: "*-*-* ${t}:00") (
+        # half-hourly too, so a failed or missed apply does not last until the next edge
+        OnCalendar = [
+          "*:00/30"
+        ]
+        ++ map (t: "*-*-* ${t}:00") (
           lib.unique (
             lib.concatMap (s: [
               s.from
