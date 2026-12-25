@@ -395,11 +395,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796729747,
-        "narHash": "sha256-D6JgJDSyIJwsFYUNMTw/WH+YIuFGX64YltSkFAQtXCE=",
+        "lastModified": 1797925749,
+        "narHash": "sha256-cFBp5Rqqesm6ncohc7Xqv17bHk8hHXShQEM48HxdB3g=",
         "ref": "refs/heads/master",
-        "rev": "fc9aca6a872483fc786d099d2cad0bcf2c9106ae",
-        "revCount": 110,
+        "rev": "3e4c1c79dfb8bfd039d03a8f38b258f14d93ca9c",
+        "revCount": 132,
         "type": "git",
         "url": "https://code.kmein.de/niphas"
       },
@@ -716,11 +716,11 @@
     "syrinx": {
       "flake": false,
       "locked": {
-        "lastModified": 1797320444,
-        "narHash": "sha256-YgQX7yrXFm2s3S8tTC6Kja1SYHH9PZDMP6uaAP12RPs=",
+        "lastModified": 1798021841,
+        "narHash": "sha256-NWIlT+E9xbsJ9U61WAaUPKvjEEpzfJ0jw4bUI5qKK6U=",
         "ref": "refs/heads/master",
-        "rev": "596caa21e3ce49e6cfc079889387578d2124c11f",
-        "revCount": 46,
+        "rev": "0e3a4188c439e18fb3640f61429ac19b010d96c9",
+        "revCount": 47,
         "type": "git",
         "url": "https://code.kmein.de/syrinx"
       },
