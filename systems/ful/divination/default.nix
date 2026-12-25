@@ -1,12 +1,5 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ pkgs, ... }:
 let
-  tarotPort = 7407;
-  ichingPort = 1819;
   tarotDomain = "tarot.${pkgs.lib.niveum.domain}";
   ichingDomain = "iching.${pkgs.lib.niveum.domain}";
   tarotFiles = pkgs.fetchzip {
@@ -18,57 +11,45 @@ let
     url = "http://c.krebsco.de/tarot.pdf";
     sha256 = "1n2m53kjg2vj9dbr70b9jrsbqwdfrcb48l4wswn21549fi24g6dx";
   };
+  # rotated once here instead of on every draw
+  tarotCards = pkgs.runCommand "tarot-cards" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
+    mkdir $out
+    for card in ${tarotFiles}/*.jpg; do
+      name=$(basename "$card" .jpg)
+      ln -s "$card" "$out/$name.jpg"
+      magick "$card" -rotate 180 "$out/$name-reversed.jpg"
+    done
+  '';
 in
 {
-  systemd.services.tarot = {
-    enable = true;
-    wantedBy = [ "multi-user.target" ];
-    environment = {
-      TAROT_FILES = tarotFiles;
-      TAROT_PORT = toString tarotPort;
-    };
-    serviceConfig = pkgs.lib.niveum.hardening // {
-      Type = "simple";
-      DynamicUser = true;
-      ExecStart = pkgs.writers.writePython3 "tarot-server" {
-        libraries = py: [
-          py.pillow
-          py.flask
-        ];
-      } ./tarot.py;
-    };
-  };
-
-  systemd.services.iching = {
-    enable = true;
-    wantedBy = [ "multi-user.target" ];
-    environment = {
-      ICHING_PORT = toString ichingPort;
-    };
-    serviceConfig = pkgs.lib.niveum.hardening // {
-      Type = "simple";
-      DynamicUser = true;
-      ExecStart = pkgs.writers.writePython3 "iching-server" {
-        libraries = py: [
-          py.flask
-        ];
-      } ./iching.py;
-    };
-  };
+  services.nginx.additionalModules = [ pkgs.nginxModules.njs ];
 
   services.nginx.virtualHosts.${ichingDomain} = {
     enableACME = true;
     forceSSL = true;
-    locations = {
-      "/".proxyPass = "http://127.0.0.1:${toString ichingPort}/";
-    };
+    locations."/".extraConfig = ''
+      js_import iching from ${./iching.js};
+      js_content iching.hexagram;
+    '';
   };
 
   services.nginx.virtualHosts.${tarotDomain} = {
     enableACME = true;
     forceSSL = true;
     locations = {
-      "/".proxyPass = "http://127.0.0.1:${toString tarotPort}/";
+      "/".extraConfig = ''
+        set $tarot_cards ${tarotCards};
+        js_import tarot from ${./tarot.js};
+        js_content tarot.draw;
+      '';
+      "/cards/" = {
+        alias = "${tarotCards}/";
+        extraConfig = ''
+          internal;
+          # every reload of / draws anew
+          expires -1;
+        '';
+      };
       "/files/" = {
         root = pkgs.linkFarm "tarot" [
           {
