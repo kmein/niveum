@@ -91,6 +91,10 @@ in
     };
   };
 
+  # since systemd 256 it starts sshd on AF_VSOCK in any vm with a vsock device,
+  # outside every network namespace: https://www.openwall.com/lists/oss-security/2025/12/28/4
+  systemd.generators.systemd-ssh-generator = "/dev/null";
+
   users.users.root.openssh.authorizedKeys.keys = pkgs.lib.niveum.kieran.sshKeys;
 
   # a way in where nothing else reaches the host; tor itself is configs/tor.nix
