@@ -15,6 +15,7 @@
     ./readeck.nix
     ./nethack.nix
     ./meteora.nix
+    ./logotheca.nix
     ./names.nix
     ./redirects.nix
     ./hedgedoc.nix

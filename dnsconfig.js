@@ -71,6 +71,7 @@ D(
   NO_MAIL(),
   A("@", ful, TTL(86400)),
   A("iching", ful),
+  A("logotheca", ful),
   A("matomo", ful),
   A("names", ful),
   A("pad", ful),
@@ -130,7 +131,6 @@ D(
   DefaultTTL(600),
   NO_MAIL(),
   A("@", ful),
-  CNAME("logotheca", GITHUB_USER + ".github.io."),
   A("meteora", ful),
   TXT(
     "@",
