@@ -13,7 +13,9 @@ writers.writeDashBin "literature-quote" ''
       gnused
     ]
   }
-  ROW=$(curl -Ls https://kmein.github.io/logotheca/quotes.csv | shuf -n1)
+  # -f: an error page would otherwise be posted as a quote
+  ROW=$(curl -fLs https://kmein.github.io/logotheca/quotes.csv | shuf -n1)
+  [ -n "$ROW" ] || exit 1
   (
     QUOTE="$(echo "$ROW" | xan select 3)"
 
