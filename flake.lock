@@ -140,11 +140,11 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1790899423,
-        "narHash": "sha256-THGtz65UGJU+sonZidRboyCMk+9DclpMF7pwL4uDV4M=",
+        "lastModified": 1793836618,
+        "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "47b6b27ed9a3a9181415e4367d0c30ab2a0e0250",
+        "rev": "79fd63528501446749c09f08cad486a58c7d173e",
         "type": "github"
       },
       "original": {
@@ -346,11 +346,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797173462,
-        "narHash": "sha256-0w78YDSjNFyc1aRMsrn66kCmyn1TSWGZom5b4htRqug=",
+        "lastModified": 1798104499,
+        "narHash": "sha256-373Dw3bcd1bZrACOYmOMih77kY5EaSy48311HyEO4LA=",
         "owner": "krebs",
         "repo": "kartei",
-        "rev": "b96f845a02e18f12488bc5c3c633ddd661de3d70",
+        "rev": "ecb194577dcb1ba33988bd56cc763f1c7c61cb08",
         "type": "github"
       },
       "original": {
@@ -800,11 +800,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791150519,
-        "narHash": "sha256-fyveJ++QrDxbWvSxz7TPKPschB3hYtmkXm2k22MIhYQ=",
+        "lastModified": 1793568433,
+        "narHash": "sha256-IVXcXkk5PVJnVvIyygEPJP6qAbmUpi8AtWQlK8TCMus=",
         "owner": "Mic92",
         "repo": "tincr",
-        "rev": "7af9101b51cdf8d46fb37bc014246bbafb0c3e43",
+        "rev": "09804a637976137793e8638670422ce8aebcec19",
         "type": "github"
       },
       "original": {

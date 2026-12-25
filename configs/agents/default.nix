@@ -14,8 +14,8 @@
 }:
 let
   llm = {
-    host = "jack.r";
-    port = 8000;
+    host = "ai.r";
+    port = 4000;
   };
 
   # the signing key stays outside; re-sign with `git rebase -S` before pushing
@@ -124,7 +124,7 @@ in
   home-manager.users.me.home.file.".omp/agent/models.yml".source =
     (pkgs.formats.yaml { }).generate "models.yml"
       {
-        providers.jack = {
+        providers.ai = {
           baseUrl = "http://${llm.host}:${toString llm.port}/v1";
           api = "openai-completions";
           auth = "none";
