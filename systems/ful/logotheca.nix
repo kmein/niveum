@@ -2,7 +2,6 @@
 {
   services.nginx = {
     enable = true;
-    additionalModules = [ pkgs.nginxModules.njs ];
     # quotes.json takes too long to parse per request; the quotes alone are about 5 MB
     appendHttpConfig = ''
       js_shared_dict_zone zone=logotheca:32m;

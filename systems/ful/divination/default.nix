@@ -22,8 +22,6 @@ let
   '';
 in
 {
-  services.nginx.additionalModules = [ pkgs.nginxModules.njs ];
-
   services.nginx.virtualHosts.${ichingDomain} = {
     enableACME = true;
     forceSSL = true;
