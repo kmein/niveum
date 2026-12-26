@@ -19,6 +19,7 @@
     ./logotheca.nix
     ./names.nix
     ./redirects.nix
+    ./schilfpalast.nix
     ./hedgedoc.nix
     ./divination
     ./radio-news.nix

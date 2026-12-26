@@ -111,7 +111,8 @@ D(
   REG_HOSTINGDE,
   DnsProvider(DNS_HOSTINGDE),
   DefaultTTL(86400),
-  GITHUB_PAGES(),
+  A("@", ful),
+  A("www", ful),
   NO_MAIL(),
   TXT(
     "@",
