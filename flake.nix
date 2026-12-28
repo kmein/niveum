@@ -34,6 +34,10 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     sbox.url = "github:DavHau/sbox";
     sbox.flake = false;
+    claude-plugins-official.url = "github:anthropics/claude-plugins-official";
+    claude-plugins-official.flake = false;
+    claude-ponytail.url = "github:DietrichGebert/ponytail";
+    claude-ponytail.flake = false;
 
     agenix.inputs.nixpkgs.follows = "nixpkgs";
     epub-digest.inputs.nixpkgs.follows = "nixpkgs";

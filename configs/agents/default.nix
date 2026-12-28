@@ -117,6 +117,12 @@ let
       env.PUPPETEER_EXECUTABLE_PATH = lib.getExe chromium;
       extraPackages = [ chromium ];
     }).wrapper;
+
+  # ponytail's hooks run node, and skip silently without it
+  claude = pkgs.writeShellScript "claude" ''
+    PATH=${lib.makeBinPath [ pkgs.nodejs ]}''${PATH:+:$PATH}
+    exec ${lib.getExe pkgs.claude-code} "$@"
+  '';
 in
 {
   # omp reads custom providers from here only, not from the settings overlay;
@@ -135,10 +141,79 @@ in
   home-manager.users.me.programs.claude-code = {
     enable = true;
     # the binary is the sandboxed one below; settings.json stays writable
-    # for /model, /effort and plugin installs
+    # for /model and /effort, the settings below are merged into it
     package = null;
+    mutableSettings = true;
     context = ./instructions.md;
     inherit (self.inputs.niphas) skills;
+    settings = {
+      theme = "dark";
+      switchModelsOnFlag = false;
+      skipWorkflowUsageWarning = true;
+      # marketplace installs of what is declared here; removing a key from
+      # settings would not remove it from the merged file
+      enabledPlugins = lib.genAttrs [
+        "clangd-lsp@claude-plugins-official"
+        "frontend-design@claude-plugins-official"
+        "lua-lsp@claude-plugins-official"
+        "pyright-lsp@claude-plugins-official"
+        "rust-analyzer-lsp@claude-plugins-official"
+        "typescript-lsp@claude-plugins-official"
+        "ponytail@ponytail"
+      ] (_: false);
+    };
+    plugins = {
+      ponytail = self.inputs.claude-ponytail;
+      frontend-design = "${self.inputs.claude-plugins-official}/plugins/frontend-design";
+    };
+    # as in the official *-lsp plugins, with the servers from the store
+    lspServers = {
+      clangd = {
+        command = lib.getExe' pkgs.clang-tools "clangd";
+        args = [ "--background-index" ];
+        extensionToLanguage = {
+          ".c" = "c";
+          ".h" = "c";
+          ".cpp" = "cpp";
+          ".cc" = "cpp";
+          ".cxx" = "cpp";
+          ".hpp" = "cpp";
+          ".hxx" = "cpp";
+          ".C" = "cpp";
+          ".H" = "cpp";
+        };
+      };
+      lua = {
+        command = lib.getExe pkgs.lua-language-server;
+        extensionToLanguage.".lua" = "lua";
+      };
+      pyright = {
+        command = lib.getExe' pkgs.pyright "pyright-langserver";
+        args = [ "--stdio" ];
+        extensionToLanguage = {
+          ".py" = "python";
+          ".pyi" = "python";
+        };
+      };
+      rust-analyzer = {
+        command = lib.getExe pkgs.rust-analyzer;
+        extensionToLanguage.".rs" = "rust";
+      };
+      typescript = {
+        command = lib.getExe pkgs.typescript-language-server;
+        args = [ "--stdio" ];
+        extensionToLanguage = {
+          ".ts" = "typescript";
+          ".tsx" = "typescriptreact";
+          ".js" = "javascript";
+          ".jsx" = "javascriptreact";
+          ".mts" = "typescript";
+          ".cts" = "typescript";
+          ".mjs" = "javascript";
+          ".cjs" = "javascript";
+        };
+      };
+    };
   };
 
   environment.systemPackages = [
@@ -153,7 +228,7 @@ in
     })
     (sandboxed {
       name = "claude";
-      exe = lib.getExe pkgs.claude-code;
+      exe = claude;
       state = [
         ".claude"
         ".claude.json"

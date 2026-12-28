@@ -138,6 +138,38 @@
         "type": "github"
       }
     },
+    "claude-plugins-official": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797625748,
+        "narHash": "sha256-URuxIAZKCaFV7MkCvO2aEQgp2JZGwfwFx2S6+on+L1Y=",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "rev": "c9308d8f85c0dd11919e9c9620743e5246980241",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "type": "github"
+      }
+    },
+    "claude-ponytail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797270297,
+        "narHash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -554,6 +586,8 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "claude-plugins-official": "claude-plugins-official",
+        "claude-ponytail": "claude-ponytail",
         "epub-digest": "epub-digest",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
