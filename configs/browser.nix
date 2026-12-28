@@ -1,12 +1,32 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }:
+let
+  # shops show other prices to phones. firefox sends no client hints that
+  # could contradict the user agent, as chromium's would
+  mobile = {
+    appId = "firefox-mobile";
+    width = 412;
+  };
+in
 {
   environment.systemPackages = [
     pkgs.tor-browser
     pkgs.firefox
+    (pkgs.writers.writeDashBin "firefox-mobile" ''
+      exec ${lib.getExe pkgs.firefox} --name ${mobile.appId} -P mobile "$@"
+    '')
+  ];
+
+  # mobile layouts go by viewport width
+  niphas.niri.settings.window-rules = [
+    {
+      matches = [ { app-id = "^${mobile.appId}$"; } ];
+      default-column-width.fixed = mobile.width;
+    }
   ];
 
   home-manager.users.me = {
@@ -70,12 +90,37 @@
             isDefault = true;
             settings = defaultSettings;
           };
+          mobile = {
+            id = 1;
+            settings =
+              let
+                inherit (lib.versions) major;
+                version = "${major pkgs.firefox.version}.0";
+              in
+              defaultSettings
+              // {
+                "general.useragent.override" =
+                  "Mozilla/5.0 (Android 15; Mobile; rv:${version}) Gecko/${version} Firefox/${version}";
+                "general.platform.override" = "Linux aarch64";
+                "general.oscpu.override" = "Linux aarch64";
+                "dom.w3c_touch_events.enabled" = 1;
+                # window.ontouchstart, which most touch detection checks
+                "dom.w3c_touch_events.legacy_apis.enabled" = true;
+                "dom.maxtouchpoints.testing.value" = 5;
+                # (pointer: coarse) and no hover, as on a touchscreen
+                "ui.primaryPointerCapabilities" = 1;
+                "ui.allPointerCapabilities" = 1;
+              };
+          };
         };
     };
   };
 
   home-manager.users.me = {
-    stylix.targets.firefox.profileNames = [ "default" ];
+    stylix.targets.firefox.profileNames = [
+      "default"
+      "mobile"
+    ];
   };
 
   environment.variables.BROWSER = "firefox";
