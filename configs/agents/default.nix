@@ -146,6 +146,12 @@ in
     mutableSettings = true;
     context = ./instructions.md;
     inherit (self.inputs.niphas) skills;
+  };
+
+  home-manager.users.me.home.file.".claude/output-styles/verdeutscht.md".source =
+    self.inputs.niphas.outputStyles.verdeutscht;
+
+  home-manager.users.me.programs.claude-code = {
     settings = {
       theme = "dark";
       switchModelsOnFlag = false;
