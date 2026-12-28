@@ -12,7 +12,7 @@ flake.nix          # ~510 lines — inputs, nixosConfigurations, apps, packages 
 overlays/          # default overlay, split by provenance: packages, unstable, inputs, wrappers, lib
 configs/           # ~50 NixOS config fragments imported by systems
   default.nix      # 200+ line mega-module for desktop machines (user, shell, gnupg, i18n, etc.)
-  graphical/       # Hyprland + home-manager config (415 lines in home-manager.nix)
+  graphical/       # session plumbing around niphas' desktop (niri) + home-manager config
   packages.nix     # ~250 lines of environment.systemPackages
   bots/            # Telegram/Matrix bot configs
   keyboard/        # XKB layouts (Coptic, Avestan, Gothic, etc.)
