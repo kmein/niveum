@@ -8,18 +8,18 @@ Levantine food-themed hostnames: fatteh, makanek, manakish, ful, mouneh.
 ## Repository Structure
 
 ```
-flake.nix          # ~510 lines — inputs, nixosConfigurations, apps, packages output
+flake.nix          # inputs, nixosConfigurations, apps, packages output
 overlays/          # default overlay, split by provenance: packages, unstable, inputs, wrappers, lib
-configs/           # ~50 NixOS config fragments imported by systems
-  default.nix      # 200+ line mega-module for desktop machines (user, shell, gnupg, i18n, etc.)
+configs/           # NixOS config fragments imported by systems
+  default.nix      # mega-module for desktop machines (user, shell, gnupg, i18n, etc.)
   graphical/       # session plumbing around niphas' desktop (niri) + home-manager config
-  packages.nix     # ~250 lines of environment.systemPackages
+  packages.nix     # environment.systemPackages
   bots/            # Telegram/Matrix bot configs
   keyboard/        # XKB layouts (Coptic, Avestan, Gothic, etc.)
 configs/*.nix      # Individual concerns: bluetooth, sound, printing, ssh, fonts, etc.
 modules/           # Proper NixOS modules with options (telegram-bot, go-webring, mail, etc.)
 wrapperModules/    # lassulus/wrappers modules: program + config in store, flake output `wrapperModules`
-packages/          # ~107 package files; default.nix is the name -> callPackage registry
+packages/          # package files; default.nix is the name -> callPackage registry
 systems/<name>/    # Per-machine: configuration.nix + hardware-configuration.nix + extras
 tests/             # NixOS VM tests, exposed as flake checks (tests/mail.nix → checks.{x86_64,aarch64}-linux.mail)
 lib/               # default.nix (niveum helpers + constants), machines.nix (IP/key inventory)
@@ -67,7 +67,7 @@ None currently known. No NIX_PATH (`<...>`) lookups remain; the flake evaluates 
 
 ## Architectural Issues
 
-### 1. configs/default.nix is a grab-bag (200+ lines, ~15 inline anonymous modules)
+### 1. configs/default.nix is a grab-bag of inline anonymous modules
 
 It's a list of `imports` mixing inline `{ ... }` blocks with file imports. Hard to find what's defined where.
 
