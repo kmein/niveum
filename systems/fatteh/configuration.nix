@@ -6,8 +6,9 @@
 }:
 {
   imports = [
-    ./cuda.nix
+    ./gpu.nix
     ../../configs/applicative.nix
+    ../../configs/battery.nix
     ./hardware-configuration.nix
     ../../configs/networkmanager.nix
     ../../configs/default.nix

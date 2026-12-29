@@ -12,6 +12,16 @@
     lib.mkForce
       self.inputs.kartei.inputs.tincr.packages.${pkgs.stdenv.hostPlatform.system}.tincd-compat;
 
+  # smapi exists only on older thinkpads, so these stay off the T480
+  boot.extraModulePackages = with config.boot.kernelPackages; [
+    tp_smapi
+    acpi_call
+  ];
+  boot.kernelModules = [
+    "tp_smapi"
+    "acpi_call"
+  ];
+
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
