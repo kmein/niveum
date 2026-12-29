@@ -40,6 +40,7 @@ in
       "/home/kfm/sync"
       "/home/kfm/state"
       "/home/kfm/mobile"
+      "/home/kfm/.local/share/Anki2"
       "/home/kfm/.gnupg"
       "/home/kfm/.electrum"
       "/home/kfm/.ssh"
