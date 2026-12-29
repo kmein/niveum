@@ -37,8 +37,8 @@
   services.udev.extraRules = ''
     ACTION=="add|change", KERNEL=="event[0-9]*", ENV{ID_INPUT_TOUCHSCREEN}=="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
 
-    # nothing drives the xmm7360 lte modem in its rpc mode, yet awake it keeps the cpu out of
-    # deep package c-states; removing it lets its pcie port suspend
+    # the xmm7360 lte modem never runtime-suspends and keeps the cpu out of deep package
+    # c-states; removing it lets its pcie port suspend. README.md has how to use it
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x7360", ATTR{power/control}="auto", ATTR{remove}="1"
   '';
   # it would bind before the rule removes the device
