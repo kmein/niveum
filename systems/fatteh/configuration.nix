@@ -36,7 +36,13 @@
   # ELAN touchscreen is haunted; hidden from libinput so every compositor ignores it
   services.udev.extraRules = ''
     ACTION=="add|change", KERNEL=="event[0-9]*", ENV{ID_INPUT_TOUCHSCREEN}=="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+
+    # nothing drives the xmm7360 lte modem in its rpc mode, yet awake it keeps the cpu out of
+    # deep package c-states; removing it lets its pcie port suspend
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x7360", ATTR{power/control}="auto", ATTR{remove}="1"
   '';
+  # it would bind before the rule removes the device
+  boot.blacklistedKernelModules = [ "iosm" ];
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
