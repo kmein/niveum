@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -18,6 +19,12 @@
   };
 
   services.tailscale.enable = true;
+  # nixpkgs orders it after network-online, which holds up multi-user.target for as long as
+  # NetworkManager takes to connect; tailscaled follows network changes on its own anyway
+  systemd.services.tailscaled = {
+    after = lib.mkForce [ ];
+    wants = lib.mkForce [ ];
+  };
 
   environment.systemPackages = [
     pkgs.ghostty
