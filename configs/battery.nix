@@ -11,8 +11,10 @@
     serviceConfig.Type = "oneshot";
     # end first, since start must stay below it
     script = ''
-      echo 95 > /sys/class/power_supply/BAT0/charge_control_end_threshold
-      echo 80 > /sys/class/power_supply/BAT0/charge_control_start_threshold
+      for bat in /sys/class/power_supply/BAT*; do
+        echo 95 > "$bat/charge_control_end_threshold"
+        echo 80 > "$bat/charge_control_start_threshold"
+      done
     '';
   };
 }
