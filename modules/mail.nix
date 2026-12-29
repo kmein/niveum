@@ -128,9 +128,9 @@ let
         aerc.accounts = mkOption {
           type = types.attrsOf (types.attrsOf types.str);
           default = { };
-          example.sneakermail = {
-            source = "maildir://~/Maildir/sneakermail";
-            outgoing = "snsendmail";
+          example.local = {
+            source = "maildir://~/Maildir/local";
+            outgoing = "sendmail";
           };
           description = "accounts.conf sections without a server to sync or send through, shared by aerc and aerc-online.";
         };
