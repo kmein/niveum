@@ -41,6 +41,10 @@
     # c-states; removing it lets its pcie port suspend. README.md has how to use it
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x7360", ATTR{power/control}="auto", ATTR{remove}="1"
 
+    # the i219 never answers its wakeup from ultra low power, so every suspend waited 2.5s
+    # for networkmanager to take it down; awake, it measured no extra draw
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x15d7", ATTR{power/control}="on"
+
     # nothing uses the ir camera, yet every resume resets it; a disabled port stays empty
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04f2", ATTR{idProduct}=="b613", ATTR{port/disable}="1"
 
