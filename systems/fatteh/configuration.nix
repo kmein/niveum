@@ -40,6 +40,9 @@
     # the xmm7360 lte modem never runtime-suspends and keeps the cpu out of deep package
     # c-states; removing it lets its pcie port suspend. README.md has how to use it
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x7360", ATTR{power/control}="auto", ATTR{remove}="1"
+
+    # nothing uses the ir camera, yet every resume resets it; a disabled port stays empty
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04f2", ATTR{idProduct}=="b613", ATTR{port/disable}="1"
   '';
   # it would bind before the rule removes the device
   boot.blacklistedKernelModules = [ "iosm" ];
