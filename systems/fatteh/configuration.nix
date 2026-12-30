@@ -43,6 +43,10 @@
 
     # nothing uses the ir camera, yet every resume resets it; a disabled port stays empty
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04f2", ATTR{idProduct}=="b613", ATTR{port/disable}="1"
+
+    # resetting the webcam held up every resume by a second; without persist it is
+    # re-enumerated after userspace thaws instead
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04f2", ATTR{idProduct}=="b604", ATTR{power/persist}="0"
   '';
   # it would bind before the rule removes the device
   boot.blacklistedKernelModules = [ "iosm" ];
