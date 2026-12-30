@@ -33,9 +33,9 @@
 
   services.illum.enable = true;
 
-  # ELAN touchscreen is haunted; hidden from libinput so every compositor ignores it
   services.udev.extraRules = ''
-    ACTION=="add|change", KERNEL=="event[0-9]*", ENV{ID_INPUT_TOUCHSCREEN}=="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+    # the elan touchscreen is haunted, and every resume resets it; a disabled port stays empty
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04f3", ATTR{idProduct}=="2398", ATTR{port/disable}="1"
 
     # the xmm7360 lte modem never runtime-suspends and keeps the cpu out of deep package
     # c-states; removing it lets its pcie port suspend. README.md has how to use it
