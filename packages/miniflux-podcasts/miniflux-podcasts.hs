@@ -27,8 +27,10 @@ import qualified Data.Text.Encoding.Error as TE
 import qualified Data.Text.IO as TIO
 import GHC.IO.Encoding (setFileSystemEncoding, setForeignEncoding, setLocaleEncoding)
 import Network.HTTP.Client
-import Network.HTTP.Client.TLS (newTlsManager)
+import Network.Connection (TLSSettings (..))
+import Network.HTTP.Client.TLS (mkManagerSettings, newTlsManager)
 import Network.HTTP.Types (hContentType, statusCode)
+import qualified Network.TLS as TLS
 import System.Directory
 import System.Environment (lookupEnv)
 import System.Exit
@@ -216,7 +218,7 @@ download mgr bytes job = do
     Right (Left msg) -> cleanup >> pure (Left msg)
     Left e
       | isJust (fromException e :: Maybe SomeAsyncException) -> cleanup >> throwIO e
-      | otherwise -> cleanup >> pure (Left (T.takeWhile (/= '\n') (T.pack (displayException e))))
+      | otherwise -> cleanup >> pure (Left (describe e))
   where
     part = jPath job ++ ".part"
     cleanup = void (try (removeFile part) :: IO (Either SomeException ()))
@@ -248,6 +250,17 @@ download mgr bytes job = do
                 renameFile part (jPath job)
                 pure (Right n)
 
+-- the request record says nothing, the content says what went wrong
+describe :: SomeException -> Text
+describe e = T.take 300 . T.takeWhile (/= '\n') . T.pack $ case fromException e of
+  Just (HttpExceptionRequest _ c) -> show c
+  _ -> displayException e
+
+-- trackers in episode urls (arttrk.com) speak tls 1.2 without extended main
+-- secret, which tls >= 2 refuses by default. only public audio goes over this.
+lenientTls :: TLSSettings
+lenientTls = TLSSettingsSimple False False False TLS.defaultSupported {TLS.supportedExtendedMainSecret = TLS.AllowEMS}
+
 -- output
 
 -- sgr code around t, only on a terminal
@@ -265,6 +278,7 @@ main = do
   (base, token) <- loadEnv
   tty <- hIsTerminalDevice stdout
   mgr <- newTlsManager
+  dl <- newManager (mkManagerSettings lenientTls Nothing)
   entries <-
     starred mgr base token `catch` \e ->
       if isJust (fromException e :: Maybe ExitCode) then throwIO e else failWith ("miniflux: " <> T.pack (displayException (e :: SomeException)))
@@ -316,7 +330,7 @@ main = do
               bracket_
                 (modifyMVar_ active (pure . M.insert (jPath job) (jTitle job)))
                 (modifyMVar_ active (pure . M.delete (jPath job)))
-                (download mgr bytes job)
+                (download dl bytes job)
             atomicModifyIORef' fetched (\k -> (k + 1, ()))
             let ok = isRight r
             say $ case r of

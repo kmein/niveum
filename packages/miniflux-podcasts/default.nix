@@ -8,9 +8,11 @@ let
     libraries = with haskellPackages; [
       aeson
       async
+      crypton-connection
       http-client
       http-client-tls
       http-types
+      tls
     ];
     ghcArgs = [ "-threaded" ];
   } ./miniflux-podcasts.hs;
