@@ -27,6 +27,7 @@
     ./hardware-configuration.nix
     ../../configs/default.nix
     ../../configs/battery.nix
+    ../../configs/remote-builders.nix
     ../../configs/networkmanager.nix
     ../../configs/home-wifi.nix
   ];
