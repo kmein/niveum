@@ -73,6 +73,13 @@ in
   officejet = {
     internalIp = "192.168.0.251";
   };
+  # cast devices
+  blaupunkt = {
+    internalIp = "192.168.0.107";
+  };
+  teufel = {
+    internalIp = "192.168.0.194";
+  };
   router = {
     internalIp = "192.168.0.1";
   };
