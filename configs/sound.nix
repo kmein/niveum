@@ -17,6 +17,9 @@
     MulticastDNS = "no";
   };
 
+  # cast finds chromecasts by mdns; their answers go to udp 5353, which avahi used to open
+  networking.firewall.interfaces.wlp3s0.allowedUDPPorts = [ 5353 ];
+
   environment.systemPackages = [
     pkgs.pavucontrol
     pkgs.pulseaudio # for pactl
