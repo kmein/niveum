@@ -25,5 +25,8 @@
   environment.systemPackages = [
     pkgs.pavucontrol
     pkgs.pulseaudio # for pactl
+    pkgs.cast # a chromecast device
+    pkgs.cast-radio
+    pkgs.cast-podcast
   ];
 }

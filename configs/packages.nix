@@ -124,12 +124,9 @@ in
     podls # podcasts and long-form audio, with durations
     miniflux-podcasts # audio of starred miniflux entries
     epub-digest # starred miniflux entries and readeck bookmarks as an epub
-    cast # a chromecast device
     raumfeld # the teufel zone
     dmajor # the flash mp3 player
     mpv-podcast
-    cast-radio
-    cast-podcast
     termdown # countdown timer in terminal
     image-convert-tolino
     tag
