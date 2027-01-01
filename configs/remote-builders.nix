@@ -25,12 +25,8 @@
     let
       # the daemon runs as root, which has no key of its own; the host key is in machines.nix
       sshKey = "/etc/ssh/ssh_host_ed25519_key";
-      supportedFeatures = [
-        "nixos-test"
-        "benchmark"
-        "big-parallel"
-        "kvm"
-      ];
+      # none has /dev/kvm (hotdog is an nspawn container, the others vms without nested
+      # virtualisation), so kvm and nixos-test builds stay on the laptop
     in
     [
       {
@@ -40,7 +36,9 @@
         system = "x86_64-linux";
         maxJobs = 4;
         speedFactor = 4;
-        inherit sshKey supportedFeatures;
+        # a busy shared machine, no place for benchmarks
+        supportedFeatures = [ "big-parallel" ];
+        inherit sshKey;
       }
       {
         hostName = "brockman.news";
@@ -49,7 +47,12 @@
         system = "aarch64-linux";
         maxJobs = 2;
         speedFactor = 2;
-        inherit sshKey supportedFeatures;
+        supportedFeatures = [
+          "benchmark"
+          "big-parallel"
+          "gccarch-armv8-a"
+        ];
+        inherit sshKey;
       }
       {
         # small aarch64 fallback, reachable over retiolum when brockman is not;
@@ -61,7 +64,13 @@
         system = "aarch64-linux";
         maxJobs = 1;
         speedFactor = 1;
-        inherit sshKey supportedFeatures;
+        # big-parallel on two cores still beats emulating aarch64 on the laptop
+        supportedFeatures = [
+          "benchmark"
+          "big-parallel"
+          "gccarch-armv8-a"
+        ];
+        inherit sshKey;
       }
     ];
 }
