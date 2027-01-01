@@ -1,4 +1,17 @@
 {
+  # the daemon's ssh runs as root and reads these too, so buildMachines needs no publicHostKey
+  programs.ssh.knownHosts = {
+    # what its sshd presents: the first HostKey, /var/src/secrets/ssh.id_ed25519, not /etc/ssh's
+    hotdog = {
+      hostNames = [ "hotdog.r" ];
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICxFkBln23wUxt4RhIHE3GvdKeBpJbjn++6maupHqUHp";
+    };
+    brockman = {
+      hostNames = [ "brockman.news" ];
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK0zZ8pDZtlKSlAfrr8xN2978z5Nj1JhnLm1X6i/nCT0";
+    };
+  };
+
   nix.distributedBuilds = true;
   # builders fetch from the cache themselves instead of through the laptop's uplink
   nix.settings.builders-use-substitutes = true;
@@ -23,8 +36,6 @@
         maxJobs = 4;
         speedFactor = 4;
         inherit sshKey supportedFeatures;
-        # base64 of the key its sshd presents (ssh-keyscan), not /etc/ssh's
-        publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUN4RmtCbG4yM3dVeHQ0UmhJSEUzR3ZkS2VCcEpiam4rKzZtYXVwSHFVSHA=";
       }
       {
         hostName = "brockman.news";
@@ -34,7 +45,6 @@
         maxJobs = 2;
         speedFactor = 2;
         inherit sshKey supportedFeatures;
-        publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUswelo4cERadGxLU2xBZnJyOHhOMjk3OHo1TmoxSmhuTG0xWDZpL25DVDA=";
       }
     ];
 }
