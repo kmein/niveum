@@ -23,8 +23,8 @@
         maxJobs = 4;
         speedFactor = 4;
         inherit sshKey supportedFeatures;
-        # base64 of its ssh_host_ed25519_key.pub
-        publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUI2VU10TlllOVRPRXcrSHRkTGQzM25KV01zOENRWVlwWi8xeEg0UnJQTzc=";
+        # base64 of the key its sshd presents (ssh-keyscan), not /etc/ssh's
+        publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUN4RmtCbG4yM3dVeHQ0UmhJSEUzR3ZkS2VCcEpiam4rKzZtYXVwSHFVSHA=";
       }
       {
         hostName = "brockman.news";
