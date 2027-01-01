@@ -19,6 +19,8 @@
 
   # cast finds chromecasts by mdns; their answers go to udp 5353, which avahi used to open
   networking.firewall.interfaces.wlp3s0.allowedUDPPorts = [ 5353 ];
+  # the chromecast fetches local files from cast's server here
+  networking.firewall.interfaces.wlp3s0.allowedTCPPorts = [ 1750 ];
 
   environment.systemPackages = [
     pkgs.pavucontrol
