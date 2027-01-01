@@ -9,9 +9,10 @@
     description = "battery charge thresholds";
     wantedBy = [ "multi-user.target" ];
     serviceConfig.Type = "oneshot";
-    # end first, since start must stay below it
+    # start must stay below end at every step, whatever was set before
     script = ''
       for bat in /sys/class/power_supply/BAT*; do
+        echo 0 > "$bat/charge_control_start_threshold"
         echo 95 > "$bat/charge_control_end_threshold"
         echo 80 > "$bat/charge_control_start_threshold"
       done
