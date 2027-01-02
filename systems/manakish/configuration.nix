@@ -22,6 +22,12 @@
     "acpi_call"
   ];
 
+  # nothing uses the f5521gw wwan card, yet every resume re-enumerates it past powertop's
+  # tuning, and it keeps its usb bus awake; a disabled port stays empty
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0bdb", ATTR{idProduct}=="1911", ATTR{port/disable}="1"
+  '';
+
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
